@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "issues": [],
+ "checkedAt": "2026-12-11T10:17:06.638Z",
+ "total": 20000,
+ "dupCount": 0,
+ "gapCount": 0,
+ "gaps": [],
+ "wrongSum": 0,
+ "wrongDx": 0,
+ "wrongDs": 0,
+ "from": 3497285,
+ "to": 3517284,
+ "firstTime": "2026-10-23 00:41:00",
+ "lastTime": "2026-12-11 18:14:30",
+ "usable": true,
+ "source": "jnd28",
+ "badRows": 0
+}

@@ -1,0 +1,47 @@
+name: PC28 auto predict & settle
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pc28-engine
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 采集 + 结算 + 出新预测
+        run: node engine/run.js
+
+      - name: 历史回放（每天一次）
+        run: |
+          if [ ! -f data/backtest.json ] || [ -n "$(find data/backtest.json -mmin +1200)" ]; then
+            node engine/backtest.js
+          else
+            echo "回放结果还新，今天跳过"
+          fi
+
+      - name: 提交数据
+        run: |
+          git config user.name "pc28-bot"
+          git config user.email "pc28-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "没有变化，不提交"
+          else
+            git commit -m "data: $(date -u +%Y-%m-%dT%H:%MZ) auto update"
+            git push
+          fi

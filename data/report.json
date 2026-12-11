@@ -1,0 +1,369 @@
+{
+ "generatedAt": "2026-12-11 18:17:06 (UTC+8)",
+ "engineVersion": "v1-8model-ensemble",
+ "source": "jnd28",
+ "dataQuality": {
+  "usable": true,
+  "issues": [],
+  "from": 3497285,
+  "to": 3517284,
+  "total": 20000,
+  "dup": 0,
+  "gaps": 0
+ },
+ "latest": {
+  "qh": 3517284,
+  "time": "2026-12-11 18:14:30",
+  "nums": [
+   7,
+   3,
+   5
+  ],
+  "sum": 15,
+  "cell": "大单",
+  "form": "杂六",
+  "span": 4
+ },
+ "next": {
+  "qh": 3517285,
+  "cells": [
+   "大双",
+   "小单"
+  ],
+  "label": "大双＋小单",
+  "prob": 0.539,
+  "cellProbs": {
+   "大单": 0.232,
+   "大双": 0.274,
+   "小单": 0.264,
+   "小双": 0.229
+  },
+  "shape": {
+   "lastCell": "大单",
+   "streak": 1,
+   "streakCap": 1,
+   "shapeCat": "reverse",
+   "shapeName": "对角反转",
+   "alt": 1,
+   "form": "杂六",
+   "band": "S17",
+   "sum": 15
+  },
+  "sample": 3570,
+  "createdAt": "2026-12-11 18:17:06 (UTC+8)",
+  "models": {
+   "hist": {
+    "label": "大双＋小单",
+    "cells": [
+     "大双",
+     "小单"
+    ],
+    "prob": 0.535
+   },
+   "streak": {
+    "label": "大双＋小单",
+    "cells": [
+     "大双",
+     "小单"
+    ],
+    "prob": 0.542
+   },
+   "reversal": {
+    "label": "大双＋小单",
+    "cells": [
+     "大双",
+     "小单"
+    ],
+    "prob": 0.556
+   },
+   "cross": {
+    "label": "大双＋小单",
+    "cells": [
+     "大双",
+     "小单"
+    ],
+    "prob": 0.53
+   },
+   "numform": {
+    "label": "大双＋小单",
+    "cells": [
+     "大双",
+     "小单"
+    ],
+    "prob": 0.529
+   },
+   "multiwindow": {
+    "label": "小单＋大单",
+    "cells": [
+     "小单",
+     "大单"
+    ],
+    "prob": 0.57
+   },
+   "transition": {
+    "label": "大双＋小双",
+    "cells": [
+     "大双",
+     "小双"
+    ],
+    "prob": 0.54
+   },
+   "ensemble": {
+    "label": "大双＋小单",
+    "cells": [
+     "大双",
+     "小单"
+    ],
+    "prob": 0.539
+   }
+  },
+  "frozen": true
+ },
+ "settled": 0,
+ "windows": {
+  "w20": {
+   "n": 0,
+   "hit": 0,
+   "miss": 0,
+   "rate": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  "w50": {
+   "n": 0,
+   "hit": 0,
+   "miss": 0,
+   "rate": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  "w100": {
+   "n": 0,
+   "hit": 0,
+   "miss": 0,
+   "rate": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  "w300": {
+   "n": 0,
+   "hit": 0,
+   "miss": 0,
+   "rate": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  "w500": {
+   "n": 0,
+   "hit": 0,
+   "miss": 0,
+   "rate": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  "all": {
+   "n": 0,
+   "hit": 0,
+   "miss": 0,
+   "rate": null,
+   "ci": [
+    0,
+    0
+   ]
+  }
+ },
+ "streaks": {
+  "current": 0,
+  "currentType": null,
+  "maxWin": 0,
+  "maxLoss": 0,
+  "maxWinRange": null,
+  "maxLossRange": null
+ },
+ "pairs": [
+  {
+   "label": "大单＋大双",
+   "picked": 0,
+   "hit": 0,
+   "rate": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "label": "大单＋小单",
+   "picked": 0,
+   "hit": 0,
+   "rate": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "label": "大单＋小双",
+   "picked": 0,
+   "hit": 0,
+   "rate": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "label": "大双＋小单",
+   "picked": 0,
+   "hit": 0,
+   "rate": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "label": "大双＋小双",
+   "picked": 0,
+   "hit": 0,
+   "rate": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "label": "小单＋小双",
+   "picked": 0,
+   "hit": 0,
+   "rate": null,
+   "ci": [
+    0,
+    0
+   ]
+  }
+ ],
+ "models": [
+  {
+   "key": "hist",
+   "name": "历史统计模型",
+   "n": 0,
+   "hit": 0,
+   "rate": null,
+   "last20": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "key": "streak",
+   "name": "连续重复模型",
+   "n": 0,
+   "hit": 0,
+   "rate": null,
+   "last20": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "key": "reversal",
+   "name": "两组反转模型",
+   "n": 0,
+   "hit": 0,
+   "rate": null,
+   "last20": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "key": "cross",
+   "name": "四组交叉模型",
+   "n": 0,
+   "hit": 0,
+   "rate": null,
+   "last20": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "key": "numform",
+   "name": "数字形态模型",
+   "n": 0,
+   "hit": 0,
+   "rate": null,
+   "last20": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "key": "multiwindow",
+   "name": "多窗口融合模型",
+   "n": 0,
+   "hit": 0,
+   "rate": null,
+   "last20": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "key": "transition",
+   "name": "形态转换模型",
+   "n": 0,
+   "hit": 0,
+   "rate": null,
+   "last20": null,
+   "ci": [
+    0,
+    0
+   ]
+  },
+  {
+   "key": "ensemble",
+   "name": "动态双格综合模型",
+   "n": 0,
+   "hit": 0,
+   "rate": null,
+   "last20": null,
+   "ci": [
+    0,
+    0
+   ]
+  }
+ ],
+ "shapes": [],
+ "distPct": {
+  "大单": 23,
+  "大双": 26.9,
+  "小单": 26.6,
+  "小双": 23.5
+ },
+ "ledgerRecent": [],
+ "pending": [
+  {
+   "qh": 3517285,
+   "label": "大双＋小单",
+   "createdAt": "2026-12-11 18:17:06 (UTC+8)"
+  }
+ ],
+ "backtest": null
+}
