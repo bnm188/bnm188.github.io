@@ -213,6 +213,60 @@ function buildReport(ctx) {
   const distPct = {};
   for (const c of CELLS) distPct[c] = Math.round(dist[c] / history.length * 1000) / 10;
 
+  // 最近 30 局 vs 全历史：短期规律到底有没有"超常波动"
+  const recent30 = (() => {
+    const n = Math.min(30, history.length);
+    const rows = history.slice(-n);
+    const cnt = { 大单: 0, 大双: 0, 小单: 0, 小双: 0 };
+    rows.forEach(r => cnt[r.cell]++);
+    const cellsList = CELLS.map(c => {
+      const p0 = dist[c] / history.length;
+      const ph = cnt[c] / n;
+      const se = Math.sqrt(p0 * (1 - p0) / n);
+      const z = se > 0 ? (ph - p0) / se : 0;
+      return {
+        cell: c, n: cnt[c], rate: ph, prior: p0, dev: ph - p0, z,
+        band: 1.96 * se, sig: Math.abs(z) >= 1.96,
+      };
+    });
+    const forms = {};
+    rows.forEach(r => { forms[r.form] = (forms[r.form] || 0) + 1; });
+    const hForms = {};
+    for (const h of history) hForms[h.form] = (hForms[h.form] || 0) + 1;
+    const formList = ['杂六', '对子', '顺子', '豹子'].map(f => ({
+      name: f, n: forms[f] || 0, rate: (forms[f] || 0) / n, prior: (hForms[f] || 0) / history.length,
+      dev: (forms[f] || 0) / n - (hForms[f] || 0) / history.length,
+    }));
+    // 连续情况：重复 / 换边 / 对角反转
+    let repeat = 0, sizeOnly = 0, parityOnly = 0, reverse = 0;
+    for (let k = 1; k < rows.length; k++) {
+      const a = rows[k - 1].cell, b = rows[k].cell;
+      if (a === b) repeat++;
+      else if (a[0] === b[0]) parityOnly++;
+      else if (a[1] === b[1]) sizeOnly++;
+      else reverse++;
+    }
+    const hCount = { repeat: 0, sizeOnly: 0, parityOnly: 0, reverse: 0 };
+    for (let k = 1; k < history.length; k++) {
+      const a = history[k - 1].cell, b = history[k].cell;
+      if (a === b) hCount.repeat++;
+      else if (a[0] === b[0]) hCount.parityOnly++;
+      else if (a[1] === b[1]) hCount.sizeOnly++;
+      else hCount.reverse++;
+    }
+    const tot = n - 1 || 1, hTot = history.length - 1 || 1;
+    const patterns = [
+      { name: '重复（同一格）', n: repeat, rate: repeat / tot, prior: hCount.repeat / hTot },
+      { name: '只变大小', n: sizeOnly, rate: sizeOnly / tot, prior: hCount.sizeOnly / hTot },
+      { name: '只变单双', n: parityOnly, rate: parityOnly / tot, prior: hCount.parityOnly / hTot },
+      { name: '对角反转', n: reverse, rate: reverse / tot, prior: hCount.reverse / hTot },
+    ].map(r => Object.assign(r, { dev: r.rate - r.prior }));
+
+    const hot = cellsList.slice().sort((a, b) => b.dev - a.dev)[0];
+    const anySig = cellsList.some(c => c.sig);
+    return { n, from: rows[0].qh, to: rows[n - 1].qh, cells: cellsList, forms: formList, patterns, hot: hot.cell, hotDev: hot.dev, anySig };
+  })();
+
   return {
     generatedAt: nowCST(),
     engineVersion: 'v2-adaptive',
@@ -224,10 +278,9 @@ function buildReport(ctx) {
     } : null,
     settled: settledList.length,
     windows, streaks: st,
-    pairs, models, shapes, distPct,
+    pairs, models, shapes, distPct, recent30,
     ledgerRecent: settledList.slice(-30).reverse().map(e => ({ qh: e.qh, label: e.label, actual: e.actual, hit: e.hit, prob: e.prob })),
     pending: ledger.entries.filter(e => !e.settled).map(e => ({ qh: e.qh, label: e.label, createdAt: e.createdAt })),
   };
 }
-
 

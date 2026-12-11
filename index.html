@@ -216,6 +216,22 @@ details[open] summary .arw{transform:rotate(180deg)}
   </details>
 
   <details>
+    <summary><span>最近 30 局 vs 历史常年 <span class="lab real">真账</span></span><span class="r">短期有没有真规律，算给你看 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="mini" id="r30head" style="margin-bottom:10px"></div>
+      <div class="tablewrap"><table><thead><tr><th>格子</th><th class="num">近30次数</th><th class="num">近30占比</th><th class="num">历史常年</th><th class="num">偏离</th><th class="num">正常波动线</th><th>算不算异常</th></tr></thead>
+      <tbody id="r30cells"></tbody></table></div>
+      <div class="mini" style="margin:14px 0 6px">形态分布对比</div>
+      <div class="tablewrap"><table><thead><tr><th>形态</th><th class="num">近30次数</th><th class="num">近30占比</th><th class="num">历史常年</th><th class="num">偏离</th></tr></thead>
+      <tbody id="r30forms"></tbody></table></div>
+      <div class="mini" style="margin:14px 0 6px">前后两期怎么变的（重复 / 换边 / 反转）</div>
+      <div class="tablewrap"><table><thead><tr><th>变化方式</th><th class="num">近30次数</th><th class="num">近30占比</th><th class="num">历史常年</th><th class="num">偏离</th></tr></thead>
+      <tbody id="r30pat"></tbody></table></div>
+      <div class="mini" style="margin-top:10px" id="r30note"></div>
+    </div>
+  </details>
+
+  <details>
     <summary><span>逐期预测账本 <span class="lab real">真账</span></span><span class="r">最近 30 期，可逐条对开奖 <i class="arw">▾</i></span></summary>
     <div class="dbody">
       <div class="tablewrap"><table><thead><tr><th>期号</th><th>预测</th><th>实际开奖</th><th>判定</th></tr></thead>
@@ -413,6 +429,26 @@ async function load() {
       (a.nums ? a.nums.join('+') + '=' + a.sum + ' ' + a.cell : '—') + '</td><td>' +
       (e.hit ? '<span class="hit">中</span>' : '<span class="miss">错</span>') + '</td></tr>';
   }).join('') || '<tr><td colspan="4" class="mini">账本还没结算记录</td></tr>';
+
+  const R30 = rep && rep.recent30;
+  if (R30) {
+    $('r30head').textContent = '统计范围 第 ' + R30.from + ' ~ 第 ' + R30.to + ' 期，共 ' + R30.n + ' 局真实开奖。偏离 = 这 30 局占比 减 历史常年占比；正常波动线 = ±1.96 倍标准误，超出这条线才算"真偏了"。';
+    const sign = v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1);
+    $('r30cells').innerHTML = R30.cells.map(c =>
+      '<tr><td>' + c.cell + '</td><td class="num">' + c.n + '</td><td class="num">' + (c.rate * 100).toFixed(1) + '%</td>' +
+      '<td class="num">' + (c.prior * 100).toFixed(1) + '%</td><td class="num">' + sign(c.dev) + ' 个点</td>' +
+      '<td class="num">±' + (c.band * 100).toFixed(1) + '</td>' +
+      '<td>' + (c.sig ? '<span style="color:#ff6b6b">超出，真偏了</span>' : '正常范围内') + '</td></tr>').join('');
+    $('r30forms').innerHTML = R30.forms.map(f =>
+      '<tr><td>' + f.name + '</td><td class="num">' + f.n + '</td><td class="num">' + (f.rate * 100).toFixed(1) + '%</td>' +
+      '<td class="num">' + (f.prior * 100).toFixed(1) + '%</td><td class="num">' + sign(f.dev) + ' 个点</td></tr>').join('');
+    $('r30pat').innerHTML = R30.patterns.map(p =>
+      '<tr><td>' + p.name + '</td><td class="num">' + p.n + '</td><td class="num">' + (p.rate * 100).toFixed(1) + '%</td>' +
+      '<td class="num">' + (p.prior * 100).toFixed(1) + '%</td><td class="num">' + sign(p.dev) + ' 个点</td></tr>').join('');
+    $('r30note').textContent = '这 30 局里偏得最多的是「' + R30.hot + '」（' + sign(R30.hotDev) + ' 个点）。' +
+      (R30.anySig ? '至少有一格超出正常波动线，说明这阵子确实偏了；但偏了也不等于下一期就往那儿走。' : '所有格子和形态都在正常波动范围内，说明看着"有规律"的短期变化，本质还是随机抖动。') +
+      '另外说句实话：我拿"最近 15/30/50 局的偏热"塞进选格试过，回放 18000 期反而掉到 50.4%–51.9%（不如不看短窗），所以这套对比只用来给你看形势，不直接拿去押。';
+  }
 
   if (btCache && btCache.summary) {
     const rows = [['adaptive', '形态自适应（现在正式用的）'], ['ensemble', '动态双格综合'], ['multiwindow', '多窗口融合'], ['reversal', '两组反转'],
