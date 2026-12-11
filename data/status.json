@@ -1,0 +1,13 @@
+{
+ "checkedAt": "2026-12-11 23:20:35 (UTC+8)",
+ "lastOkAt": "2026-12-11 23:20:35 (UTC+8)",
+ "lastOkQh": 3517362,
+ "stale": false,
+ "ok": true,
+ "stage": "ok",
+ "reason": "",
+ "source": "jnd28",
+ "dataToQh": 3517362,
+ "count": 20000,
+ "sha256": "aaf6013af82e07a20d853fb6f115d16c3cda236e9f730a4061f17c4adfe398d0"
+}
