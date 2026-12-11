@@ -198,7 +198,39 @@ body{overflow-x:hidden}
 
   <div id="warnBox"></div>
 
+  <details id="shapePanel">
+    <summary><span>形态分析面板 <span class="lab sim">只读</span></span><span class="r">四格频率 · 形态 · 形态×组合 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="mini" id="shHead" style="margin-bottom:10px"></div>
+      <div class="tablewrap"><table><thead><tr><th>四格</th><th class="num">近20</th><th class="num">近50</th><th class="num">近100</th><th class="num">近500</th><th class="num">长期基线</th><th class="num">模型概率</th><th class="num">z(100)</th><th class="num">排</th><th>趋势</th><th>异动</th></tr></thead>
+        <tbody id="shCells"></tbody></table></div>
+      <div class="mini" style="margin:14px 0 6px">形态分布</div>
+      <div class="tablewrap"><table><thead><tr><th>形态</th><th class="num">近20</th><th class="num">近50</th><th class="num">近100</th><th class="num">近500</th><th class="num">长期基线</th></tr></thead>
+        <tbody id="shForms"></tbody></table></div>
+      <div class="mini" id="shFormNote" style="margin-top:8px"></div>
+      <div class="mini" style="margin:14px 0 6px">形态 × 四格（左边全历史 / 右边近500期）</div>
+      <div class="tablewrap"><table><thead><tr><th>形态</th><th class="num">全历史样本</th><th class="num">大单</th><th class="num">大双</th><th class="num">小单</th><th class="num">小双</th><th class="num">近500样本</th><th class="num">大单</th><th class="num">大双</th><th class="num">小单</th><th class="num">小双</th></tr></thead>
+        <tbody id="shJoint"></tbody></table></div>
+      <div class="mini" style="margin:14px 0 6px">形态转换后 10 期的四格分布（全 2 万期统计）</div>
+      <div class="tablewrap"><table><thead><tr><th>转换</th><th class="num">次数</th><th class="num">后10期 大单</th><th class="num">大双</th><th class="num">小单</th><th class="num">小双</th></tr></thead>
+        <tbody id="shTrans"></tbody></table></div>
+      <div class="mini" id="shNote" style="margin-top:10px"></div>
+    </div>
+  </details>
+
+  <details id="shadowPanel">
+    <summary><span>动态模型实战 <span class="lab sim">影子账本</span></span><span class="r">和生产同一批期数，各押各的 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="grid3" id="shwGrid"></div>
+      <div style="margin-top:10px" id="shwCur"></div>
+      <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>期号</th><th>动态模型</th><th>生产模型</th><th>实际开奖</th><th>动态</th><th>生产</th><th class="num">切换</th></tr></thead>
+        <tbody id="shwBody"></tbody></table></div>
+      <div class="mini" id="shwNote" style="margin-top:8px"></div>
+    </div>
+  </details>
+
   <div class="card listcard">
+
     <div class="ttl" style="display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-bottom:6px">
       <span>开 奖 结 果</span><span class="mini">最近 30 期 · 自动刷新</span>
     </div>
@@ -399,12 +431,14 @@ let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache 
 async function load() {
   let rep = null, recent = null, live = null;
   // 开奖、后台成绩、后台运行状态同时拉：谁先回来先用谁，不让慢的那个拖住开奖显示
-  const [r1, r2, r3, r4] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500)]);
+  const [r1, r2, r3, r4, r5, r6] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500), jFast('shape.json', 2600), jFast('shadow-ledger.json', 2600)]);
   rep = r1.status === 'fulfilled' ? (r1.value || repCache) : repCache;
   if (r1.status === 'fulfilled' && r1.value) repCache = r1.value;
   live = r2.status === 'fulfilled' ? r2.value : null;
   const stt = r3.status === 'fulfilled' ? r3.value : null;
   const gp = (r4 && r4.status === 'fulfilled') ? (r4.value || null) : null;
+  const shp = (r5 && r5.status === 'fulfilled') ? (r5.value || null) : null;
+  const shw = (r6 && r6.status === 'fulfilled') ? (r6.value || null) : null;
   if (!live) recent = await jFast('draws_recent.json', 2500);
   if (!rep && !live) {
     failStreak++;
@@ -614,6 +648,70 @@ async function load() {
   } else {
     $('btBody').innerHTML = '<tr><td colspan="5" class="mini">还没跑回放</td></tr>';
   }
+  renderShapePanel(shp);
+  renderShadowPanel(shw);
+}
+
+function pctS(v) { return v == null ? '—' : (v * 100).toFixed(1) + '%'; }
+function zCls(z) { return Math.abs(z) >= 1.96 ? 'style="color:#ff9b9b;font-weight:600"' : ''; }
+function renderShapePanel(shp) {
+  if (!shp || !shp.cells) { $('shHead').textContent = '形态数据还没生成（后台下一轮自动补）'; return; }
+  $('shHead').textContent = '数据截止 第 ' + shp.qh + ' 期　·　实时序列 ' + shp.recentN + ' 期（' + shp.source + '）　·　更新 ' + shp.updatedAt + '　·　只读展示，不改变生产预测';
+  $('shCells').innerHTML = shp.cells.map(c =>
+    '<tr><td>' + c.cell + '</td><td class="num">' + pctS(c.f20) + '</td><td class="num">' + pctS(c.f50) + '</td>' +
+    '<td class="num">' + pctS(c.f100) + '</td><td class="num">' + pctS(c.f500) + '</td><td class="num">' + pctS(c.base) + '</td>' +
+    '<td class="num">' + pctS(c.modelProb) + '</td><td class="num" ' + zCls(c.z100) + '>' + (c.z100 > 0 ? '+' : '') + c.z100 + '</td>' +
+    '<td class="num">' + c.rank + '</td><td>' + c.trend + '</td><td>' + (c.anomaly === '正常' ? '正常' : '<span style="color:#ff9b9b">' + c.anomaly + '</span>') + '</td></tr>'
+  ).join('');
+  const F = shp.forms || {};
+  const dist = F.dist || {};
+  $('shForms').innerHTML = ['杂六', '对子', '顺子', '豹子'].map(f =>
+    '<tr><td>' + f + '</td><td class="num">' + pctS((dist[20] || {})[f]) + '</td><td class="num">' + pctS((dist[50] || {})[f]) + '</td>' +
+    '<td class="num">' + pctS((dist[100] || {})[f]) + '</td><td class="num">' + pctS((dist[500] || {})[f]) + '</td><td class="num">' + pctS((F.base || {})[f]) + '</td></tr>'
+  ).join('');
+  const sw = F.lastSwitch;
+  $('shFormNote').textContent = '当前形态：' + F.current + '（已连 ' + F.streak + ' 期）' +
+    (sw ? '　最近一次转换：' + sw.from + ' → ' + sw.to + '（第 ' + sw.qh + ' 期，' + String(sw.runNo) + ' 期前）' : '') +
+    '　近500期偏离：' + (F.z500 > 0 ? '+' : '') + F.z500 + ' 个标准差（' + (F.anomaly || '—') + '）';
+  const J = shp.joint || {};
+  $('shJoint').innerHTML = ['杂六', '对子', '顺子'].map(f => {
+    const j = J[f] || {};
+    const a = j.cells || {}, b = j.recent || {};
+    return '<tr><td>' + f + '</td><td class="num">' + (j.n || 0) + '</td><td class="num">' + pctS(a.大单) + '</td><td class="num">' + pctS(a.大双) + '</td><td class="num">' + pctS(a.小单) + '</td><td class="num">' + pctS(a.小双) + '</td>' +
+      '<td class="num">' + (j.recentN || 0) + '</td><td class="num">' + pctS(b.大单) + '</td><td class="num">' + pctS(b.大双) + '</td><td class="num">' + pctS(b.小单) + '</td><td class="num">' + pctS(b.小双) + '</td></tr>';
+  }).join('');
+  $('shTrans').innerHTML = (shp.transitions || []).map(t =>
+    '<tr><td>' + t.from + ' → ' + t.to + '</td><td class="num">' + t.n + '</td>' +
+    '<td class="num">' + pctS((t.after10 || {}).大单) + '</td><td class="num">' + pctS((t.after10 || {}).大双) + '</td><td class="num">' + pctS((t.after10 || {}).小单) + '</td><td class="num">' + pctS((t.after10 || {}).小双) + '</td></tr>'
+  ).join('');
+  $('shNote').textContent = '说明：四格和形态是分开算的，联合表才是两者交叉；"z" 超过 ±1.96 才算真偏离，没超就是正常抖动。这个面板只给你看形势，不参与押注。';
+}
+
+function renderShadowPanel(shw) {
+  if (!shw || !shw.entries) { $('shwGrid').innerHTML = '<div class="mini">影子账本还没生成（后台下一轮自动补）</div>'; return; }
+  const s = shw.summary || {};
+  $('shwGrid').innerHTML =
+    '<div class="stat"><div class="k">动态模型（影子）</div><div class="v">' + pct(s.rate) + '</div><div class="n">' + (s.hit || 0) + '/' + (s.n || 0) + '</div></div>' +
+    '<div class="stat"><div class="k">生产模型（同期）</div><div class="v">' + pct(s.prodRate) + '</div><div class="n">' + (s.prodHit || 0) + '/' + (s.prodN || 0) + '</div></div>' +
+    '<div class="stat"><div class="k">切换 / 观望</div><div class="v">' + (s.switches || 0) + ' / ' + (s.waits || 0) + '</div><div class="n">最近10期 ' + ((s.last10 || {}).hit || 0) + ' vs ' + ((s.last10 || {}).prodHit || 0) + '</div></div>';
+  const ent = shw.entries.slice().sort((a, b) => b.qh - a.qh);
+  const cur = ent.find(e => !e.settled);
+  if (cur) {
+    $('shwCur').innerHTML = '<div class="mini" style="line-height:1.9">动态模型已冻结第 <b>' + cur.qh + '</b> 期：<b>' + cur.label + '</b>（' + (cur.prob != null ? pct0(cur.prob) : '—') + '）' +
+      '　|　生产模型：<b>' + (cur.prodLabel || '—') + '</b>' +
+      '　|　形态 ' + cur.form + '（' + (cur.formState || '—') + '）' +
+      '　|　' + (cur.reason || '') + '　·　冻结于 ' + cur.frozenAt + '</div>';
+  } else {
+    $('shwCur').innerHTML = '<div class="mini">暂时没有待开奖的冻结记录</div>';
+  }
+  $('shwBody').innerHTML = ent.slice(0, 20).map(e =>
+    '<tr><td>' + e.qh + '</td><td>' + e.label + '</td><td>' + (e.prodLabel || '—') + '</td>' +
+    '<td>' + (e.actual || '待开') + '</td>' +
+    '<td>' + (e.settled ? (e.hit ? '<span class="hit">中</span>' : '<span class="miss">错</span>') : '<span class="mini">待结</span>') + '</td>' +
+    '<td>' + (e.settled ? (e.prodHit ? '<span class="hit">中</span>' : '<span class="miss">错</span>') : '<span class="mini">待结</span>') + '</td>' +
+    '<td class="num">' + (e.switchedFrom ? '切' : (e.waiting ? '观望' : '保')) + '</td></tr>'
+  ).join('') || '<tr><td colspan="7" class="mini">还没有记录</td></tr>';
+  $('shwNote').textContent = '这是影子账本：动态模型用和生产同一期的真实开奖数据提前冻结预测，开奖后自动结算，和生产账本完全分开、互不影响。策略参数：连续 ' + (shw.policy ? shw.policy.K : 6) + ' 期确认才切、切换后冷静 ' + (shw.policy ? shw.policy.COOL : 12) + ' 期、没依据最多观望 ' + (shw.policy ? shw.policy.WAIT_MAX : 2) + ' 期。';
 }
 
 let loading = false;
