@@ -325,11 +325,15 @@ async function load() {
 
   liveOK = !!live;
   $('stamp').textContent = '开奖数据 ' + (live ? '直连源站·秒级' : '走后台') +
-    (rep ? '　成绩更新 ' + rep.generatedAt : '') + '　· 每 15 秒自动刷新';
+    (rep ? '　成绩更新 ' + rep.generatedAt : '') + '　· 每 15 秒自动刷新' +
+    (rep && rep.dataVersion && rep.dataVersion.sha256
+      ? '　· 数据 ' + rep.dataVersion.count + ' 期 指纹 ' + rep.dataVersion.sha256.slice(0, 8)
+      : '');
   if (rep) {
     const q = rep.dataQuality || {};
     $('qbadge').textContent = q.usable ? ('数据正常 · ' + q.total + ' 期') : '数据异常';
     $('qbadge').className = 'badge ' + (q.usable ? 'good' : 'warn');
+    if (rep.ledgerIntegrity && rep.ledgerIntegrity.chainOk === false) $('qbadge').textContent += ' · 账本链异常';
     if (!q.usable) $('warnBox').innerHTML = '<div class="warnbar">数据校验没过，已暂停出新预测：' + ((q.issues || []).join('；')) + '</div>';
   }
 
