@@ -3,9 +3,9 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { normalizeRow, collect, CELLS, PAIRS } = require('./lib/core');
+const { loadDataset, fingerprint } = require('./lib/dataset');
 const { Engine, pickPair, MODEL_NAMES, CI } = require('./lib/learn');
 const { selectAdaptive, selectCold, priorFrom } = require('./lib/adapt');
-const { validate } = require('./validate');
 const { block, streaks, wilson } = require('./lib/stat');
 
 const ROOT = process.cwd();
@@ -24,10 +24,6 @@ function nowCST() {
   return d.toISOString().replace('T', ' ').slice(0, 19) + ' (UTC+8)';
 }
 function sha256(s) { return crypto.createHash('sha256').update(s).digest('hex'); }
-// 历史数据指纹：期号 + 号码 + 和值，任意一条被改都会变
-function histFingerprint(hist) {
-  return sha256(hist.map(h => h.qh + '|' + h.nums.join(',') + '|' + h.sum).join('\n'));
-}
 // 账本防篡改：哈希覆盖完整预测记录（组合/概率/模型版本/数据指纹/依据）
 // + 开奖结算结果；每条带前一条的 hash 串成链，改任何一条都会断链
 function canonicalEntry(e) {
@@ -72,40 +68,23 @@ function verifyChain(ledger) {
     process.exit(2);
   }
 
-  // 规整 + 去重 + 正序（原始层的非法/重复都要如实统计，不能悄悄吞掉）
-  const map = new Map();
-  let bad = 0, rawDup = 0, dupConflict = 0;
-  const invalidSamples = [];
-  for (const r of raw) {
-    const n = normalizeRow(r);
-    if (!n.ok) {
-      bad++;
-      if (invalidSamples.length < 5) invalidSamples.push(n.err);
-      continue;
-    }
-    const ex = map.get(n.item.qh);
-    if (ex) {
-      rawDup++;
-      if (ex.nums.join(',') !== n.item.nums.join(',')) dupConflict++;
-      continue;
-    }
-    map.set(n.item.qh, n.item);
-  }
-  const history = [...map.values()].sort((a, b) => a.qh - b.qh);
-  const historyHash = histFingerprint(history);
-  const dataVersion = { toQh: history[history.length - 1] ? history[history.length - 1].qh : 0, count: history.length, sha256: historyHash };
-  const quality = validate(history, {
-    rawCount: raw.length, invalidRows: bad, rawDup, invalidSamples, minCount: 20000,
-  });
-  if (dupConflict) {
-    quality.critical.push('重复期号内容冲突 ' + dupConflict + ' 条');
-    quality.issues = quality.critical.slice();
-    quality.ok = false;
-    quality.usable = false;
-  }
-  quality.source = source;
-  quality.badRows = bad;
-  quality.dataVersion = dataVersion;
+  // 规整 + 去重 + 校验 + 指纹：与审计/回放同一套口径（lib/dataset, fp-v2）
+  const ds = loadDataset(raw, { minCount: 20000 });
+  const history = ds.items;
+  const dataVersion = ds.dataVersion;
+  const quality = {
+    ok: ds.ok, usable: ds.ok, issues: ds.reasons, critical: ds.reasons,
+    checkedAt: new Date().toISOString(),
+    total: history.length, rawCount: ds.stats.rawCount,
+    invalidRows: ds.stats.invalidRows, dupConflict: ds.stats.dupConflict, badRows: ds.stats.invalidRows,
+    dupCount: ds.check.stats.dup, gapCount: ds.check.stats.gapCount, gaps: ds.check.stats.gaps,
+    notAscending: ds.check.stats.notAscending,
+    wrongNum: ds.check.stats.badNum, wrongSum: ds.check.stats.mismatchSum,
+    wrongCell: ds.check.stats.mismatchCell, wrongApi: ds.check.stats.apiMismatch,
+    from: ds.check.stats.from, to: ds.check.stats.to,
+    firstTime: ds.check.stats.fromTime, lastTime: ds.check.stats.toTime,
+    source, dataVersion, datasetCheck: 'shared lib/dataset (' + dataVersion.fpVersion + ')',
+  };
   writeJson(path.join(DATA, 'quality.json'), quality);
 
   // 数据量不够（备用源只有 60 期）时宁可不写，也不覆盖正确历史
@@ -127,7 +106,7 @@ function verifyChain(ledger) {
     fs.writeFileSync(path.join(DATA, 'history.csv'), csv, 'utf8');
     writeJson(manifestPath, {
       updatedAt: nowCST(), count: history.length, from: history[0].qh, to: history[history.length - 1].qh,
-      sha256: historyHash, source,
+      sha256: dataVersion.sha256, source,
       fields: ['qh', 'date', 'time', 'nums', 'sum', 'cell', 'form', 'span', 'bz', 'lh', 'xt'],
       note: '每日全量刷新一次；实时预测直接用现采数据，不依赖本文件',
     });
@@ -244,7 +223,7 @@ function verifyChain(ledger) {
         excess: formal.cellProbs,
       },
       modelVersion: 'v3-cold',
-      dataVersion: { toQh: lastQh, count: history.length, sha256: historyHash },
+      dataVersion: { toQh: lastQh, count: history.length, sha256: dataVersion.sha256 },
       basedOnQh: lastQh,
       settled: false,
     });

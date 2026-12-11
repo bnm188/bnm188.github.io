@@ -1,0 +1,84 @@
+name: PC28 数据审计与回测
+
+# 第二阶段：自动跑单测 + 2 万期审计 + 样本外回放，任何关键项不达标就让工作流失败
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'engine/**'
+      - 'tests/**'
+      - '.github/workflows/audit.yml'
+  schedule:
+    - cron: '0 2 * * *'   # 每天 UTC 02:00（北京时间 10:00）
+
+concurrency:
+  group: pc28-audit
+  cancel-in-progress: false   # 审计不做取消，避免半途中断留下无结论
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 单元测试（任一失败即中止）
+        run: |
+          set -e
+          for f in tests/*.test.js; do
+            echo "== 运行 $f"
+            node "$f"
+          done
+
+      - name: 数据审计（最近 2 万期，前 2000 训练 / 后 18000 样本外）
+        run: node engine/audit.js 2000 2>&1 | tee audit_run.log
+
+      - name: 逐期回放（同口径复算）
+        run: node engine/backtest.js 2000 2>&1 | tee backtest_run.log
+
+      - name: 产物校验（期数/指纹/异常/Holm 不达标即失败）
+        run: node tests/check_audit.js
+
+      - name: 写行动摘要
+        run: |
+          node -e "
+            const a = require('./data/audit.json');
+            console.log('数据窗口', a.data.dataVersion.from, '-', a.data.dataVersion.to);
+            console.log('指纹', a.data.dataVersion.fpVersion, a.data.dataVersion.sha256);
+            console.log('测试期数', a.strict.tested, '模型数', Object.keys(a.strict.perModelLengths).length);
+          "
+          echo "### 模型命中率（样本外 18000 期）" >> $GITHUB_STEP_SUMMARY
+          echo "| 模型 | 命中率 | 命中/测试 |" >> $GITHUB_STEP_SUMMARY
+          echo "|---|---|---|" >> $GITHUB_STEP_SUMMARY
+          node -e "
+            const a = require('./data/audit.json');
+            for (const m of a.backtest.models) {
+              console.log('| ' + m.key + ' | ' + (m.rate * 100).toFixed(2) + '% | ' + m.hit + '/' + m.n + ' |');
+            }
+          " >> $GITHUB_STEP_SUMMARY
+
+      - name: 上传审计证据
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pc28-audit
+          if-no-files-found: warn
+          retention-days: 30
+          path: |
+            data/audit.json
+            data/audit.log
+            data/anomalies.json
+            data/backtest.json
+            data/backtest_predictions.csv
+            data/dataset_check.json
+            audit_run.log
+            backtest_run.log

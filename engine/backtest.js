@@ -2,27 +2,26 @@
 // 历史回放：严格只往前看，逐期重算，不偷跑
 const fs = require('fs');
 const path = require('path');
-const { collect, normalizeRow, CELLS, PAIRS } = require('./lib/core');
+const { collect, CELLS, PAIRS } = require('./lib/core');
 const { Engine, pickPair, CI } = require('./lib/learn');
 const { selectAdaptive, selectCold, priorFrom } = require('./lib/adapt');
 const { block } = require('./lib/stat');
+const { loadDataset } = require('./lib/dataset');
 
 const WARM = Number(process.argv[2] || 2000);
 
 (async () => {
   const c = await collect(20000, null, true);
-  if (c.rows.length < 20000) { console.error('采集条数不足 ' + c.rows.length); process.exit(2); }
-  const map = new Map();
-  let invalidRows = 0, rawDup = 0;
-  for (const r of c.rows) {
-    const n = normalizeRow(r);
-    if (!n.ok) { invalidRows++; continue; }
-    if (map.has(n.item.qh)) { rawDup++; continue; }
-    map.set(n.item.qh, n.item);
+  const ds = loadDataset(c.rows, { window: 20000, minCount: 20000 });
+  if (!ds.ok) {
+    console.error('[致命] 数据集校验不通过，阻止回放：');
+    for (const r of ds.reasons) console.error('  - ' + r);
+    fs.mkdirSync('data', { recursive: true });
+    fs.writeFileSync(path.join('data', 'dataset_check.json'), JSON.stringify({ checkedAt: new Date().toISOString(), ok: false, reasons: ds.reasons, stats: ds.stats, check: ds.check }, null, 1));
+    process.exit(2);
   }
-  const all = [...map.values()].sort((a, b) => a.qh - b.qh);
-  if (all.length < 20000) { console.error('去重后条数不足 ' + all.length); process.exit(2); }
-  const hist = all.slice(-20000);
+  const hist = ds.items;
+  const invalidRows = ds.stats.invalidRows, rawDup = ds.stats.rawDup;
   const engine = new Engine(hist);
   const keys = ['hist', 'streak', 'reversal', 'cross', 'numform', 'multiwindow', 'transition', 'ensemble'];
   const res = {}; keys.forEach(k => res[k] = []);
