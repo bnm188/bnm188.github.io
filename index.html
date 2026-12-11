@@ -171,6 +171,16 @@ body{overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){
   .cd::before,.cd[data-phase="red"] .big{animation:none}
 }
+/* ===== 等待开奖：倒计时归零、新期还没写入时的状态 ===== */
+.cd .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(90,170,255,.30);border-top-color:#4da3ff;border-radius:50%;animation:cdSpin .85s linear infinite;margin-right:8px;vertical-align:-2px}
+@keyframes cdSpin{to{transform:rotate(360deg)}}
+.cd[data-phase="wait"]{background:linear-gradient(160deg,#0a1424,#101828);border-color:#24507f}
+.cd[data-phase="wait"]::before{opacity:.5;background:radial-gradient(120% 110% at 18% -10%,rgba(77,163,255,.18),transparent 66%)}
+.cd[data-phase="wait"] .ttl{color:#e8f1ff}
+.cd[data-phase="wait"] .big{display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;color:#eef4ff;letter-spacing:.5px;margin:22px 0 20px;min-height:44px}
+.cd[data-phase="wait"] .bar{background:#14243a}
+.cd[data-phase="wait"] .bar i{background:linear-gradient(90deg,#1e5fa8,#4da3ff)}
+.cd[data-phase="wait"] .foot{color:#9fb3cc}
 
 /* ===== 手机/平板排版优化：只动显示，不碰任何数据与判断 ===== */
 @media (max-width:900px){
@@ -297,7 +307,7 @@ body{overflow-x:hidden}
 
   <div class="top">
     <div class="card cd" id="cdCard">
-      <div class="ttl"><span>距 下 期 开 奖</span><span id="cdQh">—</span></div>
+      <div class="ttl"><span id="cdTtl">距 下 期 开 奖</span><span id="cdQh">—</span></div>
       <div class="big" id="cdTime">--<small>分</small>--<small>秒</small></div>
       <div class="bar"><i id="cdBar"></i></div>
       <div class="foot"><span id="cdLast">上次开奖 —</span><span id="cdState">正常运行</span></div>
@@ -863,7 +873,7 @@ initGate();
 function cdPhase(ms) {
   const c = $('cdCard');
   if (!c) return;
-  const p = ms <= 0 ? 'flat' : (ms <= 30000 ? 'red' : (ms <= 60000 ? 'yellow' : 'green'));
+  const p = typeof ms === 'string' ? ms : (ms <= 0 ? 'flat' : (ms <= 30000 ? 'red' : (ms <= 60000 ? 'yellow' : 'green')));
   if (c.dataset.phase !== p) c.dataset.phase = p;
 }
 
@@ -873,18 +883,23 @@ function tick() {
   const overdue = Date.now() - LAST_DRAW;
   if (overdue > 4.5 * 60000) {
     cdPhase(-1);
+    $('cdTtl').textContent = '距 下 期 开 奖';
     // 长时间没出新期：维护或停盘
     $('cdTime').innerHTML = '<span style="font-size:26px">维护中 · 等开奖</span>';
     $('cdBar').style.width = '100%';
     $('cdState').textContent = '距上次开奖 ' + Math.floor(overdue / 60000) + ' 分钟';
     $('cdLast').textContent = '上次开奖 ' + new Date(LAST_DRAW).toTimeString().slice(0, 8) + ' · 停盘中';
   } else if (left <= 0) {
-    cdPhase(-1);
-    $('cdTime').innerHTML = '00<small>分</small>00<small>秒</small>';
+    cdPhase('wait');
+    $('cdTtl').innerHTML = '<span class="spin"></span>正在开奖中';
+    $('cdTime').innerHTML = '等待开奖结果…';
     $('cdBar').style.width = '100%';
-    $('cdState').textContent = '本期还没出，已等 ' + Math.floor(overdue / 1000) + ' 秒';
+    $('cdLast').textContent = '新期写入后自动更新';
+    $('cdState').textContent = '';
   } else {
     cdPhase(left);
+    $('cdTtl').textContent = '距 下 期 开 奖';
+    $('cdLast').textContent = '上次开奖 ' + new Date(LAST_DRAW).toTimeString().slice(0, 8);
     const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
     $('cdTime').innerHTML = String(m).padStart(2, '0') + '<small>分</small>' + String(s).padStart(2, '0') + '<small>秒</small>';
     $('cdBar').style.width = Math.min(100, (1 - left / CYCLE) * 100) + '%';
