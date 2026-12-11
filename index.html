@@ -382,7 +382,7 @@ function tick() {
   if (!NEXT_DRAW) return;
   const left = NEXT_DRAW - Date.now();
   const overdue = Date.now() - LAST_DRAW;
-  if (overdue > 8 * 60000) {
+  if (overdue > 4.5 * 60000) {
     // 长时间没出新期：维护或停盘
     $('cdTime').innerHTML = '<span style="font-size:26px">维护中 · 等开奖</span>';
     $('cdBar').style.width = '100%';
