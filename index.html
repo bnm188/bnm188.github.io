@@ -14493,6 +14493,9 @@ function masKeepRead() {
               _sg += s.name + '：<b style="color:' + (s.pnl >= 0 ? '#4FD98C' : '#F1564A') + '">' + s.hit + '/' + s.n + '（' + s.rate + '%）</b>　';
             });
             _sg += '</div>';
+            _sg += '<div style="font-size:11.5px;color:#c9b98a;margin-top:7px;line-height:1.75;border-left:2px solid rgba(227,185,120,.5);padding-left:8px;">'
+              + '要是四格全买，就<b style="color:#fff">把把都中</b>——可每期只赚 0.2 注，' + _S.total + ' 期下来 +' + _S.fourPnl + ' 注，比押两格少 ' + (_S.pnl - _S.fourPnl).toFixed(1) + ' 注。'
+              + '想全中就全买，想多赚就押两格，这俩不能兼得。</div>';
             var _dots = '';
             _S.tail.forEach(function (t) {
               _dots += '<span title="' + t.qh + ' 开' + t.open + '" style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;background:' + (t.hit ? '#4FD98C' : '#F1564A') + ';"></span>';
@@ -14547,9 +14550,11 @@ function masKeepRead() {
       else { cw = 0; cur++; if (cur > maxLose) maxLose = cur; }
     });
     var tot = book[n - 1].cum;
+    var fourPnl = +(n * (ODDS - 4)).toFixed(1);
     return {
       total: n, hit: hp, rate: +(hp * 100 / n).toFixed(1),
       pnl: +tot.toFixed(1), per: +(tot / n).toFixed(2),
+      fourPnl: fourPnl, fourPer: +(ODDS - 4).toFixed(2),
       maxLose: maxLose, maxWin: maxWin,
       lastQh: book[n - 1].qh, lastOpen: book[n - 1].open, lastHit: book[n - 1].hit,
       segs: segs, tail: book.slice(-15)
