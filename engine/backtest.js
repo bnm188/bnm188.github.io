@@ -10,10 +10,19 @@ const { block } = require('./lib/stat');
 const WARM = Number(process.argv[2] || 2000);
 
 (async () => {
-  const c = await collect(20000);
+  const c = await collect(20000, null, true);
+  if (c.rows.length < 20000) { console.error('采集条数不足 ' + c.rows.length); process.exit(2); }
   const map = new Map();
-  for (const r of c.rows) { const n = normalizeRow(r); if (n.ok && !map.has(n.item.qh)) map.set(n.item.qh, n.item); }
-  const hist = [...map.values()].sort((a, b) => a.qh - b.qh);
+  let invalidRows = 0, rawDup = 0;
+  for (const r of c.rows) {
+    const n = normalizeRow(r);
+    if (!n.ok) { invalidRows++; continue; }
+    if (map.has(n.item.qh)) { rawDup++; continue; }
+    map.set(n.item.qh, n.item);
+  }
+  const all = [...map.values()].sort((a, b) => a.qh - b.qh);
+  if (all.length < 20000) { console.error('去重后条数不足 ' + all.length); process.exit(2); }
+  const hist = all.slice(-20000);
   const engine = new Engine(hist);
   const keys = ['hist', 'streak', 'reversal', 'cross', 'numform', 'multiwindow', 'transition', 'ensemble'];
   const res = {}; keys.forEach(k => res[k] = []);
@@ -22,12 +31,14 @@ const WARM = Number(process.argv[2] || 2000);
   for (const p of PAIRS) res['fix_' + p.join('_')] = [];
 
   const acc = {}; keys.forEach(k => acc[k] = []);      // 每个模型最近命中记录
+  // 常年占比：从第 0 期到"该期之前"的全部历史（与正式预测同口径）
   const cellCounts = [0, 0, 0, 0];
+  for (let k = 0; k < WARM; k++) cellCounts[CI[hist[k].cell]]++;
   const picks = [];                                     // 最近用过的组合（新的在前）
   const usedPairs = {};
 
   for (let i = WARM; i < hist.length; i++) {
-    if (i > WARM) cellCounts[CI[hist[i - 1].cell]]++;   // 用 i 期之前的历史算常年占比
+    if (i > WARM) cellCounts[CI[hist[i - 1].cell]]++;
     engine.growTo(i - 2);
     const m = i - 1;
     const d = engine.allDists(m);
@@ -40,7 +51,7 @@ const WARM = Number(process.argv[2] || 2000);
     for (const p of PAIRS) res['fix_' + p.join('_')].push({ hit: p.indexOf(actual) >= 0 });
 
     // 自适应：模型按近 200 期表现加权 + 只押"偏离常年"的两格
-    const prior = priorFrom(cellCounts, i - WARM > 0 ? i - WARM : 1);
+    const prior = priorFrom(cellCounts, i);
     const models = keys.map(k => {
       const rec = acc[k].slice(-200);
       const n = rec.length, h = rec.filter(Boolean).length;
@@ -82,11 +93,27 @@ const WARM = Number(process.argv[2] || 2000);
   }
   const pairsUsed = Object.keys(usedPairs).sort((a, b) => usedPairs[b] - usedPairs[a])
     .map(k => ({ label: k, n: usedPairs[k], share: Math.round(usedPairs[k] / res.adaptive.length * 1000) / 10 }));
+
+  const tested = hist.length - WARM;
+  if (res.adaptive.length !== tested) { console.error('回放期数 ' + res.adaptive.length + ' ≠ ' + tested); process.exit(2); }
+
+  // 样本外固定基准：只用训练段（前 WARM 期）频率选两格，测试段逐期统计
+  const tc = [0, 0, 0, 0];
+  for (let k = 0; k < WARM; k++) tc[CI[hist[k].cell]]++;
+  const order = [0, 1, 2, 3].sort((a, b) => tc[b] - tc[a]);
+  const oosPair = [CELLS[order[0]], CELLS[order[1]]];
+  const oosList = [];
+  for (let i = WARM; i < hist.length; i++) oosList.push({ hit: oosPair.indexOf(hist[i].cell) >= 0 });
+  const ob = block(oosList);
+  const oosRow = { pair: oosPair.join('＋'), n: ob.n, hit: ob.hit, rate: ob.rate, ci: ob.ci };
+
   const out = {
     generatedAt: new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('T', ' ').slice(0, 19) + ' (UTC+8)',
     testedPeriods: [hist[WARM].qh, hist[hist.length - 1].qh],
     testedCount: res.adaptive.length,
-    baseline: 0.53,
+    testedExpected: tested,
+    dataCheck: { required: 20000, fetchedRows: c.rows.length, usedRows: hist.length, invalidRows, rawDup },
+    oosFixed: oosRow,
     summary,
     adaptivePairs: pairsUsed,
   };

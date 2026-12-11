@@ -23,10 +23,17 @@ function formOf(nums) {
   return '杂六';
 }
 
+// 严格解析：必须恰好 3 段、每段是单个 0-9 数字；有任何多余/非法字符直接判废
 function parseNums(pc28) {
-  if (!pc28) return null;
-  const arr = String(pc28).split(/[+,]/).map(x => Number(x)).filter(x => x >= 0 && x <= 9);
-  return arr.length === 3 ? arr : null;
+  if (pc28 === null || pc28 === undefined) return null;
+  const parts = String(pc28).replace(/\s+/g, '').split(/[+,]/);
+  if (parts.length !== 3) return null;
+  const arr = [];
+  for (const p of parts) {
+    if (!/^[0-9]$/.test(p)) return null;
+    arr.push(Number(p));
+  }
+  return arr;
 }
 
 // 把接口一条记录规整成标准条目；返回 {ok, item, err}
@@ -95,17 +102,21 @@ function fetchSuper60() {
 // 数据量不够时宁可不写盘，也不让残缺数据覆盖正确历史。
 function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
 
-async function collect(limit) {
+async function collect(limit, fetcher, strict) {
   const want = limit || 20000;
+  const fetchFn = fetcher || fetchJnd28;
   let lastErr = null;
   for (let i = 0; i < 3; i++) {
     try {
-      const d = await fetchJnd28(want);
-      if (d.length > Math.min(5000, want * 0.9)) return { rows: d, source: 'jnd28', attempts: i + 1 };
-      lastErr = new Error('jnd28 条数不足 ' + d.length);
+      const d = await fetchFn(want);
+      // 严格：必须拿满请求的期数，少一条都算不完整
+      if (Array.isArray(d) && d.length >= want) return { rows: d, source: 'jnd28', attempts: i + 1, required: want };
+      lastErr = new Error('jnd28 数据不完整：只拿到 ' + (Array.isArray(d) ? d.length : '非数组') + ' 条，要求 ' + want);
     } catch (e) { lastErr = e; }
     if (i < 2) await sleep(3000);
   }
+  // 严格模式：拿不满就报错，绝不拿 60 期残数据冒充完整历史
+  if (strict) throw lastErr || new Error('采集失败：未拿满 ' + want + ' 条');
   // 备用源：只给最近 60 期
   try {
     const d2 = await fetchSuper60();
@@ -115,8 +126,8 @@ async function collect(limit) {
 }
 
 async function collectFromUrl(url) {
-  // Actions 里允许改源，保留统一入口
-  return collect(20000);
+  // Actions 里允许改源，保留统一入口（严格：拿不满不出报告）
+  return collect(20000, null, true);
 }
 
-module.exports = { CELLS, PAIRS, classifySum, formOf, normalizeRow, collect, collectFromUrl };
+module.exports = { CELLS, PAIRS, classifySum, formOf, parseNums, normalizeRow, collect, collectFromUrl };

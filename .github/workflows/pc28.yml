@@ -1,15 +1,12 @@
 name: PC28 auto predict & settle
 
-# 采集策略：短周期、幂等的单轮任务。
-# 每 5 分钟唤醒一次，单轮盯 4 分 40 秒（20 秒一轮），跑完就退出。
-# 这样不会被下一次唤醒"杀掉重启"，也不会长时间占用 runner；
-# 同时 4 分 40 秒 > 一期 3.5 分钟，正常不漏期。
+# 短周期、幂等的单轮任务：每 5 分钟唤醒一次，单轮最多盯 120 秒（20 秒一轮），跑完就退出。
+# 不在这里跑回放/审计（那玩意几分钟，会把 runner 占满、把后面的唤醒挤成排队）。
+# 回放与审计由人工跑完把 data/backtest.json、data/audit.json 提交进来，页面只读。
 
 on:
   schedule:
     - cron: "*/5 * * * *"
-  push:
-    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -17,12 +14,12 @@ permissions:
 
 concurrency:
   group: pc28-engine
-  cancel-in-progress: false
+  cancel-in-progress: false      # 不打断正在跑的那轮，避免采集中途被杀
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,21 +29,13 @@ jobs:
         with:
           node-version: "20"
 
-      - name: 回放（没有或超过 24 小时才跑）
-        run: |
-          if [ ! -f data/backtest.json ] || [ -n "$(find data/backtest.json -mmin +1440)" ]; then
-            node engine/backtest.js || echo "回放失败，跳过（不影响实时预测）"
-          else
-            echo "回放结果还新，跳过"
-          fi
-
-      - name: 盯盘（每 20 秒一轮，出现新期立刻推送；连续失败 3 轮判为异常）
+      - name: 单轮盯盘（20 秒一轮，最长 120 秒，失败 3 次即退出）
         run: |
           git config user.name "pc28-bot"
           git config user.email "pc28-bot@users.noreply.github.com"
           LAST=""
           FAILS=0
-          END=$((SECONDS+280))
+          END=$((SECONDS+120))
           while [ $SECONDS -lt $END ]; do
             if node engine/run.js; then
               FAILS=0
@@ -55,17 +44,22 @@ jobs:
                 git add data
                 if ! git diff --cached --quiet; then
                   git commit -q -m "data: 第${QH}期 $(TZ=Asia/Shanghai date +%Y-%m-%dT%H:%M+08) [skip ci]" || true
-                  git pull --rebase -q origin main || true
-                  git push -q origin main || echo "推送失败，下一轮重试"
+                  if ! git pull --rebase -q origin main; then
+                    git rebase --abort 2>/dev/null || true
+                    echo "rebase 冲突，本轮不推送，等下一轮"
+                  else
+                    git push -q origin main || echo "推送失败，下一轮重试"
+                  fi
                 fi
                 LAST=$QH
                 echo "已更新到第 $QH 期"
               fi
             else
+              RC=$?
               FAILS=$((FAILS+1))
-              echo "本轮采集失败（连续第 $FAILS 次）"
+              echo "本轮失败（连续第 $FAILS 次，退出码 $RC）"
               if [ $FAILS -ge 3 ]; then
-                echo "::error::连续 3 轮采集失败，本轮任务判为异常，等下一轮唤醒"
+                echo "::error::连续 3 轮失败，本轮判异常，等下一轮唤醒"
                 exit 1
               fi
               sleep 10

@@ -28,23 +28,36 @@ function sha256(s) { return crypto.createHash('sha256').update(s).digest('hex');
 function histFingerprint(hist) {
   return sha256(hist.map(h => h.qh + '|' + h.nums.join(',') + '|' + h.sum).join('\n'));
 }
-// 账本防篡改：每条带前一条的 hash，形成链；改历史条目就会断链
+// 账本防篡改：哈希覆盖完整预测记录（组合/概率/模型版本/数据指纹/依据）
+// + 开奖结算结果；每条带前一条的 hash 串成链，改任何一条都会断链
+function canonicalEntry(e) {
+  return JSON.stringify({
+    qh: e.qh, cells: e.cells, label: e.label, prob: e.prob, cellProbs: e.cellProbs,
+    modelVersion: e.modelVersion, basedOnQh: e.basedOnQh, createdAt: e.createdAt,
+    dataVersion: e.dataVersion, models: e.models, basis: e.basis,
+    actual: e.actual, hit: e.hit, settled: !!e.settled, settledAt: e.settledAt,
+  });
+}
 function hashEntry(prevHash, e) {
-  return sha256(prevHash + '|' + e.qh + '|' + (e.cells || []).join(',') + '|' + (e.createdAt || '') + '|' + (e.label || ''));
+  return sha256(prevHash + '|' + canonicalEntry(e));
 }
 function rebuildChain(ledger) {
   let prev = 'GENESIS';
   for (const e of ledger.entries) { e.entryHash = hashEntry(prev, e); prev = e.entryHash; }
+  ledger.chainVersion = 2;
   return prev;
 }
 function verifyChain(ledger) {
   let prev = 'GENESIS';
+  let checked = 0;
   for (const e of ledger.entries) {
+    if (!e.entryHash) return { ok: false, badQh: e.qh, reason: '缺少 entryHash', checked };
     const h = hashEntry(prev, e);
-    if (e.entryHash && e.entryHash !== h) return { ok: false, badQh: e.qh };
-    prev = e.entryHash || h;
+    if (e.entryHash !== h) return { ok: false, badQh: e.qh, reason: '内容与哈希不符', checked };
+    prev = h;
+    checked++;
   }
-  return { ok: true };
+  return { ok: true, checked };
 }
 
 (async () => {
@@ -52,26 +65,44 @@ function verifyChain(ledger) {
   let source = 'jnd28';
   let raw = [];
   try {
-    const c = await collect(20000);
+    const c = await collect(20000, null, true);
     raw = c.rows; source = c.source;
   } catch (e) {
     console.error('采集失败：' + e.message);
     process.exit(2);
   }
 
-  // 规整 + 去重 + 正序
+  // 规整 + 去重 + 正序（原始层的非法/重复都要如实统计，不能悄悄吞掉）
   const map = new Map();
-  let bad = 0;
+  let bad = 0, rawDup = 0, dupConflict = 0;
+  const invalidSamples = [];
   for (const r of raw) {
     const n = normalizeRow(r);
-    if (!n.ok) { bad++; continue; }
+    if (!n.ok) {
+      bad++;
+      if (invalidSamples.length < 5) invalidSamples.push(n.err);
+      continue;
+    }
     const ex = map.get(n.item.qh);
-    if (!ex) map.set(n.item.qh, n.item);
+    if (ex) {
+      rawDup++;
+      if (ex.nums.join(',') !== n.item.nums.join(',')) dupConflict++;
+      continue;
+    }
+    map.set(n.item.qh, n.item);
   }
   const history = [...map.values()].sort((a, b) => a.qh - b.qh);
   const historyHash = histFingerprint(history);
   const dataVersion = { toQh: history[history.length - 1] ? history[history.length - 1].qh : 0, count: history.length, sha256: historyHash };
-  const quality = validate(history);
+  const quality = validate(history, {
+    rawCount: raw.length, invalidRows: bad, rawDup, invalidSamples, minCount: 20000,
+  });
+  if (dupConflict) {
+    quality.critical.push('重复期号内容冲突 ' + dupConflict + ' 条');
+    quality.issues = quality.critical.slice();
+    quality.ok = false;
+    quality.usable = false;
+  }
   quality.source = source;
   quality.badRows = bad;
   quality.dataVersion = dataVersion;
@@ -104,6 +135,23 @@ function verifyChain(ledger) {
 
   const ledgerPath = path.join(DATA, 'ledger.json');
   const ledger = readJson(ledgerPath, { version: 1, entries: [] });
+
+  // 账本完整性：读盘后立刻验链，验不过就隔离退出，绝不覆盖原记录
+  let chainInfo = { chainOk: true, checked: 0, migrated: false };
+  if ((ledger.chainVersion || 1) < 2) {
+    rebuildChain(ledger);
+    chainInfo = { chainOk: true, checked: ledger.entries.length, migrated: true, note: '哈希算法升级到 v2：覆盖完整预测记录 + 数据指纹 + 结算结果' };
+  } else {
+    const chk = verifyChain(ledger);
+    if (!chk.ok) {
+      writeJson(path.join(DATA, 'ledger_quarantine.json'), {
+        detectedAt: nowCST(), reason: chk.reason, badQh: chk.badQh, checked: chk.checked, ledger,
+      });
+      console.error('账本链校验失败：' + chk.reason + '（期号 ' + chk.badQh + '），已隔离，本轮不预测不改账本');
+      process.exit(3);
+    }
+    chainInfo = { chainOk: true, checked: chk.checked };
+  }
   const byQh = new Map(history.map(h => [h.qh, h]));
 
   // 1) 结算已开奖的预测
@@ -207,9 +255,9 @@ function verifyChain(ledger) {
   const report = buildReport({ history, ledger, settledList, engine, nextQh, formal: created ? ledger.entries.find(e => e.qh === nextQh) : ledger.entries.find(e => e.qh === nextQh), quality, source });
   report.backtest = readJson(path.join(DATA, 'backtest.json'), null);
   report.audit = readJson(path.join(DATA, 'audit.json'), null) ? { available: true } : { available: false };
-  const chainCheck = verifyChain(ledger);      // 先验链（查上一轮有没有被改过）
-  rebuildChain(ledger);                         // 再补/续链
-  report.ledgerIntegrity = { chainOk: chainCheck.ok, badQh: chainCheck.badQh || null, entries: ledger.entries.length };
+  const chainCheck = { ok: true };
+  rebuildChain(ledger);                         // 结算/追加后重算（前面已验证通过）
+  report.ledgerIntegrity = chainInfo;
 
   writeJson(ledgerPath, ledger);
   writeJson(path.join(DATA, 'report.json'), report);
