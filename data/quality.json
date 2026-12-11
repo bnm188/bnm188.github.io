@@ -2,7 +2,7 @@
  "ok": true,
  "issues": [],
  "critical": [],
- "checkedAt": "2026-12-11T14:27:36.240Z",
+ "checkedAt": "2026-12-11T14:28:19.296Z",
  "total": 20000,
  "rawCount": 20000,
  "invalidRows": 0,
@@ -17,16 +17,16 @@
  "wrongDs": 0,
  "wrongCell": 0,
  "minCount": 20000,
- "from": 3497347,
- "to": 3517346,
- "firstTime": "2026-10-23 04:18:00",
- "lastTime": "2026-12-11 22:24:30",
+ "from": 3497348,
+ "to": 3517347,
+ "firstTime": "2026-10-23 04:21:30",
+ "lastTime": "2026-12-11 22:28:00",
  "usable": true,
  "source": "jnd28",
  "badRows": 0,
  "dataVersion": {
-  "toQh": 3517346,
+  "toQh": 3517347,
   "count": 20000,
-  "sha256": "9ddef22dfd91be66c0d9e981107d6f615ef6c8449be3d96ee7550dd93dade145"
+  "sha256": "b58547363778d48a28744dfeaeaab0226f3411546b5f75f4b71ca513c3ea304c"
  }
 }

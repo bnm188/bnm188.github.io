@@ -6717,8 +6717,146 @@
     "sha256": "9ddef22dfd91be66c0d9e981107d6f615ef6c8449be3d96ee7550dd93dade145"
    },
    "basedOnQh": 3517346,
+   "settled": true,
+   "entryHash": "aff1348838fc646f9b6b55ea9c0f06f587c299fa62449917254e0cca4febe2d7",
+   "actual": {
+    "nums": [
+     8,
+     8,
+     6
+    ],
+    "sum": 22,
+    "cell": "大双"
+   },
+   "hit": false,
+   "settledAt": "2026-12-11 22:28:19 (UTC+8)"
+  },
+  {
+   "qh": 3517348,
+   "createdAt": "2026-12-11 22:28:19 (UTC+8)",
+   "cells": [
+    "大双",
+    "小单"
+   ],
+   "label": "大双＋小单",
+   "prob": 0.529,
+   "cellProbs": {
+    "大单": 0.236,
+    "大双": 0.263,
+    "小单": 0.267,
+    "小双": 0.234
+   },
+   "models": {
+    "hist": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "streak": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "reversal": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "cross": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "numform": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "multiwindow": {
+     "label": "小双＋大单",
+     "cells": [
+      "小双",
+      "大单"
+     ]
+    },
+    "transition": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "ensemble": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "adaptive": {
+     "label": "大单＋小双",
+     "cells": [
+      "大单",
+      "小双"
+     ]
+    }
+   },
+   "shape": {
+    "lastCell": "大双",
+    "streak": 2,
+    "streakCap": 2,
+    "shapeCat": "repeat",
+    "shapeName": "重复",
+    "alt": 0,
+    "form": "对子",
+    "band": "S27",
+    "sum": 22
+   },
+   "sample": 1059,
+   "basis": {
+    "basePair": "大双＋小单",
+    "baseScore": 0.529,
+    "shifted": false,
+    "kickedCold": null,
+    "cold": {
+     "cell": "大双",
+     "z": 1.78,
+     "n": 19,
+     "W": 100,
+     "share": 0.19
+    },
+    "probPair": {
+     "大单": 0.236,
+     "大双": 0.263,
+     "小单": 0.267,
+     "小双": 0.234
+    },
+    "excess": {
+     "大单": 0.23629203750122058,
+     "大双": 0.2627450708014701,
+     "小单": 0.26673266215003555,
+     "小双": 0.23423022954727388
+    }
+   },
+   "modelVersion": "v3-cold",
+   "dataVersion": {
+    "toQh": 3517347,
+    "count": 20000,
+    "sha256": "b58547363778d48a28744dfeaeaab0226f3411546b5f75f4b71ca513c3ea304c"
+   },
+   "basedOnQh": 3517347,
    "settled": false,
-   "entryHash": "99638ad93f89c3cf2c285449bf5f5023953843c27ab0ba1f6e32f24c4326c4c3"
+   "entryHash": "5cdb49c50d81adf211c754fe5f8d07ad532bb1766961d411f244bced969c0a1d"
   }
  ],
  "chainVersion": 2
