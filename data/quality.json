@@ -1,7 +1,7 @@
 {
  "ok": true,
  "issues": [],
- "checkedAt": "2026-12-11T14:14:12.433Z",
+ "checkedAt": "2026-12-11T14:17:47.929Z",
  "total": 20000,
  "dupCount": 0,
  "gapCount": 0,
@@ -9,16 +9,16 @@
  "wrongSum": 0,
  "wrongDx": 0,
  "wrongDs": 0,
- "from": 3497344,
- "to": 3517343,
- "firstTime": "2026-10-23 04:07:30",
- "lastTime": "2026-12-11 22:14:00",
+ "from": 3497345,
+ "to": 3517344,
+ "firstTime": "2026-10-23 04:11:00",
+ "lastTime": "2026-12-11 22:17:30",
  "usable": true,
  "source": "jnd28",
  "badRows": 0,
  "dataVersion": {
-  "toQh": 3517343,
+  "toQh": 3517344,
   "count": 20000,
-  "sha256": "8965cfe4fc51086e0fe41c9219bbaa4e0b364313840bef381278c9044c78f223"
+  "sha256": "ca6f2de298aebb1b99ea8c916bea74a8c4e24a67ab9daeee2b55d9ec76a0b68b"
  }
 }
