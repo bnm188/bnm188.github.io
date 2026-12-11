@@ -13,12 +13,12 @@
   "version": "dynamic-v1"
  },
  "state": {
-  "hold": null,
+  "hold": "大双＋小单",
   "pendN": 0,
   "pendLab": null,
   "coolUntil": 3517499,
   "waitRun": 2,
-  "updatedAt": "2026-12-12 07:28:08 (UTC+8)"
+  "updatedAt": "2026-12-12 07:31:08 (UTC+8)"
  },
  "entries": [
   {
@@ -5531,7 +5531,104 @@
      "score": -1.298
     }
    ],
-   "holdAfter": null
+   "holdAfter": null,
+   "settled": true,
+   "actual": "小单",
+   "hit": false,
+   "prodHit": true,
+   "settledAt": "2026-12-12 07:31:08 (UTC+8)"
+  },
+  {
+   "qh": 3517503,
+   "frozenAt": "2026-12-12 07:31:08 (UTC+8)",
+   "modelVersion": "dynamic-v1",
+   "form": "对子",
+   "formState": "正常",
+   "cells": [
+    "大双",
+    "小单"
+   ],
+   "label": "大双＋小单",
+   "prob": 0.527,
+   "cellProbs": {
+    "大单": 0.233,
+    "大双": 0.26,
+    "小单": 0.267,
+    "小双": 0.24
+   },
+   "prodCells": [
+    "大双",
+    "小单"
+   ],
+   "prodLabel": "大双＋小单",
+   "prodProb": 0.526,
+   "kept": false,
+   "switchedFrom": null,
+   "reason": "初始建仓，沿用生产组合作为起点",
+   "waiting": false,
+   "scores": [
+    {
+     "label": "小单＋小双",
+     "i": 2,
+     "j": 3,
+     "z": 1.18,
+     "trend": 0.14,
+     "modelP": 0.507,
+     "base": 0.501,
+     "score": 1.478
+    },
+    {
+     "label": "大单＋小双",
+     "i": 0,
+     "j": 3,
+     "z": 0.698,
+     "trend": -0.05,
+     "modelP": 0.473,
+     "base": 0.4652,
+     "score": 0.621
+    },
+    {
+     "label": "大双＋小双",
+     "i": 1,
+     "j": 3,
+     "z": -0.072,
+     "trend": 0.05,
+     "modelP": 0.5,
+     "base": 0.5036,
+     "score": 0.017
+    },
+    {
+     "label": "大单＋小单",
+     "i": 0,
+     "j": 2,
+     "z": 0.072,
+     "trend": -0.05,
+     "modelP": 0.5,
+     "base": 0.4964,
+     "score": -0.017
+    },
+    {
+     "label": "大双＋小单",
+     "i": 1,
+     "j": 2,
+     "z": -0.698,
+     "trend": 0.05,
+     "modelP": 0.527,
+     "base": 0.5348,
+     "score": -0.621
+    },
+    {
+     "label": "大单＋大双",
+     "i": 0,
+     "j": 1,
+     "z": -1.18,
+     "trend": -0.14,
+     "modelP": 0.493,
+     "base": 0.499,
+     "score": -1.478
+    }
+   ],
+   "holdAfter": "大双＋小单"
   }
  ],
  "summary": {
@@ -5548,6 +5645,6 @@
    "hit": 2,
    "prodHit": 8
   },
-  "updatedAt": "2026-12-12 07:28:08 (UTC+8)"
+  "updatedAt": "2026-12-12 07:31:08 (UTC+8)"
  }
 }
