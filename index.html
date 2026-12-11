@@ -271,6 +271,15 @@ const $ = id => document.getElementById(id);
 const pct = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(1) + '%';
 const pct0 = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(0) + '%';
 const RAW = 'https://raw.githubusercontent.com/bnm188/bnm188.github.io/main/data/';  // 备用源
+// 快取：只读 Pages，短超时、不回退 raw（raw 有 5 分钟缓存，救不了实时）
+async function jFast(name, ms) {
+  const t = Date.now() + '-' + Math.random().toString(36).slice(2);
+  try {
+    const r = await fetch('./data/' + name + '?t=' + t, { cache: 'no-store', signal: AbortSignal.timeout(ms || 3500) });
+    if (r.ok) return await r.json();
+  } catch (e) { /* 这轮没拿到就算了 */ }
+  return null;
+}
 async function j(name) {
   const t = Date.now() + '-' + Math.random().toString(36).slice(2);   // 每次唯一，专治缓存
   try {
@@ -286,7 +295,7 @@ function chipCls(t) { return (t === '大' || t === '双') ? 'r' : 'b'; }
 
 // 直接问开奖源要数据（秒级，不等我们后台跑完）
 async function fetchLive() {
-  const r = await fetch('https://jnd28.pw/api/kj?limit=60&t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+  const r = await fetch('https://jnd28.pw/api/kj?limit=60&t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(5000) });
   if (!r.ok) throw new Error('live');
   const j = await r.json();
   const arr = (j.data || j || []).slice();
@@ -309,23 +318,30 @@ async function fetchLive() {
 
 let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000, tickStarted = false; // 2.5 分钟一期
 
-let failStreak = 0, btCache = null, liveOK = false;
+let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache = null;
 async function load() {
   let rep = null, recent = null, live = null;
-  try { rep = await j('report.json'); } catch (e) { rep = null; }
-  try { live = await fetchLive(); } catch (e) { live = null; }
-  if (!live) { try { recent = await j('draws_recent.json'); } catch (e) { recent = null; } }
+  // 开奖和后台成绩同时拉：谁先回来先用谁，不让慢的那个拖住开奖显示
+  const [r1, r2] = await Promise.allSettled([jFast('report.json', 3500), fetchLive()]);
+  rep = r1.status === 'fulfilled' ? (r1.value || repCache) : repCache;
+  if (r1.status === 'fulfilled' && r1.value) repCache = r1.value;
+  live = r2.status === 'fulfilled' ? r2.value : null;
+  if (!live) recent = await jFast('draws_recent.json', 2500);
   if (!rep && !live) {
     failStreak++;
     $('stamp').textContent = '这轮没抓到数据（第 ' + failStreak + ' 次），30 秒后自动重试';
     return;
   }
   failStreak = 0;
-  if (!btCache) { try { btCache = await j('backtest.json'); } catch (e) { btCache = null; } }
+  // 回放数据不阻塞首屏：后台悄悄拉，拉到再补表
+  if (!btCache && !btLoading) {
+    btLoading = true;
+    j('backtest.json').then(v => { btCache = v; btLoading = false; }).catch(() => { btLoading = false; });
+  }
 
   liveOK = !!live;
   $('stamp').textContent = '开奖数据 ' + (live ? '直连源站·秒级' : '走后台') +
-    (rep ? '　成绩更新 ' + rep.generatedAt : '') + '　· 每 15 秒自动刷新' +
+    (rep ? '　成绩更新 ' + rep.generatedAt : '') + '　· 约 4 秒一轮自动刷新' +
     (rep && rep.dataVersion && rep.dataVersion.sha256
       ? '　· 数据 ' + rep.dataVersion.count + ' 期 指纹 ' + rep.dataVersion.sha256.slice(0, 8)
       : '');
@@ -476,9 +492,11 @@ async function load() {
   }
 }
 
-load();
-setInterval(load, 15000);   // 每 15 秒抓一次：开奖直连源站，成绩走后台
-document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+let loading = false;
+async function safeLoad() { if (loading) return; loading = true; try { await load(); } catch (e) { } finally { loading = false; } }
+safeLoad();
+(async function loop() { await safeLoad(); setTimeout(loop, 3500); })();   // 上一轮跑完再等 3.5 秒，不叠请求
+document.addEventListener('visibilitychange', () => { if (!document.hidden) safeLoad(); });
 
 function tick() {
   if (!NEXT_DRAW) return;
