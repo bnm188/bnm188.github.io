@@ -14451,7 +14451,8 @@ function masKeepRead() {
               + '<span style="color:' + col + ';font-size:11px;">' + (flag > 0 ? '★ 最划算' : (flag < 0 ? '✕ 倒亏' : '')) + '</span>'
               + '</div>';
           });
-          _ph += '<div style="font-size:11.5px;color:#6f7c89;margin-top:6px;line-height:1.6;">榜上命中率高的人全是押两格的——押两格中率天生就是 50%，押单格天生 25%，这不是本事，是押法决定的。要比就比最后一列。</div>';
+          _ph += '<div style="font-size:11.5px;color:#6f7c89;margin-top:6px;line-height:1.6;">榜上命中率高的人全是押两格的——押两格中率天生就是 50%，押单格天生 25%，这不是本事，是押法决定的。要比就比最后一列。</div>'
+            + '<div style="font-size:11.5px;color:#8a94a2;margin-top:5px;line-height:1.6;border-left:2px solid rgba(255,255,255,.16);padding-left:8px;">这站上 135 个高手，近 100 把实测平均：押大小 49.3%、押单双 48.6%、押两格 50.8%——全体贴着抛硬币。把每人前半段和后半段拆开比，前半段最准的那 20 人，后半段平均只剩 50.2%，前后成绩相关系数 0.09（等于没关系）。</div>';
           if (_pb.__h !== _ph) { _pb.__h = _ph; _pb.innerHTML = _ph; }
         }
       }
