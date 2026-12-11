@@ -80,7 +80,7 @@ td.num{text-align:right}
 .nm{font-variant-numeric:tabular-nums;letter-spacing:.5px}
 .nm b{color:#fff}
 .mini{font-size:12px;color:var(--dim)}
-.minib{display:inline-block;padding:2px 11px;border-radius:7px;font-size:13px;font-weight:700;line-height:1.5}
+.minib{display:inline-block;padding:2px 6px;border-radius:6px;font-size:13px;font-weight:700;line-height:1.5;text-align:center;margin-right:2px}
 .minib.r{background:#ff4d4f;color:#fff}
 .minib.b{background:#2f9bff;color:#fff}
 .minib.lb{background:#3aa0ff;color:#fff}
@@ -712,7 +712,7 @@ async function load() {
   $('drawBody').innerHTML = list.slice(0, 30).map(d =>
     '<tr><td class="qhc">' + d.qh + '</td><td class="mini tm">' + String(d.time).slice(-8) + '</td><td class="nm">' +
     d.nums.join(' + ') + ' = <b>' + d.sum + '</b></td><td>' +
-    '<span class="minib ' + chipCls(d.cell[0]) + '">' + d.cell[0] + '</span> ' +
+    '<span class="minib ' + chipCls(d.cell[0]) + '">' + d.cell[0] + '</span>' +
     '<span class="minib ' + chipCls(d.cell[1]) + '">' + d.cell[1] + '</span></td>' +
     '<td><span class="' + formCls(d.form) + '">' + (d.form || '—') + '</span></td>' +
     '<td>' + (d.pos ? '<span class="' + posCls(d.pos) + '">' + d.pos + '</span>' : '<span class="mini">—</span>') + '</td>' +
