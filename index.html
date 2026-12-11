@@ -389,9 +389,9 @@ function tick() {
     $('cdState').textContent = '距上次开奖 ' + Math.floor(overdue / 60000) + ' 分钟';
     $('cdLast').textContent = '上次开奖 ' + new Date(LAST_DRAW).toTimeString().slice(0, 8) + ' · 停盘中';
   } else if (left <= 0) {
-    $('cdTime').innerHTML = '开奖中…';
+    $('cdTime').innerHTML = '00<small>分</small>00<small>秒</small>';
     $('cdBar').style.width = '100%';
-    $('cdState').textContent = '已到点，等数据';
+    $('cdState').textContent = '本期还没出，已等 ' + Math.floor(overdue / 1000) + ' 秒';
   } else {
     const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
     $('cdTime').innerHTML = String(m).padStart(2, '0') + '<small>分</small>' + String(s).padStart(2, '0') + '<small>秒</small>';
