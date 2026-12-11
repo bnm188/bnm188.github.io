@@ -1176,6 +1176,114 @@
    "sample": 3940,
    "modelVersion": "v1-8model-ensemble",
    "basedOnQh": 3517300,
+   "settled": true,
+   "actual": {
+    "nums": [
+     5,
+     2,
+     2
+    ],
+    "sum": 9,
+    "cell": "小单"
+   },
+   "hit": true,
+   "settledAt": "2026-12-11 19:48:30 (UTC+8)"
+  },
+  {
+   "qh": 3517302,
+   "createdAt": "2026-12-11 19:48:30 (UTC+8)",
+   "cells": [
+    "小单",
+    "大双"
+   ],
+   "label": "小单＋大双",
+   "prob": 0.524,
+   "cellProbs": {
+    "大单": 0.24,
+    "大双": 0.26,
+    "小单": 0.264,
+    "小双": 0.236
+   },
+   "models": {
+    "hist": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ],
+     "prob": 0.535
+    },
+    "streak": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ],
+     "prob": 0.542
+    },
+    "reversal": {
+     "label": "大双＋小双",
+     "cells": [
+      "大双",
+      "小双"
+     ],
+     "prob": 0.535
+    },
+    "cross": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ],
+     "prob": 0.538
+    },
+    "numform": {
+     "label": "小单＋小双",
+     "cells": [
+      "小单",
+      "小双"
+     ],
+     "prob": 0.519
+    },
+    "multiwindow": {
+     "label": "大单＋小单",
+     "cells": [
+      "大单",
+      "小单"
+     ],
+     "prob": 0.555
+    },
+    "transition": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ],
+     "prob": 0.535
+    },
+    "ensemble": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ],
+     "prob": 0.524
+    }
+   },
+   "shape": {
+    "lastCell": "小单",
+    "streak": 1,
+    "streakCap": 1,
+    "shapeCat": "parityOnly",
+    "shapeName": "只变单双",
+    "alt": 1,
+    "form": "对子",
+    "band": "S9",
+    "sum": 9
+   },
+   "sample": 3570,
+   "modelVersion": "v1-8model-ensemble",
+   "basedOnQh": 3517301,
    "settled": false
   }
  ]
