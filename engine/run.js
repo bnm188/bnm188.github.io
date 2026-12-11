@@ -114,7 +114,12 @@ function nowCST() {
   writeJson(path.join(DATA, 'report.json'), report);
   writeJson(path.join(DATA, 'draws_recent.json'), {
     updatedAt: nowCST(),
-    list: history.slice(-200).reverse().map(h => ({ qh: h.qh, time: h.date + ' ' + h.time, nums: h.nums, sum: h.sum, cell: h.cell, form: h.form, span: h.span })),
+    list: history.slice(-200).reverse().map(h => ({
+      qh: h.qh, time: h.date + ' ' + h.time, nums: h.nums, sum: h.sum, cell: h.cell,
+      form: h.form, span: h.span,
+      pos: h.bz || '', lh: h.lh || '',
+      extreme: h.sum <= 5 ? '极小' : (h.sum >= 22 ? '极大' : ''),
+    })),
   });
 
   out.ok = true;

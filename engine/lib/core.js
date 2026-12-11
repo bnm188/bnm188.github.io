@@ -43,6 +43,7 @@ function normalizeRow(raw) {
       qh, date: raw.date || '', time: raw.time || '',
       nums, sum, dx: c.dx, ds: c.ds, cell: c.cell,
       form: formOf(nums), span: Math.max(...nums) - Math.min(...nums),
+      bz: raw.bz || '', lh: raw.lh || '', xt: raw.xt || '',
       apiSum: raw.he, apiDx: raw.dx, apiDs: raw.ds, apiZh: raw.zh,
     },
   };

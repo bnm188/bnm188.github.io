@@ -17,7 +17,7 @@ permissions:
 
 concurrency:
   group: pc28-engine
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   run:

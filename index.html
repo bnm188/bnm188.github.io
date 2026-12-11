@@ -3,269 +3,330 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PC28 双格预测 · 实时成绩台</title>
+<title>PC28 实时预测台</title>
 <style>
 :root{
-  --bg:#0e1116;--panel:#161b22;--panel2:#1c232c;--line:#2a3441;
-  --txt:#e6edf3;--dim:#8b98a8;--big:#ff5d5d;--small:#4aa8ff;--ok:#2ecc71;--bad:#ff6b6b;--gold:#ffc861;
+  --bg:#0b1220;--card:#131c2e;--card2:#0f1829;--line:#22304a;
+  --txt:#eaf0fb;--dim:#8494b0;--red:#ff4d4f;--blue:#2f9bff;--gold:#ffc861;--green:#2ecc71;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
-h1{font-size:17px;margin:0;font-weight:600;letter-spacing:.5px}
-.sub{color:var(--dim);font-size:12px;margin-top:4px}
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:6px 2px 14px;border-bottom:1px solid var(--line)}
+.wrap{max-width:1150px;margin:0 auto;padding:12px 12px 40px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 2px 12px;flex-wrap:wrap}
+h1{font-size:16px;margin:0;font-weight:600}
+.sub{color:var(--dim);font-size:12px;margin-top:3px}
 .badge{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
-.badge.good{border-color:#245c3d;color:#59d68f;background:#12271b}
+.badge.good{border-color:#245c3d;color:#59d68f;background:#0f2718}
 .badge.warn{border-color:#6b4a1c;color:#f0b45a;background:#2a2013}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
-.card h2{font-size:12px;color:var(--dim);margin:0 0 10px;font-weight:500;letter-spacing:1px}
-.draw-qh{font-size:13px;color:var(--dim)}
-.draw-nums{font-size:26px;font-weight:700;letter-spacing:1px;margin:6px 0}
-.chip{display:inline-block;padding:2px 10px;border-radius:8px;font-weight:700;font-size:13px;margin-right:6px}
-.chip.b{background:rgba(255,93,93,.16);color:var(--big);border:1px solid rgba(255,93,93,.35)}
-.chip.s{background:rgba(74,168,255,.16);color:var(--small);border:1px solid rgba(74,168,255,.35)}
-.cellbig{display:flex;gap:10px;margin:8px 0 6px}
-.cellbig div{flex:1;text-align:center;font-size:28px;font-weight:800;padding:12px 0;border-radius:12px;background:var(--panel2);border:1px solid var(--line)}
-.cellbig .o{color:var(--big)}.cellbig .e{color:var(--small)}
-.mini{font-size:12px;color:var(--dim)}
-.prob{font-size:13px;color:var(--gold);margin-top:6px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
-.stat .k{font-size:12px;color:var(--dim)}
-.stat .v{font-size:24px;font-weight:800;margin:4px 0 2px;font-variant-numeric:tabular-nums}
-.stat .n{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
-.sec{margin-top:26px}
-.sec h3{font-size:14px;margin:0 0 10px;font-weight:600;display:flex;align-items:center;gap:8px}
-.sec h3::before{content:"";width:3px;height:14px;background:var(--gold);border-radius:2px}
-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-th,td{padding:8px 8px;text-align:left;border-bottom:1px solid #202832}
-th{color:var(--dim);font-weight:500;font-size:12px}
-td.num{text-align:right}
-.hit{color:var(--ok);font-weight:700}
-.miss{color:var(--bad);font-weight:700}
-.note{font-size:12px;color:var(--dim);background:var(--panel);border:1px dashed var(--line);border-radius:10px;padding:12px;margin-top:10px;line-height:1.8}
-.list{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.list .row{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #202832;font-size:13px}
-.list .row:last-child{border-bottom:0}
-.tag{font-size:11px;padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--dim)}
-.warnbar{background:#2a1a1a;border:1px solid #6b2a2a;color:#ffb4b4;padding:10px 12px;border-radius:10px;font-size:13px;margin-top:12px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--dim)}
-.legend span{display:flex;align-items:center;gap:6px}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-.dot.g{background:#2ecc71}
-.dot.gy{background:#6b7787}
-.lab{font-size:11px;padding:2px 8px;border-radius:6px;font-weight:600;letter-spacing:.5px}
+
+.top{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+
+/* 倒计时卡 */
+.cd{background:linear-gradient(160deg,#1a1508,#141a26);border-color:#4a3a12}
+.cd .ttl{font-size:13px;color:var(--gold);display:flex;justify-content:space-between}
+.cd .big{font-size:38px;font-weight:800;color:var(--gold);letter-spacing:1px;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.cd .big small{font-size:14px;font-weight:500;margin-left:2px;opacity:.75}
+.cd .bar{height:6px;border-radius:4px;background:#2a2415;overflow:hidden;margin:12px 0 8px}
+.cd .bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a1e,#ffc861);width:0;transition:width .4s linear}
+.cd .foot{display:flex;justify-content:space-between;font-size:12px;color:#b79a5a}
+
+/* 最新开奖卡 */
+.last .ttl{font-size:13px;color:var(--dim);display:flex;justify-content:space-between;align-items:center}
+.last .qh{font-size:15px;font-weight:600;color:#cfd9ea}
+.nums{display:flex;align-items:center;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+.nb{width:46px;height:52px;border-radius:10px;background:#0a1120;border:1px solid #2a3a5a;
+    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.op{font-size:18px;color:#5a6b88}
+.sumbox{min-width:56px;height:52px;border-radius:10px;background:#0a1120;border:1px solid #2a3a5a;
+    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;padding:0 10px}
+.tag2{min-width:46px;height:52px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff}
+.tag2.r{background:var(--red)}
+.tag2.b{background:var(--blue)}
+.meta{font-size:12px;color:var(--dim)}
+
+/* 预测卡 */
+.pred{margin-top:12px;padding:16px}
+.pred .ttl{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim)}
+.lab{font-size:11px;padding:2px 8px;border-radius:6px;font-weight:600}
 .lab.real{background:rgba(46,204,113,.15);color:#59d68f;border:1px solid #245c3d}
 .lab.sim{background:rgba(139,152,168,.12);color:#9aa7b6;border:1px solid #3a4552}
-.simbox{border:1px dashed #3a4552;border-radius:14px;padding:16px 14px 12px;background:#11151b;position:relative;margin-top:26px}
-.simtag{position:absolute;top:-11px;left:14px;background:var(--bg);padding:0 8px;font-size:11px;color:#9aa7b6;letter-spacing:1px;border:1px solid #3a4552;border-radius:5px}
-.simnote{font-size:13px;color:#c2a15a;background:#1d1a12;border:1px solid #4a3c1c;border-radius:9px;padding:10px 12px;margin-bottom:12px;line-height:1.7}
-@media (max-width:640px){
-  .hero{grid-template-columns:1fr}
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .cellbig div{font-size:24px;padding:10px 0}
-  .stat .v{font-size:20px}
-  table{font-size:12px}
-  th,td{padding:7px 6px}
+.pcells{display:flex;gap:12px;margin:12px 0 8px}
+.pcells div{flex:1;text-align:center;font-size:34px;font-weight:800;padding:14px 0;border-radius:14px;
+  background:#0a1120;border:1px solid #2a3a5a}
+.pcells .o{color:var(--red)}.pcells .e{color:var(--blue)}
+.pprob{font-size:13px;color:var(--gold)}
+.pmeta{font-size:12px;color:var(--dim);margin-top:4px}
+
+/* 表 */
+.listcard{margin-top:12px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:640px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid #1a2536;white-space:nowrap}
+th{color:var(--dim);font-weight:500;font-size:12px}
+td.num{text-align:right}
+.mini{font-size:12px;color:var(--dim)}
+.minib{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:700}
+.minib.r{background:rgba(255,77,79,.16);color:#ff7b7d}
+.minib.b{background:rgba(47,155,255,.16);color:#6fb6ff}
+.minib.g{background:rgba(120,140,170,.14);color:#9aa7b6}
+.hit{color:var(--green);font-weight:700}
+.miss{color:var(--red);font-weight:700}
+
+/* 折叠 */
+details{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+summary::-webkit-details-marker{display:none}
+summary .r{color:var(--dim);font-size:12px}
+summary .arw{transition:transform .2s;color:var(--dim);font-size:12px}
+details[open] summary .arw{transform:rotate(180deg)}
+.dbody{padding:0 16px 16px}
+
+.warnbar{background:#2a1a1a;border:1px solid #6b2a2a;color:#ffb4b4;padding:10px 12px;border-radius:10px;font-size:13px;margin-top:12px}
+.note{font-size:12px;color:var(--dim);background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:12px;line-height:1.8}
+.simbox{border:1px dashed #3a4552;border-radius:12px;padding:14px;background:#0f1520}
+.simnote{font-size:12.5px;color:#c2a15a;background:#1d1a12;border:1px solid #4a3c1c;border-radius:8px;padding:9px 11px;margin-bottom:10px;line-height:1.7}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat .k{font-size:12px;color:var(--dim)}
+.stat .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin:3px 0}
+.stat .n{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.tag{font-size:11px;padding:1px 6px;border-radius:5px;border:1px solid var(--line);color:var(--dim);margin-left:4px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .nums{gap:6px}
+  .nb{width:38px;height:44px;font-size:22px}
+  .sumbox{min-width:46px;height:44px;font-size:20px}
+  .tag2{min-width:38px;height:44px;font-size:19px}
+  .pcells div{font-size:27px;padding:11px 0}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .cd .big{font-size:31px}
 }
 </style>
 </head>
 <body>
 <div class="wrap">
+
   <div class="head">
     <div>
-      <h1>PC28 双格预测 · 实时成绩台</h1>
+      <h1>PC28 实时预测台</h1>
       <div class="sub" id="stamp">加载中…</div>
     </div>
     <div><span class="badge" id="qbadge">数据检查中</span></div>
   </div>
-  <div class="legend">
-    <span><i class="dot g"></i><span class="lab real">真账</span> 开奖前押、开奖后结，一笔不能改，就是实盘成绩</span>
-    <span><i class="dot gy"></i><span class="lab sim">模拟</span> 拿过去的期重算出来的，只能参考，不算战绩</span>
+
+  <div class="top">
+    <div class="card cd">
+      <div class="ttl"><span>距 下 期 开 奖</span><span id="cdQh">—</span></div>
+      <div class="big" id="cdTime">--<small>分</small>--<small>秒</small></div>
+      <div class="bar"><i id="cdBar"></i></div>
+      <div class="foot"><span id="cdLast">上次开奖 —</span><span id="cdState">正常运行</span></div>
+    </div>
+
+    <div class="card last">
+      <div class="ttl"><span>最 新 开 奖</span><span class="qh" id="lastQh">—</span></div>
+      <div class="nums" id="lastNums"></div>
+      <div class="meta" id="lastMeta">—</div>
+    </div>
   </div>
 
-  <div class="hero">
-    <div class="card">
-      <h2>最 新 开 奖</h2>
-      <div class="draw-qh" id="lastQh">—</div>
-      <div class="draw-nums" id="lastNums">—</div>
-      <div id="lastCell">—</div>
-      <div class="mini" id="lastMeta"></div>
+  <div class="card pred">
+    <div class="ttl">
+      <span>下 一 期 正 式 预 测</span>
+      <span><span class="lab real">真押 · 已冻结</span></span>
     </div>
-    <div class="card">
-      <h2>下 一 期 正 式 预 测 <span class="lab real" style="margin-left:6px">真押 · 已冻结</span></h2>
-      <div class="draw-qh" id="nextQh">—</div>
-      <div class="cellbig" id="nextCells"><div>—</div><div>—</div></div>
-      <div class="prob" id="nextProb"></div>
-      <div class="mini" id="nextShape"></div>
-    </div>
+    <div class="pcells" id="pcells"><div>—</div><div>—</div></div>
+    <div class="pprob" id="pprob"></div>
+    <div class="pmeta" id="pmeta"></div>
   </div>
 
   <div id="warnBox"></div>
 
-  <div class="sec">
-    <h3>正式实盘成绩（只算已开奖）<span class="lab real">真账</span></h3>
-    <div class="grid" id="winGrid"></div>
-    <div class="list" style="margin-top:10px" id="streakBox"></div>
-    <div class="note" id="emptyNote" style="display:none">
-      正式账本还没有结算记录。页面先展示历史回放结果（下方），实盘成绩会随每期开奖自动累积。
+  <div class="card listcard">
+    <div class="ttl" style="display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-bottom:6px">
+      <span>开 奖 结 果</span><span class="mini">最近 30 期 · 自动刷新</span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>期号</th><th>时间</th><th>号码</th><th>组合</th><th>形态</th><th>位置</th><th>极值</th><th>龙虎</th></tr></thead>
+        <tbody id="drawBody"></tbody>
+      </table>
     </div>
   </div>
 
-  <div class="sec">
-    <h3>六种双格组合 · 实盘选择情况<span class="lab real">真账</span></h3>
-    <table><thead><tr><th>组合</th><th class="num">选过</th><th class="num">中</th><th class="num">命中率</th><th class="num">95% 区间</th></tr></thead>
-    <tbody id="pairBody"></tbody></table>
-    <div class="mini" style="margin-top:8px" id="pairNote"></div>
-  </div>
-
-  <div class="sec">
-    <h3>模型竞技场（每个模型各自押两格，同一批期数公平比）<span class="lab real">真账</span></h3>
-    <table><thead><tr><th>模型</th><th class="num">期数</th><th class="num">中</th><th class="num">累计命中率</th><th class="num">近20期</th></tr></thead>
-    <tbody id="modelBody"></tbody></table>
-  </div>
-
-  <div class="sec">
-    <h3>按形态分组成绩<span class="lab real">真账</span></h3>
-    <table><thead><tr><th>形态</th><th class="num">期数</th><th class="num">中</th><th class="num">命中率</th><th>样本</th></tr></thead>
-    <tbody id="shapeBody"></tbody></table>
-  </div>
-
-  <div class="sec">
-    <h3>逐期预测账本（最近 30 期）<span class="lab real">真账</span></h3>
-    <table><thead><tr><th>期号</th><th>预测</th><th>实际开奖</th><th>判定</th></tr></thead>
-    <tbody id="ledgerBody"></tbody></table>
-  </div>
-
-  <div class="simbox">
-    <span class="simtag">模拟 · 非实盘 · 别当战绩</span>
-    <h3 style="margin-top:4px">历史回放（拿过去的期重算）<span class="lab sim">模拟</span></h3>
-    <div class="simnote">
-      这张表不是真账。它把两万期历史按老规矩逐期重算，算的是“如果一直按这套打法打，过去会中多少”。
-      分数好看不好看，跟以后能中多少没关系。
+  <!-- 以下全部收起 -->
+  <details>
+    <summary><span>正式实盘成绩 <span class="lab real">真账</span></span><span class="r">只算已开奖 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="grid3" id="winGrid"></div>
+      <div style="margin-top:10px" id="streakBox"></div>
+      <div class="note" id="emptyNote" style="display:none">
+        正式账本还没有结算记录，实盘成绩会随每期开奖自动累积。
+      </div>
     </div>
-    <table><thead><tr><th>策略</th><th class="num">回放期数</th><th class="num">中</th><th class="num">命中率</th><th class="num">近300期</th></tr></thead>
-    <tbody id="btBody"></tbody></table>
-    <div class="mini" style="margin-top:8px" id="btNote"></div>
-  </div>
+  </details>
 
-  <div class="sec">
-    <h3>历史开奖（最近 60 期）</h3>
-    <table><thead><tr><th>期号</th><th>时间</th><th>号码</th><th class="num">和值</th><th>组合</th><th>形态</th></tr></thead>
-    <tbody id="drawBody"></tbody></table>
-  </div>
-
-  <div class="sec">
-    <h3>这套系统怎么算的（说明）</h3>
-    <div class="note">
-      1. 六种双格组合，每期只出一组正式预测，开奖前冻结，开奖后自动结算，账本只增不改。<br>
-      2. 命中率每个数字都带分子分母，未开奖的不算分母；正式实盘、历史回放、模拟三本账分开记。<br>
-      3. “模型概率”是模型算出来的估计值，不是实测命中率，两者分开显示，不混着说。<br>
-      4. 数据源优先 jnd28，失败自动退备用源；号码、和值、大小单双全部重算复核，对不上就不生成新预测。<br>
-      5. 形态不足 30 期样本的组会标“样本少”，不拿小样本当结论。<br>
-      6. 绿标「真账」= 实盘；灰标「模拟」= 回放。回放的分数不能拿去当战绩吹，两者永远分开摆。
+  <details>
+    <summary><span>六种双格组合 · 实盘选择 <span class="lab real">真账</span></span><span class="r">各组合选过几次、中几次 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="tablewrap"><table><thead><tr><th>组合</th><th class="num">选过</th><th class="num">中</th><th class="num">命中率</th><th class="num">95% 区间</th></tr></thead>
+      <tbody id="pairBody"></tbody></table></div>
+      <div class="mini" style="margin-top:8px" id="pairNote"></div>
     </div>
-  </div>
+  </details>
+
+  <details>
+    <summary><span>模型竞技场 <span class="lab real">真账</span></span><span class="r">8 个模型各押各的，同一批期数 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="tablewrap"><table><thead><tr><th>模型</th><th class="num">期数</th><th class="num">中</th><th class="num">累计命中率</th><th class="num">近20期</th></tr></thead>
+      <tbody id="modelBody"></tbody></table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>按形态分组成绩 <span class="lab real">真账</span></span><span class="r">重复/反转/换边… <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="tablewrap"><table><thead><tr><th>形态</th><th class="num">期数</th><th class="num">中</th><th class="num">命中率</th><th>样本</th></tr></thead>
+      <tbody id="shapeBody"></tbody></table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>逐期预测账本 <span class="lab real">真账</span></span><span class="r">最近 30 期，可逐条对开奖 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="tablewrap"><table><thead><tr><th>期号</th><th>预测</th><th>实际开奖</th><th>判定</th></tr></thead>
+      <tbody id="ledgerBody"></tbody></table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>历史回放 <span class="lab sim">模拟</span></span><span class="r">不是实盘，别当战绩 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="simbox">
+        <div class="simnote">这张表不是真账。它把历史按期重算，算的是“一直这么打，过去会中多少”。分数好看跟以后能中多少没关系。</div>
+        <div class="tablewrap"><table><thead><tr><th>策略</th><th class="num">回放期数</th><th class="num">中</th><th class="num">命中率</th><th class="num">近300期</th></tr></thead>
+        <tbody id="btBody"></tbody></table></div>
+        <div class="mini" style="margin-top:8px" id="btNote"></div>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>这套怎么算的</span><span class="r">看真人话说明 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="note">
+        1. 六种双格组合，每期只出一组正式预测，开奖前冻结，开奖后自动结算，账本只增不改。<br>
+        2. 每个百分比都带分子分母，没开奖的不算分母。<br>
+        3. “模型概率”是模型算的估计值，不是实测命中率。<br>
+        4. 数据优先 jnd28，失败自动换备用源；号码、和值、大小单双全部重算复核，对不上就不出新预测。<br>
+        5. 绿标「真账」= 实盘；灰标「模拟」= 回放，两者永远分开摆。
+      </div>
+    </div>
+  </details>
+
 </div>
 
 <script>
 const $ = id => document.getElementById(id);
 const pct = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(1) + '%';
 const pct0 = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(0) + '%';
-
 async function j(u) { const r = await fetch(u + '?t=' + Date.now()); if (!r.ok) throw new Error(u); return r.json(); }
 
+function chipCls(t) { return (t === '大' || t === '双') ? 'r' : 'b'; }
+
+let NEXT_DRAW = null, CYCLE = 150000; // 2.5 分钟一期
+
 (async function () {
-  let rep, recent, q, bt;
+  let rep, recent, bt;
   try {
-    [rep, recent, q, bt] = await Promise.all([
-      j('./data/report.json'), j('./data/draws_recent.json'),
-      j('./data/quality.json').catch(() => null), j('./data/backtest.json').catch(() => null)
+    [rep, recent, bt] = await Promise.all([
+      j('./data/report.json'), j('./data/draws_recent.json'), j('./data/backtest.json').catch(() => null)
     ]);
   } catch (e) {
-    $('stamp').textContent = '数据读取失败：' + e.message + '（可能是还没生成数据，等下一次自动任务）';
+    $('stamp').textContent = '数据读取失败：' + e.message + '（等下一轮自动任务）';
     $('qbadge').textContent = '数据缺失'; $('qbadge').className = 'badge warn';
     return;
   }
 
-  $('stamp').textContent = '数据更新：' + rep.generatedAt + '　引擎 ' + rep.engineVersion;
+  $('stamp').textContent = '数据更新 ' + rep.generatedAt + '　引擎 ' + rep.engineVersion;
+  const q = rep.dataQuality || {};
+  $('qbadge').textContent = q.usable ? ('数据正常 · ' + q.total + ' 期') : '数据异常';
+  $('qbadge').className = 'badge ' + (q.usable ? 'good' : 'warn');
+  if (!q.usable) $('warnBox').innerHTML = '<div class="warnbar">数据校验没过，已暂停出新预测：' + ((q.issues || []).join('；')) + '</div>';
 
-  const good = rep.dataQuality && rep.dataQuality.usable;
-  $('qbadge').textContent = good ? ('数据正常 ' + rep.dataQuality.total + ' 期') : '数据异常';
-  $('qbadge').className = 'badge ' + (good ? 'good' : 'warn');
-  if (!good) {
-    $('warnBox').innerHTML = '<div class="warnbar">数据校验没过，暂停出新预测：' +
-      ((rep.dataQuality && rep.dataQuality.issues) || []).join('；') + '</div>';
-  }
-
-  // 最新开奖
   const L = rep.latest;
-  $('lastQh').textContent = '第 ' + L.qh + ' 期';
-  $('lastNums').textContent = L.nums.join(' + ') + ' = ' + L.sum;
-  const isBig = L.cell[0] === '大', isOdd = L.cell[1] === '单';
-  $('lastCell').innerHTML =
-    '<span class="chip ' + (isBig ? 'b' : 's') + '">' + L.cell[0] + '</span>' +
-    '<span class="chip ' + (isOdd ? 'b' : 's') + '">' + L.cell[1] + '</span>' +
-    '<span class="mini" style="margin-left:6px">' + L.cell + '</span>';
-  $('lastMeta').textContent = L.time + '　形态 ' + L.form + '　跨度 ' + L.span;
+  $('lastQh').textContent = '第 ' + L.qh + ' 期　' + L.time.slice(-8);
+  const sum = L.nums.reduce((a, b) => a + b, 0);
+  $('lastNums').innerHTML =
+    L.nums.map(n => '<div class="nb">' + n + '</div>').join('<span class="op">+</span>') +
+    '<span class="op">=</span><div class="sumbox">' + L.sum + '</div>' +
+    '<div class="tag2 ' + chipCls(L.cell[0]) + '">' + L.cell[0] + '</div>' +
+    '<div class="tag2 ' + chipCls(L.cell[1]) + '">' + L.cell[1] + '</div>';
+  $('lastMeta').textContent = '形态 ' + L.form + '　跨度 ' + L.span + '　组合 ' + L.cell;
 
-  // 下一期
+  // 倒计时
+  const t = new Date(String(L.time).replace(/-/g, '/'));
+  NEXT_DRAW = t.getTime() + CYCLE;
+  $('cdQh').textContent = '第 ' + (L.qh + 1) + ' 期';
+  $('cdLast').textContent = '上次开奖 ' + L.time.slice(-8);
+  tick();
+
+  // 预测
   const N = rep.next;
   if (N) {
-    $('nextQh').textContent = '第 ' + N.qh + ' 期 · 已冻结';
-    $('nextCells').innerHTML = N.cells.map(c =>
-      '<div class="' + (c[1] === '单' ? 'o' : 'e') + '">' + c + '</div>').join('');
-    $('nextProb').textContent = '模型概率估计 ' + pct0(N.prob) + '（这是模型打分，不是实测命中率）';
+    $('pcells').innerHTML = N.cells.map(c => '<div class="' + (c[1] === '单' ? 'o' : 'e') + '">' + c + '</div>').join('');
+    $('pprob').textContent = '模型概率估计 ' + pct0(N.prob) + '（模型打分，不是实测命中率）';
     const s = N.shape || {};
-    $('nextShape').textContent = '上期 ' + (s.lastCell || '—') + ' 连 ' + (s.streak || '—') + ' 把 · ' +
-      (s.shapeName || '—') + ' · ' + (s.form || '—') + ' · 相似样本 ' + (N.sample || 0) + ' 期';
+    $('pmeta').textContent = '押第 ' + N.qh + ' 期 · 冻结于 ' + (N.createdAt || '—').slice(11, 19) +
+      ' · 上期 ' + (s.lastCell || '—') + ' 连' + (s.streak || '—') + '把 · ' + (s.shapeName || '—') + ' · 相似样本 ' + (N.sample || 0) + ' 期';
   } else {
-    $('nextQh').textContent = '暂无';
-    $('nextCells').innerHTML = '<div>—</div><div>—</div>';
+    $('pcells').innerHTML = '<div>—</div><div>—</div>';
+    $('pprob').textContent = '暂无新预测（数据校验未通过时不出）';
   }
 
-  // 成绩卡
+  // 开奖表
+  $('drawBody').innerHTML = (recent.list || []).slice(0, 30).map(d =>
+    '<tr><td><b>' + d.qh + '</b></td><td class="mini">' + String(d.time).slice(-8) + '</td><td><b>' +
+    d.nums.join(' + ') + ' = ' + d.sum + '</b></td><td>' +
+    '<span class="minib ' + chipCls(d.cell[0]) + '">' + d.cell[0] + '</span> ' +
+    '<span class="minib ' + chipCls(d.cell[1]) + '">' + d.cell[1] + '</span></td>' +
+    '<td><span class="minib g">' + (d.form || '—') + '</span></td>' +
+    '<td class="mini">' + (d.pos || '—') + '</td><td class="mini">' + (d.extreme || '—') + '</td>' +
+    '<td class="mini">' + (d.lh || '—') + '</td></tr>'
+  ).join('');
+
+  // 展开区数据
   const w = rep.windows;
   const order = [['w20', '近 20 期'], ['w50', '近 50 期'], ['w100', '近 100 期'], ['w300', '近 300 期'], ['w500', '近 500 期'], ['all', '累计']];
   $('winGrid').innerHTML = order.map(([k, label]) => {
     const b = w[k] || { n: 0, hit: 0, rate: null };
     return '<div class="stat"><div class="k">' + label + '</div><div class="v">' + pct(b.rate) +
-      '</div><div class="n">' + b.hit + ' / ' + b.n + '　区间 ' + (b.ci ? pct0(b.ci[0]) + '~' + pct0(b.ci[1]) : '—') + '</div></div>';
+      '</div><div class="n">' + b.hit + '/' + b.n + '　区间 ' + (b.ci ? pct0(b.ci[0]) + '~' + pct0(b.ci[1]) : '—') + '</div></div>';
   }).join('');
 
   const st = rep.streaks || {};
   $('streakBox').innerHTML =
-    '<div class="row"><span>当前连中 / 连挂</span><span><b class="hit">' + (st.currentType === 'win' ? st.current : 0) + '</b> 中 · <b class="miss">' + (st.currentType === 'loss' ? st.current : 0) + '</b> 挂</span></div>' +
-    '<div class="row"><span>历史最大连中</span><span><b class="hit">' + (st.maxWin || 0) + '</b>' + (st.maxWinRange ? '（' + st.maxWinRange[0] + '~' + st.maxWinRange[1] + '）' : '') + '</span></div>' +
-    '<div class="row"><span>历史最大连挂</span><span><b class="miss">' + (st.maxLoss || 0) + '</b>' + (st.maxLossRange ? '（' + st.maxLossRange[0] + '~' + st.maxLossRange[1] + '）' : '') + '</span></div>' +
-    '<div class="row"><span>已结算期数</span><span>' + (rep.settled || 0) + '</span></div>';
-
+    '<div class="mini" style="line-height:2">当前连中 <b class="hit">' + (st.currentType === 'win' ? st.current : 0) + '</b> · 连挂 <b class="miss">' +
+    (st.currentType === 'loss' ? st.current : 0) + '</b>　|　历史最大连中 <b class="hit">' + (st.maxWin || 0) +
+    '</b>　最大连挂 <b class="miss">' + (st.maxLoss || 0) + '</b>　|　已结算 ' + (rep.settled || 0) + ' 笔</div>';
   if (!rep.settled) $('emptyNote').style.display = 'block';
 
-  // 六种组合
   $('pairBody').innerHTML = (rep.pairs || []).map(p =>
     '<tr><td>' + p.label + '</td><td class="num">' + p.picked + '</td><td class="num">' + p.hit +
-    '</td><td class="num">' + pct(p.rate) + '</td><td class="num">' + (p.ci && p.picked ? pct0(p.ci[0]) + '~' + pct0(p.ci[1]) : '—') + '</td></tr>'
-  ).join('');
-  $('pairNote').textContent = '长期底子（' + (rep.dataQuality ? rep.dataQuality.total : '') + ' 期）：大双 ' +
-    (rep.distPct ? rep.distPct.大双 : '—') + '% · 小单 ' + (rep.distPct ? rep.distPct.小单 : '—') + '% · 小双 ' +
-    (rep.distPct ? rep.distPct.小双 : '—') + '% · 大单 ' + (rep.distPct ? rep.distPct.大单 : '—') + '%';
+    '</td><td class="num">' + pct(p.rate) + '</td><td class="num">' + (p.ci && p.picked ? pct0(p.ci[0]) + '~' + pct0(p.ci[1]) : '—') + '</td></tr>').join('');
+  $('pairNote').textContent = '长期底子：大双 ' + (rep.distPct ? rep.distPct.大双 : '—') + '% · 小单 ' + (rep.distPct ? rep.distPct.小单 : '—') +
+    '% · 小双 ' + (rep.distPct ? rep.distPct.小双 : '—') + '% · 大单 ' + (rep.distPct ? rep.distPct.大单 : '—') + '%';
 
-  // 模型
   $('modelBody').innerHTML = (rep.models || []).map(m =>
     '<tr><td>' + m.name + (m.n < 30 ? ' <span class="tag">样本少</span>' : '') + '</td><td class="num">' + m.n + '</td><td class="num">' + m.hit +
-    '</td><td class="num">' + pct(m.rate) + '</td><td class="num">' + pct(m.last20) + '</td></tr>'
-  ).join('');
+    '</td><td class="num">' + pct(m.rate) + '</td><td class="num">' + pct(m.last20) + '</td></tr>').join('');
 
-  // 形态
   $('shapeBody').innerHTML = (rep.shapes || []).map(s =>
     '<tr><td>' + s.name + '</td><td class="num">' + s.n + '</td><td class="num">' + s.hit +
-    '</td><td class="num">' + pct(s.rate) + '</td><td>' + (s.small ? '<span class="tag">样本少</span>' : '<span class="tag">够</span>') + '</td></tr>'
-  ).join('') || '<tr><td colspan="5" class="mini">还没有结算数据</td></tr>';
+    '</td><td class="num">' + pct(s.rate) + '</td><td>' + (s.small ? '<span class="tag">样本少</span>' : '够') + '</td></tr>').join('')
+    || '<tr><td colspan="5" class="mini">还没有结算数据</td></tr>';
 
-  // 账本
   $('ledgerBody').innerHTML = (rep.ledgerRecent || []).map(e => {
     const a = e.actual || {};
     return '<tr><td>' + e.qh + '</td><td>' + e.label + '</td><td>' +
@@ -273,31 +334,36 @@ async function j(u) { const r = await fetch(u + '?t=' + Date.now()); if (!r.ok) 
       (e.hit ? '<span class="hit">中</span>' : '<span class="miss">错</span>') + '</td></tr>';
   }).join('') || '<tr><td colspan="4" class="mini">账本还没结算记录</td></tr>';
 
-  // 回放
   if (bt && bt.summary) {
-    const rows = [
-      ['ensemble', '动态双格综合模型'], ['multiwindow', '多窗口融合'], ['reversal', '两组反转'],
+    const rows = [['ensemble', '动态双格综合'], ['multiwindow', '多窗口融合'], ['reversal', '两组反转'],
       ['streak', '连续重复'], ['cross', '四组交叉'], ['numform', '数字形态'], ['transition', '形态转换'],
-      ['hist', '历史统计'], ['fix_大双_小单', '死押 大双＋小单（对照）']
-    ];
+      ['hist', '历史统计'], ['fix_大双_小单', '死押 大双＋小单（对照）']];
     $('btBody').innerHTML = rows.filter(([k]) => bt.summary[k]).map(([k, name]) => {
       const s = bt.summary[k];
       return '<tr><td>' + name + '</td><td class="num">' + s.n + '</td><td class="num">' + s.hit +
         '</td><td class="num">' + pct(s.rate) + '</td><td class="num">' + pct(s.w300) + '</td></tr>';
     }).join('');
-    $('btNote').textContent = '回放区间 ' + bt.testedPeriods[0] + ' ~ ' + bt.testedPeriods[1] + '，共 ' +
-      bt.testedCount + ' 期，每期只用它之前的数据，不含任何未来信息。' +
-      '回放能中多少，不等于实盘能中多少。';
+    $('btNote').textContent = '回放区间 ' + bt.testedPeriods[0] + ' ~ ' + bt.testedPeriods[1] + '，共 ' + bt.testedCount + ' 期，每期只用它之前的数据。';
   } else {
     $('btBody').innerHTML = '<tr><td colspan="5" class="mini">还没跑回放</td></tr>';
   }
-
-  // 开奖
-  $('drawBody').innerHTML = (recent.list || []).slice(0, 60).map(d =>
-    '<tr><td>' + d.qh + '</td><td class="mini">' + d.time.slice(-8) + '</td><td>' + d.nums.join('+') +
-    '</td><td class="num">' + d.sum + '</td><td>' + d.cell + '</td><td class="mini">' + d.form + '</td></tr>'
-  ).join('');
 })();
+
+function tick() {
+  if (!NEXT_DRAW) return;
+  const left = NEXT_DRAW - Date.now();
+  if (left <= 0) {
+    $('cdTime').innerHTML = '开奖中…';
+    $('cdBar').style.width = '100%';
+    $('cdState').textContent = '已到点，等数据';
+  } else {
+    const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
+    $('cdTime').innerHTML = String(m).padStart(2, '0') + '<small>分</small>' + String(s).padStart(2, '0') + '<small>秒</small>';
+    $('cdBar').style.width = Math.min(100, (1 - left / CYCLE) * 100) + '%';
+    $('cdState').textContent = '正常运行';
+  }
+  setTimeout(tick, 1000);
+}
 </script>
 </body>
 </html>
