@@ -149,7 +149,7 @@ body{overflow-x:hidden}
 .cd::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s ease;background:radial-gradient(120% 110% at 18% -10%,rgba(74,222,128,.20),transparent 68%)}
 .cd[data-phase="green"]{background:linear-gradient(160deg,#091a11,#0c1a17);border-color:#1f6b45}
 .cd[data-phase="green"]::before{opacity:1;animation:cdBreath 3.4s ease-in-out infinite}
-.cd[data-phase="green"] .big,.cd[data-phase="green"] .ttl #cdQh{color:#8df5c0}
+.cd[data-phase="green"] .big,.cd[data-phase="green"] .ttl{color:#8df5c0}
 .cd[data-phase="green"] .bar{background:#0d2b1f}
 .cd[data-phase="green"] .bar i{background:linear-gradient(90deg,#1f8f57,#5ff0a6)}
 .cd[data-phase="green"] .foot{color:#7cbb9d}
@@ -164,6 +164,7 @@ body{overflow-x:hidden}
 .cd[data-phase="red"] .bar{background:#3a1414}
 .cd[data-phase="red"] .bar i{background:linear-gradient(90deg,#a51f1f,#ff6b6b)}
 .cd[data-phase="red"] .foot{color:#d08a8a}
+.cd[data-phase="red"] .ttl{color:#ffb3b3}
 @keyframes cdBreath{0%,100%{opacity:.28}50%{opacity:1}}
 @keyframes cdFlash{0%,100%{opacity:.22}50%{opacity:1}}
 @keyframes cdFlashText{0%,100%{opacity:1}50%{opacity:.42}}
