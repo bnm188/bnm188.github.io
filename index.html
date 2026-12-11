@@ -142,6 +142,72 @@ body{overflow-x:hidden}
   .grid3{grid-template-columns:repeat(2,1fr)}
   .cd .big{font-size:31px}
 }
+
+/* ===== 手机/平板排版优化：只动显示，不碰任何数据与判断 ===== */
+@media (max-width:900px){
+  .tablewrap table{font-size:12.5px}
+  th,td{padding:8px 6px}
+}
+@media (max-width:640px){
+  body{font-size:15px;line-height:1.7}
+  .wrap{padding:10px 10px 36px}
+  h1{font-size:17.5px;letter-spacing:.2px}
+  .sub{font-size:12.5px;line-height:1.7;color:#93a3bd}
+  .head{padding-bottom:10px}
+  .badge{font-size:12px}
+  .card{padding:14px;border-radius:14px}
+  .cd .ttl,.pred .ttl,.last .ttl{font-size:13px}
+  .cd .big{font-size:33px}
+  .cd .foot{font-size:12px;line-height:1.6}
+  .last .qh{font-size:15.5px}
+  .nums{gap:5px;margin:12px 0 4px}
+  .nb{width:36px;height:44px;font-size:21px}
+  .sumbox{min-width:44px;height:44px;font-size:20px}
+  .tag2{min-width:36px;height:44px;font-size:19px}
+  .op{font-size:16px}
+  .meta{font-size:12.5px;line-height:1.65}
+  .pred{margin-top:10px}
+  .pcells{gap:10px;margin:10px 0 8px}
+  .pcells div{font-size:26px;padding:12px 0}
+  .pprob{font-size:13.5px;line-height:1.65}
+  .pmeta{font-size:12.5px;line-height:1.85;letter-spacing:.1px}
+  details{margin-top:10px;border-radius:13px}
+  summary{padding:13px 14px;font-size:14.5px;gap:10px;line-height:1.55}
+  summary .r{font-size:11.5px;line-height:1.45;max-width:48%;text-align:right}
+  .dbody{padding:0 12px 14px}
+  .grid3{grid-template-columns:1fr 1fr;gap:8px}
+  .stat{padding:10px}
+  .stat .k{font-size:12px}
+  .stat .v{font-size:19px}
+  .stat .n{font-size:11.5px;line-height:1.55}
+  .mini{font-size:12.5px;line-height:1.75;color:#93a3bd}
+  .note{font-size:12.5px;line-height:1.85}
+  .warnbar{font-size:13px;line-height:1.75;padding:11px 12px}
+  .simnote{font-size:12.5px;line-height:1.75}
+  .gate .tip{font-size:13px}
+  .gate .sec{font-size:11.5px}
+
+  /* 表格 -> 记录卡：手机上不再左右滚动 */
+  .tablewrap{overflow-x:visible}
+  table{min-width:0;width:100%;font-size:13.5px;border-collapse:separate}
+  thead{display:none}
+  tbody tr{display:block;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px 9px;margin-bottom:9px}
+  tbody tr:last-child{margin-bottom:0}
+  tbody td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 0;height:auto;border:0;white-space:normal;text-align:left;font-variant-numeric:tabular-nums}
+  tbody td[data-label]::before{content:attr(data-label);color:#93a3bd;font-size:11.5px;flex:0 0 auto;min-width:64px;line-height:1.65}
+  tbody td.num{text-align:right}
+  tbody td.qhc{font-size:15.5px;font-weight:800}
+  /* 空提示行（colspan）不套卡片 */
+  tbody tr:has(td[colspan]){background:transparent;border:0;padding:6px 2px}
+  tbody tr:has(td[colspan]) td{display:block;text-align:left}
+
+  /* 开奖结果：两列紧凑记录卡 */
+  .drawtbl tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}
+  .drawtbl tbody td{display:block;padding:3px 0}
+  .drawtbl tbody td[data-label]::before{display:block;min-width:0;margin-bottom:1px}
+  .drawtbl tbody td:nth-child(1){font-size:15.5px;font-weight:800}
+  .drawtbl tbody td:nth-child(3){grid-column:1 / -1;font-size:14.5px;padding-top:4px;padding-bottom:4px}
+}
 </style>
 </head>
 <body>
@@ -235,7 +301,7 @@ body{overflow-x:hidden}
       <span>开 奖 结 果</span><span class="mini">最近 30 期 · 自动刷新</span>
     </div>
     <div class="tablewrap">
-      <table>
+      <table class="drawtbl">
         <thead><tr><th>期号</th><th>时间</th><th>号码</th><th>组合</th><th>形态</th><th>位置</th><th>极值</th><th>龙虎</th></tr></thead>
         <tbody id="drawBody"></tbody>
       </table>
@@ -650,9 +716,24 @@ async function load() {
   }
   renderShapePanel(shp);
   renderShadowPanel(shw);
+  labelizeTables();
 }
 
 function pctS(v) { return v == null ? '—' : (v * 100).toFixed(1) + '%'; }
+// 手机端记录卡：把表头文字写进每个单元格做标签（只加属性，不改任何数据）
+function labelizeTables() {
+  document.querySelectorAll('.tablewrap table').forEach(tb => {
+    const heads = Array.from(tb.querySelectorAll('thead th')).map(th => th.textContent.trim());
+    if (!heads.length) return;
+    tb.querySelectorAll('tbody tr').forEach(tr => {
+      const tds = Array.from(tr.children);
+      if (tds.length === 1 && tds[0].colSpan > 1) return;
+      tds.forEach((td, i) => {
+        if (heads[i] && !td.hasAttribute('data-label')) td.setAttribute('data-label', heads[i]);
+      });
+    });
+  });
+}
 function zCls(z) { return Math.abs(z) >= 1.96 ? 'style="color:#ff9b9b;font-weight:600"' : ''; }
 function renderShapePanel(shp) {
   if (!shp || !shp.cells) { $('shHead').textContent = '形态数据还没生成（后台下一轮自动补）'; return; }
@@ -685,6 +766,7 @@ function renderShapePanel(shp) {
     '<td class="num">' + pctS((t.after10 || {}).大单) + '</td><td class="num">' + pctS((t.after10 || {}).大双) + '</td><td class="num">' + pctS((t.after10 || {}).小单) + '</td><td class="num">' + pctS((t.after10 || {}).小双) + '</td></tr>'
   ).join('');
   $('shNote').textContent = '说明：四格和形态是分开算的，联合表才是两者交叉；"z" 超过 ±1.96 才算真偏离，没超就是正常抖动。这个面板只给你看形势，不参与押注。';
+  labelizeTables();
 }
 
 function renderShadowPanel(shw) {
@@ -712,6 +794,7 @@ function renderShadowPanel(shw) {
     '<td class="num">' + (e.switchedFrom ? '切' : (e.waiting ? '观望' : '保')) + '</td></tr>'
   ).join('') || '<tr><td colspan="7" class="mini">还没有记录</td></tr>';
   $('shwNote').textContent = '这是影子账本：动态模型用和生产同一期的真实开奖数据提前冻结预测，开奖后自动结算，和生产账本完全分开、互不影响。策略参数：连续 ' + (shw.policy ? shw.policy.K : 6) + ' 期确认才切、切换后冷静 ' + (shw.policy ? shw.policy.COOL : 12) + ' 期、没依据最多观望 ' + (shw.policy ? shw.policy.WAIT_MAX : 2) + ' 期。';
+  labelizeTables();
 }
 
 let loading = false;
