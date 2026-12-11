@@ -217,7 +217,7 @@ function sha256(s) { return crypto.createHash('sha256').update(s).digest('hex');
   }
   const baseHist = series.hist;
   const baseOos = oosList;
-  const pairwise = modelRows.map(r => ({
+  const pairwise = modelRows.filter(r => r.key !== 'hist').map(r => ({
     model: r.key,
     vs_hist: paired(series[r.key], baseHist),
     vs_oosFixed: paired(series[r.key], baseOos),
