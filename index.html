@@ -288,7 +288,10 @@ async function load() {
     '<div class="tag2 ' + chipCls(L.cell[1]) + '">' + L.cell[1] + '</div>';
   $('lastMeta').textContent = '形态 ' + L.form + '　跨度 ' + L.span + '　组合 ' + L.cell;
 
-  // 倒计时
+  // 倒计时：间隔按最近几期真实间隔自动算（源站有时 2.5 分钟、有时 3.5 分钟）
+  const times = (recent.list || []).slice(0, 6).map(d => new Date(String(d.time).replace(/-/g, '/')).getTime());
+  const gaps = times.slice(1).map((t2, i) => times[i] - t2).filter(g => g > 30000 && g < 900000).sort((a, b) => a - b);
+  if (gaps.length) CYCLE = gaps[Math.floor(gaps.length / 2)];
   const t = new Date(String(L.time).replace(/-/g, '/'));
   LAST_DRAW = t.getTime();
   NEXT_DRAW = LAST_DRAW + CYCLE;
