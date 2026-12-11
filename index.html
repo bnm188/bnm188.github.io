@@ -143,6 +143,34 @@ body{overflow-x:hidden}
   .cd .big{font-size:31px}
 }
 
+/* ===== 倒计时呼吸灯：剩余 >60 秒 绿呼吸 / ≤60 秒 黄 / ≤30 秒 红闪 ===== */
+.cd{position:relative;overflow:hidden;transition:border-color .8s,background .9s}
+.cd>*{position:relative;z-index:1}
+.cd::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s ease;background:radial-gradient(120% 110% at 18% -10%,rgba(74,222,128,.20),transparent 68%)}
+.cd[data-phase="green"]{background:linear-gradient(160deg,#091a11,#0c1a17);border-color:#1f6b45}
+.cd[data-phase="green"]::before{opacity:1;animation:cdBreath 3.4s ease-in-out infinite}
+.cd[data-phase="green"] .big,.cd[data-phase="green"] .ttl #cdQh{color:#8df5c0}
+.cd[data-phase="green"] .bar{background:#0d2b1f}
+.cd[data-phase="green"] .bar i{background:linear-gradient(90deg,#1f8f57,#5ff0a6)}
+.cd[data-phase="green"] .foot{color:#7cbb9d}
+.cd[data-phase="yellow"]{background:linear-gradient(160deg,#1a1508,#17191f);border-color:#8a6a1e}
+.cd[data-phase="yellow"]::before{opacity:1;background:radial-gradient(120% 110% at 18% -10%,rgba(255,200,97,.24),transparent 66%);animation:cdBreath 2.2s ease-in-out infinite}
+.cd[data-phase="yellow"] .big{color:#ffd782}
+.cd[data-phase="yellow"] .bar{background:#2a2415}
+.cd[data-phase="yellow"] .bar i{background:linear-gradient(90deg,#8a6a1e,#ffc861)}
+.cd[data-phase="red"]{background:linear-gradient(160deg,#1d0909,#191014);border-color:#8f2a2a}
+.cd[data-phase="red"]::before{opacity:.95;background:radial-gradient(120% 110% at 18% -10%,rgba(255,77,79,.30),transparent 68%);animation:cdFlash .9s ease-in-out infinite}
+.cd[data-phase="red"] .big{color:#ff9a9a;animation:cdFlashText .9s ease-in-out infinite}
+.cd[data-phase="red"] .bar{background:#3a1414}
+.cd[data-phase="red"] .bar i{background:linear-gradient(90deg,#a51f1f,#ff6b6b)}
+.cd[data-phase="red"] .foot{color:#d08a8a}
+@keyframes cdBreath{0%,100%{opacity:.28}50%{opacity:1}}
+@keyframes cdFlash{0%,100%{opacity:.22}50%{opacity:1}}
+@keyframes cdFlashText{0%,100%{opacity:1}50%{opacity:.42}}
+@media (prefers-reduced-motion:reduce){
+  .cd::before,.cd[data-phase="red"] .big{animation:none}
+}
+
 /* ===== 手机/平板排版优化：只动显示，不碰任何数据与判断 ===== */
 @media (max-width:900px){
   /* 平板与手机：表格改记录卡，避免横向滚动 */
@@ -267,7 +295,7 @@ body{overflow-x:hidden}
   </div>
 
   <div class="top">
-    <div class="card cd">
+    <div class="card cd" id="cdCard">
       <div class="ttl"><span>距 下 期 开 奖</span><span id="cdQh">—</span></div>
       <div class="big" id="cdTime">--<small>分</small>--<small>秒</small></div>
       <div class="bar"><i id="cdBar"></i></div>
@@ -831,21 +859,31 @@ async function safeLoad() { if (loading) return; loading = true; try { await loa
 // 启动统一由 startApp() 触发（验过密码才跑），这里不再自动执行
 initGate();
 
+function cdPhase(ms) {
+  const c = $('cdCard');
+  if (!c) return;
+  const p = ms <= 0 ? 'flat' : (ms <= 30000 ? 'red' : (ms <= 60000 ? 'yellow' : 'green'));
+  if (c.dataset.phase !== p) c.dataset.phase = p;
+}
+
 function tick() {
   if (!NEXT_DRAW) return;
   const left = NEXT_DRAW - Date.now();
   const overdue = Date.now() - LAST_DRAW;
   if (overdue > 4.5 * 60000) {
+    cdPhase(-1);
     // 长时间没出新期：维护或停盘
     $('cdTime').innerHTML = '<span style="font-size:26px">维护中 · 等开奖</span>';
     $('cdBar').style.width = '100%';
     $('cdState').textContent = '距上次开奖 ' + Math.floor(overdue / 60000) + ' 分钟';
     $('cdLast').textContent = '上次开奖 ' + new Date(LAST_DRAW).toTimeString().slice(0, 8) + ' · 停盘中';
   } else if (left <= 0) {
+    cdPhase(-1);
     $('cdTime').innerHTML = '00<small>分</small>00<small>秒</small>';
     $('cdBar').style.width = '100%';
     $('cdState').textContent = '本期还没出，已等 ' + Math.floor(overdue / 1000) + ' 秒';
   } else {
+    cdPhase(left);
     const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
     $('cdTime').innerHTML = String(m).padStart(2, '0') + '<small>分</small>' + String(s).padStart(2, '0') + '<small>秒</small>';
     $('cdBar').style.width = Math.min(100, (1 - left / CYCLE) * 100) + '%';
