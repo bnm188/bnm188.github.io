@@ -3134,6 +3134,7 @@ body{
                 <div id="refGrid" style="margin-top:9px;"></div>
                 <div id="refBest" style="font-size:14px;color:#ffd166;font-weight:800;margin-top:10px;line-height:1.7;">—</div>
                 <div id="refNote" style="font-size:12px;color:#7f8b9a;margin-top:6px;line-height:1.7;">—</div>
+                <div id="refPairs" style="margin-top:11px;padding-top:9px;border-top:1px solid rgba(255,255,255,.09);"></div>
             </div>
             <div id="verdictLabel" style="display:none;font-size:12.5px;color:#8f9bab;letter-spacing:2px;">这 期 主 推 · 两 格（稳）</div>
             <div id="verdictPick" style="display:none;font-size:32px;font-weight:900;color:#ffffff;letter-spacing:5px;margin:6px 0 4px;">—</div>
@@ -14430,6 +14431,28 @@ function masKeepRead() {
           } catch (e1) { }
           var _nh = '大单＋小双 是最差的两格组合（合起来只有 46.6%），别押。' + _near + '<br>这四行比例每期都一样——走势推不出下一期，两万期验过了。';
           if (_note.__h !== _nh) { _note.__h = _nh; _note.innerHTML = _nh; }
+        }
+        // 六种两格组合排行：命中率高不等于赚，要比每块钱回来多少
+        var _pb = document.getElementById('refPairs');
+        if (_pb) {
+          var _PP = [
+            ['大双+小单', 53.44, 1], ['大双+小双', 50.36, 0], ['小单+小双', 50.25, 0],
+            ['大单+大双', 49.76, 0], ['大单+小单', 49.65, 0], ['大单+小双', 46.56, -1]
+          ];
+          var _ph = '<div style="font-size:11px;color:#8f9bab;letter-spacing:1.5px;margin-bottom:6px;">两 格 怎 么 挑（中率 · 押1块回多少）</div>';
+          _PP.forEach(function (r) {
+            var nm = r[0], p = r[1], flag = r[2];
+            var back = p * _R / 2 / 100;
+            var col = flag > 0 ? '#4FD98C' : (flag < 0 ? '#F1564A' : '#9aa7b6');
+            _ph += '<div style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin:4px 0;">'
+              + '<span style="width:96px;color:' + (flag > 0 ? '#ffffff' : '#c3ccd6') + ';' + (flag > 0 ? 'font-weight:800;' : '') + '">' + nm + '</span>'
+              + '<span style="width:52px;color:' + col + ';">' + p.toFixed(1) + '%</span>'
+              + '<span style="width:64px;color:' + col + ';' + (flag > 0 ? 'font-weight:800;' : '') + '">' + back.toFixed(2) + '</span>'
+              + '<span style="color:' + col + ';font-size:11px;">' + (flag > 0 ? '★ 最划算' : (flag < 0 ? '✕ 倒亏' : '')) + '</span>'
+              + '</div>';
+          });
+          _ph += '<div style="font-size:11.5px;color:#6f7c89;margin-top:6px;line-height:1.6;">榜上命中率高的人全是押两格的——押两格中率天生就是 50%，押单格天生 25%，这不是本事，是押法决定的。要比就比最后一列。</div>';
+          if (_pb.__h !== _ph) { _pb.__h = _ph; _pb.innerHTML = _ph; }
         }
       }
     } catch (e) { }
