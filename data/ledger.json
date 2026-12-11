@@ -5038,6 +5038,138 @@
    },
    "modelVersion": "v3-cold",
    "basedOnQh": 3517333,
+   "settled": true,
+   "actual": {
+    "nums": [
+     8,
+     2,
+     3
+    ],
+    "sum": 13,
+    "cell": "小单"
+   },
+   "hit": true,
+   "settledAt": "2026-12-11 21:42:50 (UTC+8)"
+  },
+  {
+   "qh": 3517335,
+   "createdAt": "2026-12-11 21:42:50 (UTC+8)",
+   "cells": [
+    "小单",
+    "小双"
+   ],
+   "label": "小单＋小双",
+   "prob": 0.507,
+   "cellProbs": {
+    "大单": 0.238,
+    "大双": 0.255,
+    "小单": 0.266,
+    "小双": 0.241
+   },
+   "models": {
+    "hist": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "streak": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "reversal": {
+     "label": "小双＋小单",
+     "cells": [
+      "小双",
+      "小单"
+     ]
+    },
+    "cross": {
+     "label": "小单＋大单",
+     "cells": [
+      "小单",
+      "大单"
+     ]
+    },
+    "numform": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "multiwindow": {
+     "label": "小单＋大单",
+     "cells": [
+      "小单",
+      "大单"
+     ]
+    },
+    "transition": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "ensemble": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "adaptive": {
+     "label": "大单＋小双",
+     "cells": [
+      "大单",
+      "小双"
+     ]
+    }
+   },
+   "shape": {
+    "lastCell": "小单",
+    "streak": 4,
+    "streakCap": 4,
+    "shapeCat": "repeat",
+    "shapeName": "重复",
+    "alt": 0,
+    "form": "杂六",
+    "band": "S13",
+    "sum": 13
+   },
+   "sample": 70,
+   "basis": {
+    "basePair": "大双＋小单",
+    "baseScore": 0.521,
+    "shifted": true,
+    "kickedCold": "大双",
+    "cold": {
+     "cell": "大双",
+     "z": 2.01,
+     "n": 18,
+     "W": 100,
+     "share": 0.18
+    },
+    "probPair": {
+     "大单": 0.238,
+     "大双": 0.255,
+     "小单": 0.266,
+     "小双": 0.241
+    },
+    "excess": {
+     "大单": 0.23793472319757353,
+     "大双": 0.25489646132848054,
+     "小单": 0.2663972665564465,
+     "小双": 0.2407715489174995
+    }
+   },
+   "modelVersion": "v3-cold",
+   "basedOnQh": 3517334,
    "settled": false
   }
  ]
