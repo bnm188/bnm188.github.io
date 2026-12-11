@@ -14426,17 +14426,12 @@ function masKeepRead() {
         var _best = document.getElementById('refBest');
         if (_best) {
           var _dgp = window.__dgPick;
-          var _bh;
-          if (_dgp && _dgp.k && (_dgp.gap || 0) >= 15) {
-            _bh = '这 期 照 这 个 押：<b style="color:#ffffff">' + _dgp.k + '</b>　<span style="color:#9fe6bf;font-weight:600">' + _dgp.n + ' 人押这一对，领先第二名 ' + _dgp.gap + ' 人</span>';
-            window.__refPick = _dgp.k;
-          } else if (_dgp && _dgp.k) {
-            _bh = '这 期 押 <b style="color:#ffffff">大双＋小单</b>　<span style="color:#9aa7b6;font-weight:600">群众领先只有 ' + (_dgp.gap || 0) + ' 人，太薄不跟</span>';
-            window.__refPick = '大双+小单';
-          } else {
-            _bh = '单格押 <b style="color:#ffffff">大双</b>　·　求稳押 <b style="color:#ffffff">大双＋小单</b> 两格（中率 53.5%，一样赚 12%）';
-            window.__refPick = '大双+小单';
+          var _bh = '这 期 押：<b style="color:#ffffff">大双＋小单</b>　<span style="color:#9aa7b6;font-weight:600">四个格里唯一不亏的那两个</span>';
+          if (_dgp && _dgp.k) {
+            var _isZF = (_dgp.k === '大双+小单');
+            _bh += '<br><span style="font-size:12px;color:' + (_isZF ? '#4FD98C' : '#8b98a5') + ';font-weight:600">群众这期押的是 ' + _dgp.k.replace('+', '＋') + '（' + _dgp.n + ' 人）' + (_isZF ? '　跟你一样' : '　跟你不一边，别跟着改') + '</span>';
           }
+          window.__refPick = '大双+小单';
           if (_best.__h !== _bh) { _best.__h = _bh; _best.innerHTML = _bh; }
         }
         var _note = document.getElementById('refNote');
@@ -14448,13 +14443,7 @@ function masKeepRead() {
             if (_m) _near = '　近期实际（近20期）：大单' + _m[1] + '·大双' + _m[2] + '·小单' + _m[3] + '·小双' + _m[4] + '。';
           } catch (e1) { }
           var _dgn = window.__dgPick;
-          var _ng = (_dgn && _dgn.gap) || 0;
-          var _nh;
-          if (_dgn && _dgn.k && _ng >= 15) {
-            _nh = '<span style="color:#E3B978">这不是我推的，是这 ' + _dgn.n + ' 人一起押的。</span>「领先 15 人以上」这种局面，101 期里出现过 42 次、中 26 次 = 62%。但「' + _dgn.k + '」本身是弱格（死押只有 46.6%），所以注码压一半，别满。' + _near;
-          } else {
-            _nh = '大单＋小双 是最差的两格组合（合起来只有 46.6%），别押。' + _near + '<br>这四行比例每期都一样——走势推不出下一期，两万期验过了。';
-          }
+          var _nh = '「大双＋小单」是四格里唯一长期占便宜的（押 1 块回 1.12），「大单＋小双」是最亏的（回 0.86）。别的都是半斤八两。' + _near + '<br>这四行的比例每期都一样，走势推不出下一期——所以别改押法，改押法就是在送钱。';
           if (_note.__h !== _nh) { _note.__h = _nh; _note.innerHTML = _nh; }
         }
         // 六种两格组合排行：命中率高不等于赚，要比每块钱回来多少
