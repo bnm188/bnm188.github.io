@@ -1,9 +1,13 @@
 name: PC28 auto predict & settle
 
+# GitHub 的定时任务不准时（常常延迟十几分钟甚至跳过），
+# 所以不靠"每5分钟跑一次"，而是改成"一次跑起来就连续盯 50 分钟"，
+# 每 2.5 分钟采一轮，正好对上开奖节奏。
+
 on:
   schedule:
-    - cron: "*/5 * * * *"
-    - cron: "2,12,22,32,42,52 * * * *"
+    - cron: "*/10 * * * *"
+    - cron: "3,13,23,33,43,53 * * * *"
   push:
     branches: [ main ]
   workflow_dispatch:
@@ -18,33 +22,40 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
 
-      - name: 采集 + 结算 + 出新预测
-        run: node engine/run.js
-
-      - name: 历史回放（每天一次）
+      - name: 回放（没有或太旧才跑）
         run: |
-          if [ ! -f data/backtest.json ] || [ -n "$(find data/backtest.json -mmin +1200)" ]; then
-            node engine/backtest.js
+          if [ ! -f data/backtest.json ] || [ -n "$(find data/backtest.json -mmin +1440)" ]; then
+            node engine/backtest.js || echo "回放失败，跳过"
           else
-            echo "回放结果还新，今天跳过"
+            echo "回放结果还新，跳过"
           fi
 
-      - name: 提交数据
+      - name: 连续盯盘 50 分钟（每 2.5 分钟一轮）
         run: |
           git config user.name "pc28-bot"
           git config user.email "pc28-bot@users.noreply.github.com"
-          git add data
-          if git diff --cached --quiet; then
-            echo "没有变化，不提交"
-          else
-            git commit -m "data: $(date -u +%Y-%m-%dT%H:%MZ) auto update [skip ci]"
-            git push
-          fi
+          END=$((SECONDS+3000))
+          while [ $SECONDS -lt $END ]; do
+            if node engine/run.js; then
+              git add data
+              if ! git diff --cached --quiet; then
+                git commit -q -m "data: $(TZ=Asia/Shanghai date +%Y-%m-%dT%H:%M+08) [skip ci]" || true
+                git pull --rebase -q origin main || true
+                git push -q origin main || echo "推送失败，下轮再说"
+              fi
+            else
+              echo "本轮采集失败，等下一轮"
+            fi
+            sleep 150
+          done
+          echo "本轮盯盘结束，等下一次定时唤醒"
