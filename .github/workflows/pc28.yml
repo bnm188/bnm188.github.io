@@ -1,8 +1,8 @@
 name: PC28 auto predict & settle
 
-# GitHub 的定时任务不准时（常常延迟十几分钟甚至跳过），
-# 所以不靠"每5分钟跑一次"，而是改成"一次跑起来就连续盯 50 分钟"，
-# 每 2.5 分钟采一轮，正好对上开奖节奏。
+# GitHub 的 cron 不准时（会延迟甚至跳过），所以用"长驻盯盘"：
+# 一次跑起来连续盯 4.5 小时，每 30 秒采一次数据；
+# 只有"出现新一期"才提交推送，避免每半分钟刷一次 Pages 构建拖慢发布。
 
 on:
   schedule:
@@ -17,12 +17,12 @@ permissions:
 
 concurrency:
   group: pc28-engine
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,18 +40,24 @@ jobs:
             echo "回放结果还新，跳过"
           fi
 
-      - name: 连续盯盘 50 分钟（每 2.5 分钟一轮）
+      - name: 连续盯盘（30 秒一轮，出现新期立刻推送）
         run: |
           git config user.name "pc28-bot"
           git config user.email "pc28-bot@users.noreply.github.com"
-          END=$((SECONDS+3000))
+          LAST=""
+          END=$((SECONDS+16000))
           while [ $SECONDS -lt $END ]; do
             if node engine/run.js; then
-              git add data
-              if ! git diff --cached --quiet; then
-                git commit -q -m "data: $(TZ=Asia/Shanghai date +%Y-%m-%dT%H:%M+08) [skip ci]" || true
-                git pull --rebase -q origin main || true
-                git push -q origin main || echo "推送失败，下轮再说"
+              QH=$(node -e "try{console.log(require('./data/report.json').latest.qh)}catch(e){console.log('')}" 2>/dev/null || echo "")
+              if [ -n "$QH" ] && [ "$QH" != "$LAST" ]; then
+                git add data
+                if ! git diff --cached --quiet; then
+                  git commit -q -m "data: 第${QH}期 $(TZ=Asia/Shanghai date +%Y-%m-%dT%H:%M+08) [skip ci]" || true
+                  git pull --rebase -q origin main || true
+                  git push -q origin main || echo "推送失败，下轮再说"
+                fi
+                LAST=$QH
+                echo "已更新到第 $QH 期"
               fi
             else
               echo "本轮采集失败，等下一轮"
@@ -59,5 +65,3 @@ jobs:
             sleep 30
           done
           echo "本轮盯盘结束，等下一次定时唤醒"
-
-
