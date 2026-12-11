@@ -3,6 +3,10 @@ name: PC28 auto predict & settle
 on:
   schedule:
     - cron: "*/10 * * * *"
+  push:
+    paths:
+      - "engine/**"
+      - ".github/workflows/pc28.yml"
   workflow_dispatch:
 
 permissions:
