@@ -1016,7 +1016,7 @@ function mergeLive() {
   if (!HIST || !CUR_LIST || !CUR_LIST.length) return;
   const top = HIST[0].qh;
   const add = CUR_LIST.filter(d => d.qh > top).map(d => ({
-    qh: d.qh, date: String(d.time).slice(0, 10), time: d.time, nums: d.nums,
+    qh: d.qh, date: String(d.time).slice(0, 10), time: String(d.time).slice(-8), nums: d.nums,
     sum: d.sum, cell: d.cell, form: d.form, span: d.span, pos: d.pos || '', lh: d.lh || ''
   }));
   if (!add.length) return;
