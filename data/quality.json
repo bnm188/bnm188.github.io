@@ -1,7 +1,7 @@
 {
  "ok": true,
  "issues": [],
- "checkedAt": "2026-12-11T13:46:56.798Z",
+ "checkedAt": "2026-12-11T13:50:02.872Z",
  "total": 20000,
  "dupCount": 0,
  "gapCount": 0,
@@ -9,10 +9,10 @@
  "wrongSum": 0,
  "wrongDx": 0,
  "wrongDs": 0,
- "from": 3497336,
- "to": 3517335,
- "firstTime": "2026-10-23 03:39:30",
- "lastTime": "2026-12-11 21:46:00",
+ "from": 3497337,
+ "to": 3517336,
+ "firstTime": "2026-10-23 03:43:00",
+ "lastTime": "2026-12-11 21:49:30",
  "usable": true,
  "source": "jnd28",
  "badRows": 0
