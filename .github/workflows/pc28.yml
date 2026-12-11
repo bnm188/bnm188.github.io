@@ -2,11 +2,10 @@ name: PC28 auto predict & settle
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
+    - cron: "2,12,22,32,42,52 * * * *"
   push:
-    paths:
-      - "engine/**"
-      - ".github/workflows/pc28.yml"
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -46,6 +45,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "没有变化，不提交"
           else
-            git commit -m "data: $(date -u +%Y-%m-%dT%H:%MZ) auto update"
+            git commit -m "data: $(date -u +%Y-%m-%dT%H:%MZ) auto update [skip ci]"
             git push
           fi
