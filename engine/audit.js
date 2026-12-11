@@ -65,8 +65,8 @@ function L(s) { log.push(s); console.log(s); }
   }
   anomalies.forEach(a => {
     a.suspect = (a.qhStep === 1 && a.sumOk && a.apiSumOk && a.cellOk)
-      ? '期号连续、号码/和值/大小单双三项自洽，判定为站方停盘（非错号、非缺期），时间未改动'
-      : '存在自洽性问题，需人工复核';
+      ? '期号连续、号码/和值/大小单双自洽（仅此一项已核对）；但只有单一开奖源、没有独立第三方证据，长间隔原因未确认，不能据此认定为站方停盘'
+      : '自洽性检查未通过，需人工复核';
   });
   const sortedInts = intervals.slice().sort((x, y) => x - y);
   L('[开奖间隔] 样本 ' + intervals.length + ' 条，中位 ' + sortedInts[Math.floor(sortedInts.length / 2)] +
@@ -76,7 +76,7 @@ function L(s) { log.push(s); console.log(s); }
   fs.writeFileSync(path.join(OUT, 'anomalies.json'), JSON.stringify({
     checkedAt: new Date().toISOString(),
     note: '开奖时间字段原样保留，未做任何修改；异常仅做自洽核对与记录',
-    conclusion: '全部异常期号连续、字段自洽，为站方停盘/维护导致的长间隔，不是数据错误',
+    conclusion: '原因未确认：50 条长间隔全部为 2190 秒且集中在每天 18:56:30→19:33:00，期号连续、号码/和值与大小单双自洽；但数据只来自单一开奖源，缺独立第三方证据，不能认定为站方停盘或维护，需另找独立来源核对后再下结论',
     count: anomalies.length,
     byInterval: anomalies.reduce((m, a) => { m[a.intervalSec] = (m[a.intervalSec] || 0) + 1; return m; }, {}),
     items: anomalies,

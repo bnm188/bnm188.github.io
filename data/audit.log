@@ -1,14 +1,14 @@
 [采集] 来源=jnd28 条数=20000 重试=1
-[数据] 20000 期 3497355–3517354 缺口=0 原始重复=0 非法行=0 指纹(fp-v2)=1ea5048b53d0ca3b
+[数据] 20000 期 3497361–3517360 缺口=0 原始重复=0 非法行=0 指纹(fp-v2)=c3a6d326da4769bd
 [开奖间隔] 样本 19999 条，中位 210 秒，异常(<60 或 >900) 50 条，其中 2190 秒 50 条
-[样本外] 训练段选出固定组合：小单＋大双  测试段 53.53% (9635/18000)
-[Holm vs hist] ensemble     差 -0.28 点  原始p=0.0235 校正p=0.0639 不显著
-[Holm vs hist] streak       差 -0.43 点  原始p=0.0213 校正p=0.0639 不显著
-[Holm vs hist] cross        差 -0.65 点  原始p=0.0232 校正p=0.0639 不显著
-[Holm vs hist] transition   差 -0.73 点  原始p=0.0126 校正p=0.0502 不显著
-[Holm vs hist] numform      差 -1.00 点  原始p=0.0009 校正p=0.0043 显著
-[Holm vs hist] reversal     差 -1.33 点  原始p=0.0002 校正p=0.0010 显著
-[Holm vs hist] adaptive     差 -2.00 点  原始p=0.0000 校正p=0.0000 显著
+[样本外] 训练段选出固定组合：小单＋大双  测试段 53.52% (9634/18000)
+[Holm vs hist] ensemble     差 -0.30 点  原始p=0.0137 校正p=0.0547 不显著
+[Holm vs hist] streak       差 -0.35 点  原始p=0.0655 校正p=0.0655 不显著
+[Holm vs hist] cross        差 -0.66 点  原始p=0.0222 校正p=0.0547 不显著
+[Holm vs hist] transition   差 -0.72 点  原始p=0.0145 校正p=0.0547 不显著
+[Holm vs hist] numform      差 -0.93 点  原始p=0.0019 校正p=0.0096 显著
+[Holm vs hist] reversal     差 -1.38 点  原始p=0.0001 校正p=0.0006 显著
+[Holm vs hist] adaptive     差 -2.03 点  原始p=0.0000 校正p=0.0000 显著
 [Holm vs hist] multiwindow  差 -2.14 点  原始p=0.0000 校正p=0.0000 显著
-[Holm vs hist] random       差 -3.92 点  原始p=0.0000 校正p=0.0000 显著
-耗时 6 秒
+[Holm vs hist] random       差 -3.75 点  原始p=0.0000 校正p=0.0000 显著
+耗时 5 秒

@@ -24,6 +24,26 @@ function nowCST() {
   return d.toISOString().replace('T', ' ').slice(0, 19) + ' (UTC+8)';
 }
 function sha256(s) { return crypto.createHash('sha256').update(s).digest('hex'); }
+
+// 运行状态：每轮都写，失败也写。页面靠它判断"数据过期"，而不是凭猜测
+// 失败时保留上一份成功时间与期号，明确标 stale=true，绝不把旧数据说成最新
+function statusPath() { return path.join(DATA, 'status.json'); }
+function writeStatus(patch) {
+  const old = readJson(statusPath(), null) || {};
+  const rep = readJson(path.join(DATA, 'report.json'), null);
+  const s = Object.assign({
+    checkedAt: nowCST(),
+    lastOkAt: old.lastOkAt || (rep && rep.generatedAt) || null,
+    lastOkQh: old.lastOkQh || (rep && rep.latest && rep.latest.qh) || null,
+    stale: false,
+  }, patch);
+  if (patch.ok) {
+    s.lastOkAt = s.checkedAt;
+    s.lastOkQh = patch.dataToQh || s.lastOkQh;
+  }
+  writeJson(statusPath(), s);
+  return s;
+}
 // 账本防篡改：哈希覆盖完整预测记录（组合/概率/模型版本/数据指纹/依据）
 // + 开奖结算结果；每条带前一条的 hash 串成链，改任何一条都会断链
 function canonicalEntry(e) {
@@ -65,11 +85,12 @@ function verifyChain(ledger) {
     raw = c.rows; source = c.source;
   } catch (e) {
     console.error('采集失败：' + e.message);
+    writeStatus({ ok: false, stage: 'collect', stale: true, reason: '开奖源采集失败：' + e.message, source });
     process.exit(2);
   }
 
   // 规整 + 去重 + 校验 + 指纹：与审计/回放同一套口径（lib/dataset, fp-v2）
-  const ds = loadDataset(raw, { minCount: 20000 });
+  const ds = loadDataset(raw, { window: 20000, minCount: 20000 });
   const history = ds.items;
   const dataVersion = ds.dataVersion;
   const quality = {
@@ -87,9 +108,14 @@ function verifyChain(ledger) {
   };
   writeJson(path.join(DATA, 'quality.json'), quality);
 
-  // 数据量不够（备用源只有 60 期）时宁可不写，也不覆盖正确历史
-  if (history.length < 5000) {
-    console.error('历史数据不足（' + history.length + ' 期，来源 ' + source + '），本轮不写盘');
+  // 数据不合格（含数量不足）时：不出新预测、不覆盖 report / 开奖列表
+  // 只留 quality + status 说明原因，页面读上一份有效数据并明确标"过期"
+  if (!ds.ok || history.length < 5000) {
+    const reason = ds.ok
+      ? ('历史数据不足：' + history.length + ' 期（至少 5000）')
+      : ds.reasons.join('；');
+    console.error('数据不合格，本轮不出新预测、不改报告：' + reason);
+    writeStatus({ ok: false, stage: 'validate', stale: true, reason, source, dataToQh: quality.to, count: history.length });
     process.exit(2);
   }
 
@@ -127,6 +153,7 @@ function verifyChain(ledger) {
         detectedAt: nowCST(), reason: chk.reason, badQh: chk.badQh, checked: chk.checked, ledger,
       });
       console.error('账本链校验失败：' + chk.reason + '（期号 ' + chk.badQh + '），已隔离，本轮不预测不改账本');
+      writeStatus({ ok: false, stage: 'ledger', stale: true, reason: '账本链校验失败：' + chk.reason + '（期号 ' + chk.badQh + '）', source });
       process.exit(3);
     }
     chainInfo = { chainOk: true, checked: chk.checked };
@@ -239,6 +266,11 @@ function verifyChain(ledger) {
   report.ledgerIntegrity = chainInfo;
 
   writeJson(ledgerPath, ledger);
+  const st = writeStatus({
+    ok: true, stage: 'ok', stale: false, reason: '',
+    source, dataToQh: lastQh, count: history.length, sha256: dataVersion.sha256,
+  });
+  report.status = { stale: false, checkedAt: st.checkedAt, lastOkAt: st.lastOkAt, lastOkQh: st.lastOkQh };
   writeJson(path.join(DATA, 'report.json'), report);
   writeJson(path.join(DATA, 'draws_recent.json'), {
     updatedAt: nowCST(),

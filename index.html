@@ -109,6 +109,22 @@ details[open] summary .arw{transform:rotate(180deg)}
 .note{font-size:12px;color:var(--dim);background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:12px;line-height:1.8}
 .simbox{border:1px dashed #3a4552;border-radius:12px;padding:14px;background:#0f1520}
 .simnote{font-size:12.5px;color:#c2a15a;background:#1d1a12;border:1px solid #4a3c1c;border-radius:8px;padding:9px 11px;margin-bottom:10px;line-height:1.7}
+/* 门槛：未验证前整站内容不渲染 */
+#app[hidden]{display:none}
+body{overflow-x:hidden}
+.gate{width:100%;max-width:420px;margin:10vh auto 0;padding:0 14px}
+.gate .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+.gate h2{margin:0 0 6px;font-size:17px}
+.gate .tip{font-size:12.5px;color:var(--dim);line-height:1.7;margin-bottom:12px}
+.gate input{width:100%;padding:12px 10px;border-radius:11px;border:1px solid #2a3a5a;background:#0a1120;color:var(--txt);
+  font-size:19px;letter-spacing:3px;text-align:center;font-variant-numeric:tabular-nums;outline:none}
+.gate input:focus{border-color:#3a6ea8}
+.gate button{width:100%;margin-top:12px;padding:12px;border-radius:11px;border:0;background:#2f6fd0;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.gate button:active{background:#255bb0}
+.gate .err{color:#ff8a8a;font-size:12.5px;min-height:18px;margin-top:8px}
+.gate .sec{font-size:11px;color:#6f7c92;line-height:1.65;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.pcells.expired div{opacity:.34;filter:grayscale(.4)}
+.expbadge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;background:#4a1d1d;color:#ff9d9d;border:1px solid #6b2a2a;margin-left:6px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px}
 .stat .k{font-size:12px;color:var(--dim)}
@@ -129,7 +145,23 @@ details[open] summary .arw{transform:rotate(180deg)}
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<div id="gate">
+  <div class="gate">
+    <div class="box">
+      <h2>PC28 实时预测台</h2>
+      <div class="tip">这个台子只给内部人看。输入访问密码后显示内容。</div>
+      <input id="pw" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="请输入密码">
+      <button id="pwBtn">进入</button>
+      <div class="err" id="pwErr"></div>
+      <div class="sec">
+        说明：这是网页端的简单门帘，密码不落在页面源码里（只存校验值），但仍属静态网页保护，挡不住懂技术的人翻源码或直接调接口，不能当真正的身份认证，也不能放银行卡、账号密码这类敏感资料。真要安全得用服务端登录。
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
 
   <div class="head">
     <div>
@@ -271,6 +303,51 @@ const $ = id => document.getElementById(id);
 const pct = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(1) + '%';
 const pct0 = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(0) + '%';
 const RAW = 'https://raw.githubusercontent.com/bnm188/bnm188.github.io/main/data/';  // 备用源
+
+// ===== 访问门槛 =====
+// 只存校验值，源码里没有明文密码；但它只是"门帘"，不是真认证（见页面底部说明）
+const GATE_SALT = 'pc28-gate-v1|';
+const GATE_HASH = 'bc4cc0c6903adf34051f339e88efbcfc800b1fca2fd5d8a7a676016ce934f69e';
+const GATE_KEY = 'pc28gate_v1';
+async function sha256hex(s) {
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
+  } catch (e) { return null; }
+}
+let started = false;
+function startApp() {
+  if (started) return;
+  started = true;
+  const g = $('gate'); if (g) g.remove();
+  const app = $('app'); if (app) app.hidden = false;
+  safeLoad();
+  (async function loop() { await safeLoad(); setTimeout(loop, 3500); })();   // 上一轮跑完再等 3.5 秒，不叠请求
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) safeLoad(); });
+}
+async function tryEnter() {
+  const v = ($('pw') ? $('pw').value : '').trim();
+  if (!v) { $('pwErr').textContent = '请输入密码'; return; }
+  const h = await sha256hex(GATE_SALT + v);
+  if (!h) { $('pwErr').textContent = '当前环境不支持校验（需 https），请换浏览器或改用 https 打开'; return; }
+  if (h === GATE_HASH) {
+    try { localStorage.setItem(GATE_KEY, GATE_HASH); } catch (e) { }
+    startApp();
+  } else {
+    $('pwErr').textContent = '密码不对，再试一次';
+    if ($('pw')) { $('pw').value = ''; $('pw').focus(); }
+  }
+}
+function initGate() {
+  let ok = false;
+  try { ok = localStorage.getItem(GATE_KEY) === GATE_HASH; } catch (e) { }
+  if (ok) { startApp(); return; }
+  if ($('pwBtn')) $('pwBtn').addEventListener('click', tryEnter);
+  if ($('pw')) {
+    $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') tryEnter(); });
+    setTimeout(() => $('pw').focus(), 300);
+  }
+}   // 末尾统一调用，保证后面的 safeLoad/loading 已初始化
 // 快取：只读 Pages，短超时、不回退 raw（raw 有 5 分钟缓存，救不了实时）
 async function jFast(name, ms) {
   const t = Date.now() + '-' + Math.random().toString(36).slice(2);
@@ -321,11 +398,12 @@ let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000, tickStarted = false; // 
 let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache = null;
 async function load() {
   let rep = null, recent = null, live = null;
-  // 开奖和后台成绩同时拉：谁先回来先用谁，不让慢的那个拖住开奖显示
-  const [r1, r2] = await Promise.allSettled([jFast('report.json', 3500), fetchLive()]);
+  // 开奖、后台成绩、后台运行状态同时拉：谁先回来先用谁，不让慢的那个拖住开奖显示
+  const [r1, r2, r3] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000)]);
   rep = r1.status === 'fulfilled' ? (r1.value || repCache) : repCache;
   if (r1.status === 'fulfilled' && r1.value) repCache = r1.value;
   live = r2.status === 'fulfilled' ? r2.value : null;
+  const stt = r3.status === 'fulfilled' ? r3.value : null;
   if (!live) recent = await jFast('draws_recent.json', 2500);
   if (!rep && !live) {
     failStreak++;
@@ -340,18 +418,36 @@ async function load() {
   }
 
   liveOK = !!live;
+  const dv = (rep && rep.dataVersion) || {};
   $('stamp').textContent = '开奖数据 ' + (live ? '直连源站·秒级' : '走后台') +
-    (rep ? '　成绩更新 ' + rep.generatedAt : '') + '　· 约 4 秒一轮自动刷新' +
-    (rep && rep.dataVersion && rep.dataVersion.sha256
-      ? '　· 数据 ' + rep.dataVersion.count + ' 期 指纹 ' + rep.dataVersion.sha256.slice(0, 8)
-      : '');
+    (rep ? '　报告生成 ' + rep.generatedAt : '') +
+    '　· 数据截止 第 ' + (dv.to || (rep.latest && rep.latest.qh) || '—') + ' 期（' + (dv.count || '—') + ' 期）' +
+    (dv.sha256 ? '　· 指纹 ' + dv.sha256.slice(0, 8) : '') +
+    '　· 约 4 秒一轮自动刷新';
+
+  // 过期提示优先：后台本轮没成功 → 明确说"显示的是旧数据"，不说成最新
+  let warn = '';
+  if (stt && stt.stale) {
+    warn = '<div class="warnbar">数据过期：' + (stt.reason || '后台本轮未成功') +
+      '　·　最后一次成功 ' + (stt.lastOkAt || '—') + '（第 ' + (stt.lastOkQh || '—') + ' 期）' +
+      '　·　本轮检查时间 ' + (stt.checkedAt || '—') +
+      '<br>下面显示的是上一份有效数据，<b>没有生成新预测</b>；开奖表可能已直连到最新，但成绩与预测要等后台跑通。</div>';
+  }
   if (rep) {
     const q = rep.dataQuality || {};
-    $('qbadge').textContent = q.usable ? ('数据正常 · ' + q.total + ' 期') : '数据异常';
-    $('qbadge').className = 'badge ' + (q.usable ? 'good' : 'warn');
+    if (stt && stt.stale) {
+      $('qbadge').textContent = '后台未更新 · 数据过期';
+      $('qbadge').className = 'badge warn';
+    } else {
+      $('qbadge').textContent = q.usable ? ('数据正常 · ' + q.total + ' 期') : '数据异常';
+      $('qbadge').className = 'badge ' + (q.usable ? 'good' : 'warn');
+    }
     if (rep.ledgerIntegrity && rep.ledgerIntegrity.chainOk === false) $('qbadge').textContent += ' · 账本链异常';
-    if (!q.usable) $('warnBox').innerHTML = '<div class="warnbar">数据校验没过，已暂停出新预测：' + ((q.issues || []).join('；')) + '</div>';
+    if (!warn && !q.usable) {
+      warn = '<div class="warnbar">数据校验没过，已暂停出新预测：' + ((q.issues || []).join('；')) + '</div>';
+    }
   }
+  $('warnBox').innerHTML = warn;
 
   const L = live ? live[0] : rep.latest;
   const list = live || ((recent && recent.list) || []);
@@ -378,11 +474,14 @@ async function load() {
   // 预测
   const N = rep ? rep.next : null;
   if (N) {
-    $('pcells').innerHTML = N.cells.map(c => '<div class="' + (c[1] === '单' ? 'o' : 'e') + '">' + c + '</div>').join('');
-    const latestQh = live && live[0] ? live[0].qh : 0;
+    const latestQh = live && live[0] ? live[0].qh : (rep && rep.latest ? rep.latest.qh : 0);
     const lag = latestQh ? latestQh - N.qh : 0;
-    if (lag >= 2) {
-      $('pprob').textContent = '⚠ 后台没跟上：这条预测是第 ' + N.qh + ' 期的，现在已开到第 ' + latestQh + ' 期，等后台重跑';
+    const expired = lag >= 2;
+    $('pcells').className = 'pcells' + (expired ? ' expired' : '');
+    $('pcells').innerHTML = N.cells.map(c => '<div class="' + (c[1] === '单' ? 'o' : 'e') + '">' + c + '</div>').join('');
+    if (expired) {
+      $('pprob').innerHTML = '<span class="expbadge">已过期 · 不作数</span> 这条是第 ' + N.qh +
+        ' 期的预测，现在已开到第 ' + latestQh + ' 期，后台没跟上，别拿它当下一期';
       $('pprob').style.color = '#ffb3b3';
     } else if (lag === 1 || lag === 0) {
       $('pprob').textContent = '这一期已经开奖，等后台结算成绩';
@@ -407,10 +506,12 @@ async function load() {
       }
     }
     $('pmeta').textContent = '押第 ' + N.qh + ' 期 · 冻结于 ' + (N.createdAt || '—').slice(11, 19) +
-      ' · 上期 ' + (s.lastCell || '—') + ' 连' + (s.streak || '—') + '把 · ' + (s.shapeName || '—') + ' · 相似样本 ' + (N.sample || 0) + ' 期' + basisTxt;
+      ' · 数据截止 第 ' + (dv.to || '—') + ' 期 · 上期 ' + (s.lastCell || '—') + ' 连' + (s.streak || '—') + '把 · ' +
+      (s.shapeName || '—') + ' · 相似样本 ' + (N.sample || 0) + ' 期' + basisTxt;
   } else {
+    $('pcells').className = 'pcells';
     $('pcells').innerHTML = '<div>—</div><div>—</div>';
-    $('pprob').textContent = '暂无新预测（数据校验未通过时不出）';
+    $('pprob').textContent = '暂无新预测（数据校验未通过或后台未成功时不出）';
   }
 
   // 开奖表
@@ -504,9 +605,8 @@ async function load() {
 
 let loading = false;
 async function safeLoad() { if (loading) return; loading = true; try { await load(); } catch (e) { } finally { loading = false; } }
-safeLoad();
-(async function loop() { await safeLoad(); setTimeout(loop, 3500); })();   // 上一轮跑完再等 3.5 秒，不叠请求
-document.addEventListener('visibilitychange', () => { if (!document.hidden) safeLoad(); });
+// 启动统一由 startApp() 触发（验过密码才跑），这里不再自动执行
+initGate();
 
 function tick() {
   if (!NEXT_DRAW) return;
