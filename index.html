@@ -379,8 +379,18 @@ async function load() {
   const N = rep ? rep.next : null;
   if (N) {
     $('pcells').innerHTML = N.cells.map(c => '<div class="' + (c[1] === '单' ? 'o' : 'e') + '">' + c + '</div>').join('');
-    const drawn = !!(live && live[0] && live[0].qh >= N.qh);
-    $('pprob').textContent = (drawn ? '这一期已经开奖，等后台结算成绩' : ('模型概率估计 ' + pct0(N.prob) + '（模型打分，不是实测命中率）'));
+    const latestQh = live && live[0] ? live[0].qh : 0;
+    const lag = latestQh ? latestQh - N.qh : 0;
+    if (lag >= 2) {
+      $('pprob').textContent = '⚠ 后台没跟上：这条预测是第 ' + N.qh + ' 期的，现在已开到第 ' + latestQh + ' 期，等后台重跑';
+      $('pprob').style.color = '#ffb3b3';
+    } else if (lag === 1 || lag === 0) {
+      $('pprob').textContent = '这一期已经开奖，等后台结算成绩';
+      $('pprob').style.color = '';
+    } else {
+      $('pprob').textContent = '模型概率估计 ' + pct0(N.prob) + '（模型打分，不是实测命中率）';
+      $('pprob').style.color = '';
+    }
     const s = N.shape || {};
     let basisTxt = '';
     const b = N.basis;
