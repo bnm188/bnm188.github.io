@@ -272,7 +272,7 @@ async function load() {
     return;
   }
 
-  $('stamp').textContent = '数据更新 ' + rep.generatedAt + '　· 每 45 秒自动刷新';
+  $('stamp').textContent = '数据更新 ' + rep.generatedAt + '　· 每 30 秒自动刷新';
   const q = rep.dataQuality || {};
   $('qbadge').textContent = q.usable ? ('数据正常 · ' + q.total + ' 期') : '数据异常';
   $('qbadge').className = 'badge ' + (q.usable ? 'good' : 'warn');
@@ -382,7 +382,7 @@ async function load() {
 }
 
 load();
-setInterval(load, 45000);   // 每 45 秒自己抓一次新数据，页面不用手动刷
+setInterval(load, 30000);   // 每 45 秒自己抓一次新数据，页面不用手动刷
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
 function tick() {
@@ -410,3 +410,4 @@ function tick() {
 </script>
 </body>
 </html>
+
