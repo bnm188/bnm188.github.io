@@ -156,7 +156,7 @@ summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;justify-co
 summary::-webkit-details-marker{display:none}
 summary .r{color:var(--dim);font-size:12px}
 summary .arw{transition:transform .2s;color:var(--dim);font-size:12px}
-details[open] summary .arw{transform:rotate(180deg)}
+details[open]>summary .arw{transform:rotate(180deg)}
 .dbody{padding:0 16px 16px}
 /* 总折叠：成绩明细与说明（默认收起，点开里面还是逐项折叠） */
 .morebox>.dbody{padding:0 12px 13px}
@@ -167,7 +167,9 @@ details[open] summary .arw{transform:rotate(180deg)}
 /* 缺口告警：默认只露一行摘要，点开才看明细 */
 .gapbar{padding:9px 12px}
 .gapbar>details{background:transparent;border:0;border-radius:0;margin:0;overflow:visible}
-.gapbar>details>summary{padding:0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;line-height:1.7;color:#ffd782;flex-wrap:wrap}
+.gapbar>details>summary{padding:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;font-size:13px;line-height:1.7;color:#ffd782;flex-wrap:nowrap}
+.gapbar>details>summary>span{flex:1 1 auto;min-width:0}
+.gapbar>details>summary>span:first-child{flex:1 1 auto}
 .gapbar>details>summary b{color:#fff}
 .gapbar .garw{color:#ffc861;font-size:12px;transition:transform .2s;display:inline-block}
 .gapbar>details[open] .garw{transform:rotate(180deg)}
