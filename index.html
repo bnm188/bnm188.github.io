@@ -13461,7 +13461,8 @@ function masKeepRead() {
                 try { if (window.__pickRepaint) window.__pickRepaint(); } catch (e) { }
                 var fourTxt = ORDER.slice().sort(function (a4, b4) { return cnt[b4] - cnt[a4]; }).map(function (k4) { var hi4 = (two.indexOf(k4) >= 0); return '<b style="color:' + (hi4 ? '#E3B978' : '#7d8c97') + '">' + k4 + ' ' + cnt[k4] + '</b>'; }).join('　');
                 var fourLine = '<div style="color:#b9c3cd;font-size:12px;margin-bottom:3px">四格票：' + fourTxt + '　<span style="color:#6f7c89">（金色＝推荐的两格）</span></div>';
-                var lockLine = '<div style="color:#E3B978;font-size:12.5px;margin-bottom:4px">45 人下期押什么：' + kRank.slice(0, 5).map(function (k5) { return '<span style="color:' + (k5 === kTop ? '#E3B978' : '#7d8c97') + ';' + (k5 === kTop ? 'font-weight:800;' : '') + '">' + k5 + ' ' + ac[k5] + '</span>'; }).join('　') + '</div>';
+                var lockLine = '<div style="color:#E3B978;font-size:12.5px;margin-bottom:4px">45 人下期押什么：' + kRank.slice(0, 5).map(function (k5) { return '<span style="color:' + (k5 === kTop ? '#E3B978' : '#7d8c97') + ';' + (k5 === kTop ? 'font-weight:800;' : '') + '">' + k5 + ' ' + ac[k5] + '</span>'; }).join('　') + '</div>'
+                    + '<div style="font-size:12px;margin-bottom:4px;color:' + ((ac[kTop] - (ac[kRank[1]] || 0)) >= 15 ? '#4FD98C' : '#8b98a5') + '">差距 ' + (ac[kTop] - (ac[kRank[1]] || 0)) + ' 人' + ((ac[kTop] - (ac[kRank[1]] || 0)) >= 15 ? ' · 强共识（101期回算这种局面 62%）' : ' · 太薄，别跟着重仓') + '</div>';
                                 var cntLine = '<div style="color:#b9c3cd;font-size:12px;margin-bottom:3px">全场 <b style="color:#dfe6ee">' + poolUse.length + '</b> 人报了两格 · 押大 <b style="color:#F1564A">' + (cnt['大单'] + cnt['大双']) + '</b> : 押小 <b style="color:#4AA8F0">' + (cnt['小单'] + cnt['小双']) + '</b> · 押单 <b style="color:#F1564A">' + (cnt['大单'] + cnt['小单']) + '</b> : 押双 <b style="color:#4AA8F0">' + (cnt['大双'] + cnt['小双']) + '</b></div>' + fourLine;
                 var why = '<div style="display:flex;gap:9px;align-items:baseline;margin-bottom:3px">' +
                     '<span style="flex:0 0 5px;color:#4FD98C;font-size:15px;line-height:1.1">·</span>' +
@@ -13475,7 +13476,7 @@ function masKeepRead() {
                 var others = kRank.slice(1, 5).map(function (o) { return o + ' ' + ac[o] + '人'; }).join(' · ');
                 if (others) why += '<div style="color:#5d6773;font-size:12px">别家：' + others + '</div>';
                 why = cntLine + lockLine + why;
-                paint(inner, why, '玩法：跟人数最多的那一对 · 两格各买 1 注（共 2 注），开出任一个就算中 · 100 期回算 56% · ' + formal.length + ' 人转正（连中5把以上）' + (dailDG ? ' · 4把实习' + (det.length - formal.length) + '人一起算（薄）' : ' · 4把实习' + (det.length - formal.length) + '人只看不投'));
+                paint(inner, why, '玩法：跟人数最多的那一对 · 两格各买 1 注（共 2 注），开出任一个就算中 · 只在差 15 人以上才跟 · ' + formal.length + ' 人转正（连中5把以上）' + (dailDG ? ' · 4把实习' + (det.length - formal.length) + '人一起算（薄）' : ' · 4把实习' + (det.length - formal.length) + '人只看不投'));
                 busy = false;
             }
             pump(); window.__dgStage = "pump" + top.length;
