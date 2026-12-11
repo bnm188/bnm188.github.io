@@ -215,7 +215,7 @@ function buildReport(ctx) {
 
   return {
     generatedAt: nowCST(),
-    engineVersion: 'v1-8model-ensemble',
+    engineVersion: 'v2-adaptive',
     source, dataQuality: { usable: quality.usable, issues: quality.issues, from: quality.from, to: quality.to, total: quality.total, dup: quality.dupCount, gaps: quality.gapCount },
     latest: { qh: last.qh, time: last.date + ' ' + last.time, nums: last.nums, sum: last.sum, cell: last.cell, form: last.form, span: last.span },
     next: next ? {
@@ -229,4 +229,5 @@ function buildReport(ctx) {
     pending: ledger.entries.filter(e => !e.settled).map(e => ({ qh: e.qh, label: e.label, createdAt: e.createdAt })),
   };
 }
+
 
