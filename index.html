@@ -254,14 +254,14 @@ details[open] summary .arw{transform:rotate(180deg)}
 const $ = id => document.getElementById(id);
 const pct = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(1) + '%';
 const pct0 = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(0) + '%';
-const RAW = 'https://raw.githubusercontent.com/bnm188/bnm188.github.io/main/data/';
+const RAW = 'https://raw.githubusercontent.com/bnm188/bnm188.github.io/main/data/';  // 备用源
 async function j(name) {
-  const t = Date.now();
+  const t = Date.now() + '-' + Math.random().toString(36).slice(2);   // 每次唯一，专治缓存
   try {
-    const r = await fetch(RAW + name + '?t=' + t, { cache: 'no-store', signal: AbortSignal.timeout(9000) });
+    const r = await fetch('./data/' + name + '?t=' + t, { cache: 'no-store', signal: AbortSignal.timeout(9000) });
     if (r.ok) return await r.json();
-  } catch (e) { /* 走本地兜底 */ }
-  const r2 = await fetch('./data/' + name + '?t=' + t, { cache: 'no-store' });
+  } catch (e) { /* 换备用源 */ }
+  const r2 = await fetch(RAW + name + '?t=' + t, { cache: 'no-store', signal: AbortSignal.timeout(9000) });
   if (!r2.ok) throw new Error(name);
   return r2.json();
 }
@@ -421,6 +421,7 @@ function tick() {
 </script>
 </body>
 </html>
+
 
 
 
