@@ -346,8 +346,15 @@ async function load() {
     const drawn = !!(live && live[0] && live[0].qh >= N.qh);
     $('pprob').textContent = (drawn ? '这一期已经开奖，等后台结算成绩' : ('模型概率估计 ' + pct0(N.prob) + '（模型打分，不是实测命中率）'));
     const s = N.shape || {};
+    let basisTxt = '';
+    const b = N.basis;
+    if (b && b.excess) {
+      const cs = ['大单', '大双', '小单', '小双'].slice().sort((x, y) => b.excess[y] - b.excess[x]);
+      basisTxt = ' ｜ 依据：这种形势历史上「' + cs[0] + '」偏多 ' + (b.excess[cs[0]] * 100).toFixed(1) +
+        ' 个点 ｜ ' + (b.shifted ? '换口了' : '守着不动') + '（领先 ' + (b.topScore - b.baseScore).toFixed(3) + '，门槛 ' + b.margin + '）';
+    }
     $('pmeta').textContent = '押第 ' + N.qh + ' 期 · 冻结于 ' + (N.createdAt || '—').slice(11, 19) +
-      ' · 上期 ' + (s.lastCell || '—') + ' 连' + (s.streak || '—') + '把 · ' + (s.shapeName || '—') + ' · 相似样本 ' + (N.sample || 0) + ' 期';
+      ' · 上期 ' + (s.lastCell || '—') + ' 连' + (s.streak || '—') + '把 · ' + (s.shapeName || '—') + ' · 相似样本 ' + (N.sample || 0) + ' 期' + basisTxt;
   } else {
     $('pcells').innerHTML = '<div>—</div><div>—</div>';
     $('pprob').textContent = '暂无新预测（数据校验未通过时不出）';
@@ -451,6 +458,7 @@ function tick() {
 </script>
 </body>
 </html>
+
 
 
 
