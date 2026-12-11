@@ -664,7 +664,7 @@ async function fetchLive() {
 let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000, tickStarted = false; // 2.5 分钟一期
 let CUR_LIST = [];   // 当前开奖列表（只用于历史面板把最新几期接上去，不写任何数据）
 
-let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache = null;
+let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache = null, warnCache = '';
 async function load() {
   let rep = null, recent = null, live = null;
   // 开奖、后台成绩、后台运行状态同时拉：谁先回来先用谁，不让慢的那个拖住开奖显示
@@ -731,7 +731,8 @@ async function load() {
         (x.count <= 10 ? '<br><span style="opacity:.7">缺失期号：' + x.missing.join('、') + '</span>' : '<br><span style="opacity:.7">缺失区间：' + x.missing[0] + ' ~ ' + x.missing[x.missing.length - 1] + '</span>')).join('<br>') +
       '</div></div></details></div>';
   }
-  $('warnBox').innerHTML = warn;
+  // 内容没变就不重写，免得每 3.5 秒把用户展开的缺口明细又收回去
+  if (warn !== warnCache) { warnCache = warn; $('warnBox').innerHTML = warn; }
 
   const L = live ? live[0] : rep.latest;
   const list = live || ((recent && recent.list) || []);
