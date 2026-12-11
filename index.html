@@ -235,7 +235,7 @@ async function j(u) { const r = await fetch(u + '?t=' + Date.now()); if (!r.ok) 
 
 function chipCls(t) { return (t === '大' || t === '双') ? 'r' : 'b'; }
 
-let NEXT_DRAW = null, CYCLE = 150000; // 2.5 分钟一期
+let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000; // 2.5 分钟一期
 
 (async function () {
   let rep, recent, bt;
@@ -267,7 +267,8 @@ let NEXT_DRAW = null, CYCLE = 150000; // 2.5 分钟一期
 
   // 倒计时
   const t = new Date(String(L.time).replace(/-/g, '/'));
-  NEXT_DRAW = t.getTime() + CYCLE;
+  LAST_DRAW = t.getTime();
+  NEXT_DRAW = LAST_DRAW + CYCLE;
   $('cdQh').textContent = '第 ' + (L.qh + 1) + ' 期';
   $('cdLast').textContent = '上次开奖 ' + L.time.slice(-8);
   tick();
@@ -352,7 +353,14 @@ let NEXT_DRAW = null, CYCLE = 150000; // 2.5 分钟一期
 function tick() {
   if (!NEXT_DRAW) return;
   const left = NEXT_DRAW - Date.now();
-  if (left <= 0) {
+  const overdue = Date.now() - LAST_DRAW;
+  if (overdue > 8 * 60000) {
+    // 长时间没出新期：维护或停盘
+    $('cdTime').innerHTML = '<span style="font-size:26px">维护中 · 等开奖</span>';
+    $('cdBar').style.width = '100%';
+    $('cdState').textContent = '距上次开奖 ' + Math.floor(overdue / 60000) + ' 分钟';
+    $('cdLast').textContent = '上次开奖 ' + new Date(LAST_DRAW).toTimeString().slice(0, 8) + ' · 停盘中';
+  } else if (left <= 0) {
     $('cdTime').innerHTML = '开奖中…';
     $('cdBar').style.width = '100%';
     $('cdState').textContent = '已到点，等数据';
