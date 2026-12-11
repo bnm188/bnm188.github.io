@@ -13457,7 +13457,7 @@ function masKeepRead() {
                 var pr = _kk.split('+');
                 var inner = cell(pr[0]) + '<span style="color:#E3B978;font-size:26px;margin:0 8px">+</span>' + cell(pr[1]);
                 var avg = a0.nh ? a0.h / a0.nh : null;
-                window.__dgStage="prepick";window.__dgPick = { k: _kk, src: a0.k, pair: pr.slice(), w: a0.w, mx: a0.mx, avg: avg, names: a0.names.slice() };
+                window.__dgStage="prepick";window.__dgPick = { k: _kk, src: a0.k, pair: pr.slice(), w: a0.w, mx: a0.mx, avg: avg, names: a0.names.slice(), n: ac[kTop], gap: ac[kTop] - (ac[kRank[1]] || 0), second: kRank[1] || '' };
                 try { if (window.__pickRepaint) window.__pickRepaint(); } catch (e) { }
                 var fourTxt = ORDER.slice().sort(function (a4, b4) { return cnt[b4] - cnt[a4]; }).map(function (k4) { var hi4 = (two.indexOf(k4) >= 0); return '<b style="color:' + (hi4 ? '#E3B978' : '#7d8c97') + '">' + k4 + ' ' + cnt[k4] + '</b>'; }).join('　');
                 var fourLine = '<div style="color:#b9c3cd;font-size:12px;margin-bottom:3px">四格票：' + fourTxt + '　<span style="color:#6f7c89">（金色＝推荐的两格）</span></div>';
@@ -14425,7 +14425,18 @@ function masKeepRead() {
         window.__refPick = '大双+小单';
         var _best = document.getElementById('refBest');
         if (_best) {
-          var _bh = '单格押 <b style="color:#ffffff">大双</b>　·　求稳押 <b style="color:#ffffff">大双＋小单</b> 两格（中率 53.5%，一样赚 12%）';
+          var _dgp = window.__dgPick;
+          var _bh;
+          if (_dgp && _dgp.k && (_dgp.gap || 0) >= 15) {
+            _bh = '这 期 照 这 个 押：<b style="color:#ffffff">' + _dgp.k + '</b>　<span style="color:#9fe6bf;font-weight:600">' + _dgp.n + ' 人押这一对，领先第二名 ' + _dgp.gap + ' 人</span>';
+            window.__refPick = _dgp.k;
+          } else if (_dgp && _dgp.k) {
+            _bh = '这 期 押 <b style="color:#ffffff">大双＋小单</b>　<span style="color:#9aa7b6;font-weight:600">群众领先只有 ' + (_dgp.gap || 0) + ' 人，太薄不跟</span>';
+            window.__refPick = '大双+小单';
+          } else {
+            _bh = '单格押 <b style="color:#ffffff">大双</b>　·　求稳押 <b style="color:#ffffff">大双＋小单</b> 两格（中率 53.5%，一样赚 12%）';
+            window.__refPick = '大双+小单';
+          }
           if (_best.__h !== _bh) { _best.__h = _bh; _best.innerHTML = _bh; }
         }
         var _note = document.getElementById('refNote');
@@ -14436,7 +14447,14 @@ function masKeepRead() {
             var _m = _kb.match(/近\s*20\s*期[:：]\s*大单\s*(\d+)\s*·\s*大双\s*(\d+)\s*·\s*小单\s*(\d+)\s*·\s*小双\s*(\d+)/);
             if (_m) _near = '　近期实际（近20期）：大单' + _m[1] + '·大双' + _m[2] + '·小单' + _m[3] + '·小双' + _m[4] + '。';
           } catch (e1) { }
-          var _nh = '大单＋小双 是最差的两格组合（合起来只有 46.6%），别押。' + _near + '<br>这四行比例每期都一样——走势推不出下一期，两万期验过了。';
+          var _dgn = window.__dgPick;
+          var _ng = (_dgn && _dgn.gap) || 0;
+          var _nh;
+          if (_dgn && _dgn.k && _ng >= 15) {
+            _nh = '<span style="color:#E3B978">这不是我推的，是这 ' + _dgn.n + ' 人一起押的。</span>「领先 15 人以上」这种局面，101 期里出现过 42 次、中 26 次 = 62%。但「' + _dgn.k + '」本身是弱格（死押只有 46.6%），所以注码压一半，别满。' + _near;
+          } else {
+            _nh = '大单＋小双 是最差的两格组合（合起来只有 46.6%），别押。' + _near + '<br>这四行比例每期都一样——走势推不出下一期，两万期验过了。';
+          }
           if (_note.__h !== _nh) { _note.__h = _nh; _note.innerHTML = _nh; }
         }
         // 六种两格组合排行：命中率高不等于赚，要比每块钱回来多少
