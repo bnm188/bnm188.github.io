@@ -64,12 +64,35 @@ h1{font-size:16px;margin:0;font-weight:600}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:640px}
 th,td{padding:9px 8px;text-align:left;border-bottom:1px solid #1a2536;white-space:nowrap}
 th{color:var(--dim);font-weight:500;font-size:12px}
+td{height:56px}
 td.num{text-align:right}
+.qhc{font-weight:700;font-size:14.5px}
+.tm{font-variant-numeric:tabular-nums;color:#7f8ea8}
+.nm{font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.nm b{color:#fff}
 .mini{font-size:12px;color:var(--dim)}
-.minib{display:inline-block;padding:1px 8px;border-radius:6px;font-size:12px;font-weight:700}
-.minib.r{background:rgba(255,77,79,.16);color:#ff7b7d}
-.minib.b{background:rgba(47,155,255,.16);color:#6fb6ff}
-.minib.g{background:rgba(120,140,170,.14);color:#9aa7b6}
+.minib{display:inline-block;padding:2px 11px;border-radius:7px;font-size:13px;font-weight:700;line-height:1.5}
+.minib.r{background:#ff4d4f;color:#fff}
+.minib.b{background:#2f9bff;color:#fff}
+.minib.lb{background:#3aa0ff;color:#fff}
+/* 形态：彩色文字 */
+.fm{display:inline-block;padding:2px 10px;border-radius:7px;font-size:13px;font-weight:700}
+.fm-杂六{color:#4ade80;background:rgba(74,222,128,.13)}
+.fm-对子{color:#f5b544;background:rgba(245,181,68,.14)}
+.fm-顺子{color:#c085ff;background:rgba(192,133,255,.14)}
+.fm-豹子{color:#ff7b7d;background:rgba(255,123,125,.15)}
+/* 位置 */
+.pos{display:inline-block;padding:2px 9px;border-radius:6px;font-size:12.5px;font-weight:600}
+.pos-edge{background:rgba(47,155,255,.16);color:#7cc0ff}
+.pos-mid{color:#8f9db4}
+/* 极值 */
+.ext-min{color:#5fb8ff;font-weight:700}
+.ext-max{color:#ff7b7d;font-weight:700}
+/* 龙虎 */
+.lh{display:inline-block;min-width:30px;text-align:center;padding:2px 8px;border-radius:7px;font-size:13px;font-weight:800}
+.lh-龙{background:#ff4d4f;color:#fff}
+.lh-虎{background:#2f9bff;color:#fff}
+.lh-合{background:#a56cff;color:#fff}
 .hit{color:var(--green);font-weight:700}
 .miss{color:var(--red);font-weight:700}
 
@@ -287,14 +310,19 @@ let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000; // 2.5 分钟一期
   }
 
   // 开奖表
+  const formCls = f => 'fm fm-' + (f || '杂六');
+  const posCls = p => p && p !== '中' && p !== '' && p !== '—' ? 'pos pos-edge' : 'pos pos-mid';
+  const extCls = e => e === '极大' ? 'ext-max' : (e === '极小' ? 'ext-min' : 'mini');
+  const lhCls = l => l ? ('lh lh-' + l) : 'mini';
   $('drawBody').innerHTML = (recent.list || []).slice(0, 30).map(d =>
-    '<tr><td><b>' + d.qh + '</b></td><td class="mini">' + String(d.time).slice(-8) + '</td><td><b>' +
-    d.nums.join(' + ') + ' = ' + d.sum + '</b></td><td>' +
+    '<tr><td class="qhc">' + d.qh + '</td><td class="mini tm">' + String(d.time).slice(-8) + '</td><td class="nm">' +
+    d.nums.join(' + ') + ' = <b>' + d.sum + '</b></td><td>' +
     '<span class="minib ' + chipCls(d.cell[0]) + '">' + d.cell[0] + '</span> ' +
     '<span class="minib ' + chipCls(d.cell[1]) + '">' + d.cell[1] + '</span></td>' +
-    '<td><span class="minib g">' + (d.form || '—') + '</span></td>' +
-    '<td class="mini">' + (d.pos || '—') + '</td><td class="mini">' + (d.extreme || '—') + '</td>' +
-    '<td class="mini">' + (d.lh || '—') + '</td></tr>'
+    '<td><span class="' + formCls(d.form) + '">' + (d.form || '—') + '</span></td>' +
+    '<td>' + (d.pos ? '<span class="' + posCls(d.pos) + '">' + d.pos + '</span>' : '<span class="mini">—</span>') + '</td>' +
+    '<td>' + (d.extreme ? '<span class="' + extCls(d.extreme) + '">' + d.extreme + '</span>' : '<span class="mini">—</span>') + '</td>' +
+    '<td>' + (d.lh ? '<span class="' + lhCls(d.lh) + '">' + d.lh + '</span>' : '<span class="mini">—</span>') + '</td></tr>'
   ).join('');
 
   // 展开区数据
