@@ -1,13 +1,13 @@
 {
- "checkedAt": "2026-12-12 06:04:05 (UTC+8)",
- "lastOkAt": "2026-12-12 06:04:05 (UTC+8)",
- "lastOkQh": 3517477,
+ "checkedAt": "2026-12-12 06:07:05 (UTC+8)",
+ "lastOkAt": "2026-12-12 06:07:05 (UTC+8)",
+ "lastOkQh": 3517478,
  "stale": false,
  "ok": true,
  "stage": "ok",
  "reason": "",
  "source": "jnd28",
- "dataToQh": 3517477,
+ "dataToQh": 3517478,
  "count": 20000,
- "sha256": "82646626253faddb3fa39c9915c2903235e8acd5acd72abc99bb7e62dd0a7698"
+ "sha256": "6054e18fce7c6352e572a9eaa597bcae70b7bc5d7c9e7f38613c26d3b18ee08c"
 }
