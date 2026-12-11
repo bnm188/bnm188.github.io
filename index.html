@@ -258,9 +258,9 @@ async function j(u) { const r = await fetch(u + '?t=' + Date.now()); if (!r.ok) 
 
 function chipCls(t) { return (t === '大' || t === '双') ? 'r' : 'b'; }
 
-let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000; // 2.5 分钟一期
+let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000, tickStarted = false; // 2.5 分钟一期
 
-(async function () {
+async function load() {
   let rep, recent, bt;
   try {
     [rep, recent, bt] = await Promise.all([
@@ -272,7 +272,7 @@ let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000; // 2.5 分钟一期
     return;
   }
 
-  $('stamp').textContent = '数据更新 ' + rep.generatedAt + '　引擎 ' + rep.engineVersion;
+  $('stamp').textContent = '数据更新 ' + rep.generatedAt + '　· 每 45 秒自动刷新';
   const q = rep.dataQuality || {};
   $('qbadge').textContent = q.usable ? ('数据正常 · ' + q.total + ' 期') : '数据异常';
   $('qbadge').className = 'badge ' + (q.usable ? 'good' : 'warn');
@@ -294,7 +294,7 @@ let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000; // 2.5 分钟一期
   NEXT_DRAW = LAST_DRAW + CYCLE;
   $('cdQh').textContent = '第 ' + (L.qh + 1) + ' 期';
   $('cdLast').textContent = '上次开奖 ' + L.time.slice(-8);
-  tick();
+  if (!tickStarted) { tickStarted = true; tick(); }
 
   // 预测
   const N = rep.next;
@@ -376,7 +376,11 @@ let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000; // 2.5 分钟一期
   } else {
     $('btBody').innerHTML = '<tr><td colspan="5" class="mini">还没跑回放</td></tr>';
   }
-})();
+}
+
+load();
+setInterval(load, 45000);   // 每 45 秒自己抓一次新数据，页面不用手动刷
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
 function tick() {
   if (!NEXT_DRAW) return;
