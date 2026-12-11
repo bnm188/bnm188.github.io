@@ -260,17 +260,18 @@ function chipCls(t) { return (t === '大' || t === '双') ? 'r' : 'b'; }
 
 let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000, tickStarted = false; // 2.5 分钟一期
 
+let failStreak = 0, btCache = null;
 async function load() {
-  let rep, recent, bt;
-  try {
-    [rep, recent, bt] = await Promise.all([
-      j('./data/report.json'), j('./data/draws_recent.json'), j('./data/backtest.json').catch(() => null)
-    ]);
-  } catch (e) {
-    $('stamp').textContent = '数据读取失败：' + e.message + '（等下一轮自动任务）';
-    $('qbadge').textContent = '数据缺失'; $('qbadge').className = 'badge warn';
+  let rep = null, recent = null, bt = null;
+  try { rep = await j('./data/report.json'); } catch (e) { rep = null; }
+  try { recent = await j('./data/draws_recent.json'); } catch (e) { recent = null; }
+  if (!rep) {
+    failStreak++;
+    $('stamp').textContent = '这轮没抓到数据（第 ' + failStreak + ' 次），30 秒后自动重试';
     return;
   }
+  failStreak = 0;
+  if (!btCache) { try { btCache = await j('./data/backtest.json'); } catch (e) { btCache = null; } }
 
   $('stamp').textContent = '数据更新 ' + rep.generatedAt + '　· 每 30 秒自动刷新';
   const q = rep.dataQuality || {};
@@ -289,7 +290,7 @@ async function load() {
   $('lastMeta').textContent = '形态 ' + L.form + '　跨度 ' + L.span + '　组合 ' + L.cell;
 
   // 倒计时：间隔按最近几期真实间隔自动算（源站有时 2.5 分钟、有时 3.5 分钟）
-  const times = (recent.list || []).slice(0, 6).map(d => new Date(String(d.time).replace(/-/g, '/')).getTime());
+  const times = ((recent && recent.list) || []).slice(0, 6).map(d => new Date(String(d.time).replace(/-/g, '/')).getTime());
   const gaps = times.slice(1).map((t2, i) => times[i] - t2).filter(g => g > 30000 && g < 900000).sort((a, b) => a - b);
   if (gaps.length) CYCLE = gaps[Math.floor(gaps.length / 2)];
   const t = new Date(String(L.time).replace(/-/g, '/'));
@@ -317,7 +318,7 @@ async function load() {
   const posCls = p => p && p !== '中' && p !== '' && p !== '—' ? 'pos pos-edge' : 'pos pos-mid';
   const extCls = e => e === '极大' ? 'ext-max' : (e === '极小' ? 'ext-min' : 'mini');
   const lhCls = l => l ? ('lh lh-' + l) : 'mini';
-  $('drawBody').innerHTML = (recent.list || []).slice(0, 30).map(d =>
+  $('drawBody').innerHTML = ((recent && recent.list) || []).slice(0, 30).map(d =>
     '<tr><td class="qhc">' + d.qh + '</td><td class="mini tm">' + String(d.time).slice(-8) + '</td><td class="nm">' +
     d.nums.join(' + ') + ' = <b>' + d.sum + '</b></td><td>' +
     '<span class="minib ' + chipCls(d.cell[0]) + '">' + d.cell[0] + '</span> ' +
@@ -366,23 +367,23 @@ async function load() {
       (e.hit ? '<span class="hit">中</span>' : '<span class="miss">错</span>') + '</td></tr>';
   }).join('') || '<tr><td colspan="4" class="mini">账本还没结算记录</td></tr>';
 
-  if (bt && bt.summary) {
+  if (btCache && btCache.summary) {
     const rows = [['ensemble', '动态双格综合'], ['multiwindow', '多窗口融合'], ['reversal', '两组反转'],
       ['streak', '连续重复'], ['cross', '四组交叉'], ['numform', '数字形态'], ['transition', '形态转换'],
       ['hist', '历史统计'], ['fix_大双_小单', '死押 大双＋小单（对照）']];
-    $('btBody').innerHTML = rows.filter(([k]) => bt.summary[k]).map(([k, name]) => {
-      const s = bt.summary[k];
+    $('btBody').innerHTML = rows.filter(([k]) => btCache.summary[k]).map(([k, name]) => {
+      const s = btCache.summary[k];
       return '<tr><td>' + name + '</td><td class="num">' + s.n + '</td><td class="num">' + s.hit +
         '</td><td class="num">' + pct(s.rate) + '</td><td class="num">' + pct(s.w300) + '</td></tr>';
     }).join('');
-    $('btNote').textContent = '回放区间 ' + bt.testedPeriods[0] + ' ~ ' + bt.testedPeriods[1] + '，共 ' + bt.testedCount + ' 期，每期只用它之前的数据。';
+    $('btNote').textContent = '回放区间 ' + btCache.testedPeriods[0] + ' ~ ' + btCache.testedPeriods[1] + '，共 ' + btCache.testedCount + ' 期，每期只用它之前的数据。';
   } else {
     $('btBody').innerHTML = '<tr><td colspan="5" class="mini">还没跑回放</td></tr>';
   }
 }
 
 load();
-setInterval(load, 30000);   // 每 45 秒自己抓一次新数据，页面不用手动刷
+setInterval(load, 30000);   // 每 30 秒自己抓一次新数据，页面不用手动刷
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
 function tick() {
@@ -410,4 +411,5 @@ function tick() {
 </script>
 </body>
 </html>
+
 
