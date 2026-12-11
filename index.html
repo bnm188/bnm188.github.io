@@ -309,8 +309,9 @@ body{overflow-x:hidden}
   .hd-grid{grid-template-columns:repeat(2,1fr)!important}
   .hpager{gap:5px}
   .hpager .pg-num{display:none}
-  .hpager button{padding:5px 9px}
-  .hpager .pg-in{width:52px}
+  .hpager .pg-end{display:none}
+  .hpager .pg-hide{display:none}
+  .hpager .pg-in{width:46px}
   .histdet{padding:10px}
   .pcells div{font-size:26px;padding:12px 0}
   .pprob{font-size:13.5px;line-height:1.65}
@@ -630,6 +631,7 @@ async function fetchLive() {
 }
 
 let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000, tickStarted = false; // 2.5 分钟一期
+let CUR_LIST = [];   // 当前开奖列表（只用于历史面板把最新几期接上去，不写任何数据）
 
 let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache = null;
 async function load() {
@@ -702,6 +704,7 @@ async function load() {
 
   const L = live ? live[0] : rep.latest;
   const list = live || ((recent && recent.list) || []);
+  CUR_LIST = list;
   $('lastQh').textContent = '第 ' + L.qh + ' 期　' + L.time.slice(-8);
   const sum = L.nums.reduce((a, b) => a + b, 0);
   $('lastNums').innerHTML =
@@ -1008,6 +1011,20 @@ async function loadHist() {
   } finally { HIST_LOADING = false; }
 }
 
+// 把实时源里比历史文件更新的期（一般是最新几十期）接到最前面，只存在于内存里
+function mergeLive() {
+  if (!HIST || !CUR_LIST || !CUR_LIST.length) return;
+  const top = HIST[0].qh;
+  const add = CUR_LIST.filter(d => d.qh > top).map(d => ({
+    qh: d.qh, date: String(d.time).slice(0, 10), time: d.time, nums: d.nums,
+    sum: d.sum, cell: d.cell, form: d.form, span: d.span, pos: d.pos || '', lh: d.lh || ''
+  }));
+  if (!add.length) return;
+  add.sort((a, b) => b.qh - a.qh);
+  HIST = add.concat(HIST);
+  HIST_AGG = aggHist(HIST);
+}
+
 function aggHist(rows) {
   const n = rows.length;
   let big = 0, dan = 0;
@@ -1061,12 +1078,12 @@ function renderHistPager(total) {
   for (let i = Math.max(1, p - 2); i <= Math.min(total, p + 2); i++) win.push(i);
   $('histPager').hidden = false;
   $('histPager').innerHTML =
-    '<button data-p="1"' + (p === 1 ? ' disabled' : '') + '>首页</button>' +
+    '<button class="pg-end" data-p="1"' + (p === 1 ? ' disabled' : '') + '>首页</button>' +
     '<button data-p="' + (p - 1) + '"' + (p === 1 ? ' disabled' : '') + '>上一页</button>' +
     win.map(i => '<button class="pg-num' + (i === p ? ' on' : '') + '" data-p="' + i + '">' + i + '</button>').join('') +
     '<button data-p="' + (p + 1) + '"' + (p === total ? ' disabled' : '') + '>下一页</button>' +
-    '<button data-p="' + total + '"' + (p === total ? ' disabled' : '') + '>末页</button>' +
-    '<span class="pg-txt">第 ' + p + ' / ' + total + ' 页</span>' +
+    '<button class="pg-end" data-p="' + total + '"' + (p === total ? ' disabled' : '') + '>末页</button>' +
+    '<span class="pg-txt"><span class="pg-hide">第 </span>' + p + ' / ' + total + '<span class="pg-hide"> 页</span></span>' +
     '<input class="pg-in" id="histJump" inputmode="numeric" placeholder="页码">';
 }
 
@@ -1108,13 +1125,15 @@ function initHist() {
   const card = $('histCard'), pg = $('histPager'), body = $('histBody');
   if (!card || !pg || !body) return;
   card.addEventListener('toggle', async () => {
-    if (!card.open || HIST) return;
+    if (!card.open) return;
+    if (HIST) { mergeLive(); renderHistStats(); renderHist(HIST_PAGE); return; }
     const tip = $('histTip');
     tip.classList.remove('err');
     tip.hidden = false;
     tip.textContent = '正在加载历史开奖…（只读文件，约 1.4 MB）';
     try {
       await loadHist();
+      mergeLive();
       tip.hidden = true;
       renderHistStats();
       renderHist(1);
