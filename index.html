@@ -51,6 +51,17 @@ td.num{text-align:right}
 .list .row:last-child{border-bottom:0}
 .tag{font-size:11px;padding:2px 7px;border-radius:6px;border:1px solid var(--line);color:var(--dim)}
 .warnbar{background:#2a1a1a;border:1px solid #6b2a2a;color:#ffb4b4;padding:10px 12px;border-radius:10px;font-size:13px;margin-top:12px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:var(--dim)}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.g{background:#2ecc71}
+.dot.gy{background:#6b7787}
+.lab{font-size:11px;padding:2px 8px;border-radius:6px;font-weight:600;letter-spacing:.5px}
+.lab.real{background:rgba(46,204,113,.15);color:#59d68f;border:1px solid #245c3d}
+.lab.sim{background:rgba(139,152,168,.12);color:#9aa7b6;border:1px solid #3a4552}
+.simbox{border:1px dashed #3a4552;border-radius:14px;padding:16px 14px 12px;background:#11151b;position:relative;margin-top:26px}
+.simtag{position:absolute;top:-11px;left:14px;background:var(--bg);padding:0 8px;font-size:11px;color:#9aa7b6;letter-spacing:1px;border:1px solid #3a4552;border-radius:5px}
+.simnote{font-size:13px;color:#c2a15a;background:#1d1a12;border:1px solid #4a3c1c;border-radius:9px;padding:10px 12px;margin-bottom:12px;line-height:1.7}
 @media (max-width:640px){
   .hero{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(2,1fr)}
@@ -70,6 +81,10 @@ td.num{text-align:right}
     </div>
     <div><span class="badge" id="qbadge">数据检查中</span></div>
   </div>
+  <div class="legend">
+    <span><i class="dot g"></i><span class="lab real">真账</span> 开奖前押、开奖后结，一笔不能改，就是实盘成绩</span>
+    <span><i class="dot gy"></i><span class="lab sim">模拟</span> 拿过去的期重算出来的，只能参考，不算战绩</span>
+  </div>
 
   <div class="hero">
     <div class="card">
@@ -80,7 +95,7 @@ td.num{text-align:right}
       <div class="mini" id="lastMeta"></div>
     </div>
     <div class="card">
-      <h2>下 一 期 正 式 预 测</h2>
+      <h2>下 一 期 正 式 预 测 <span class="lab real" style="margin-left:6px">真押 · 已冻结</span></h2>
       <div class="draw-qh" id="nextQh">—</div>
       <div class="cellbig" id="nextCells"><div>—</div><div>—</div></div>
       <div class="prob" id="nextProb"></div>
@@ -91,7 +106,7 @@ td.num{text-align:right}
   <div id="warnBox"></div>
 
   <div class="sec">
-    <h3>正式实盘成绩（只算已开奖）</h3>
+    <h3>正式实盘成绩（只算已开奖）<span class="lab real">真账</span></h3>
     <div class="grid" id="winGrid"></div>
     <div class="list" style="margin-top:10px" id="streakBox"></div>
     <div class="note" id="emptyNote" style="display:none">
@@ -100,32 +115,37 @@ td.num{text-align:right}
   </div>
 
   <div class="sec">
-    <h3>六种双格组合 · 实盘选择情况</h3>
+    <h3>六种双格组合 · 实盘选择情况<span class="lab real">真账</span></h3>
     <table><thead><tr><th>组合</th><th class="num">选过</th><th class="num">中</th><th class="num">命中率</th><th class="num">95% 区间</th></tr></thead>
     <tbody id="pairBody"></tbody></table>
     <div class="mini" style="margin-top:8px" id="pairNote"></div>
   </div>
 
   <div class="sec">
-    <h3>模型竞技场（每个模型各自押两格，同一批期数公平比）</h3>
+    <h3>模型竞技场（每个模型各自押两格，同一批期数公平比）<span class="lab real">真账</span></h3>
     <table><thead><tr><th>模型</th><th class="num">期数</th><th class="num">中</th><th class="num">累计命中率</th><th class="num">近20期</th></tr></thead>
     <tbody id="modelBody"></tbody></table>
   </div>
 
   <div class="sec">
-    <h3>按形态分组成绩</h3>
+    <h3>按形态分组成绩<span class="lab real">真账</span></h3>
     <table><thead><tr><th>形态</th><th class="num">期数</th><th class="num">中</th><th class="num">命中率</th><th>样本</th></tr></thead>
     <tbody id="shapeBody"></tbody></table>
   </div>
 
   <div class="sec">
-    <h3>逐期预测账本（最近 30 期）</h3>
+    <h3>逐期预测账本（最近 30 期）<span class="lab real">真账</span></h3>
     <table><thead><tr><th>期号</th><th>预测</th><th>实际开奖</th><th>判定</th></tr></thead>
     <tbody id="ledgerBody"></tbody></table>
   </div>
 
-  <div class="sec">
-    <h3>历史回放（只往前看，不是实盘成绩）</h3>
+  <div class="simbox">
+    <span class="simtag">模拟 · 非实盘 · 别当战绩</span>
+    <h3 style="margin-top:4px">历史回放（拿过去的期重算）<span class="lab sim">模拟</span></h3>
+    <div class="simnote">
+      这张表不是真账。它把两万期历史按老规矩逐期重算，算的是“如果一直按这套打法打，过去会中多少”。
+      分数好看不好看，跟以后能中多少没关系。
+    </div>
     <table><thead><tr><th>策略</th><th class="num">回放期数</th><th class="num">中</th><th class="num">命中率</th><th class="num">近300期</th></tr></thead>
     <tbody id="btBody"></tbody></table>
     <div class="mini" style="margin-top:8px" id="btNote"></div>
@@ -144,7 +164,8 @@ td.num{text-align:right}
       2. 命中率每个数字都带分子分母，未开奖的不算分母；正式实盘、历史回放、模拟三本账分开记。<br>
       3. “模型概率”是模型算出来的估计值，不是实测命中率，两者分开显示，不混着说。<br>
       4. 数据源优先 jnd28，失败自动退备用源；号码、和值、大小单双全部重算复核，对不上就不生成新预测。<br>
-      5. 形态不足 30 期样本的组会标“样本少”，不拿小样本当结论。
+      5. 形态不足 30 期样本的组会标“样本少”，不拿小样本当结论。<br>
+      6. 绿标「真账」= 实盘；灰标「模拟」= 回放。回放的分数不能拿去当战绩吹，两者永远分开摆。
     </div>
   </div>
 </div>
