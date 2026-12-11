@@ -14481,12 +14481,20 @@ function masKeepRead() {
           if (_S && _S.total) {
             var _pos = _S.pnl >= 0;
             var _col = _pos ? '#4FD98C' : '#F1564A';
-            _sh = '<div style="font-size:11px;color:#8f9bab;letter-spacing:1.5px;margin-bottom:7px;">这 套 押 法 一 直 跑 下 来 · 模 拟 记 账</div>'
+            var _cRun = 0, _cW = _S.tail[_S.tail.length - 1].hit;
+            for (var _ci = _S.tail.length - 1; _ci >= 0; _ci--) { if (!!_S.tail[_ci].hit === !!_cW) _cRun++; else break; }
+            _sh = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:9px;">'
+              + '<div style="flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4FD98C,#2E7D5B);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#0b1a13;">稳</div>'
+              + '<div style="flex:1;min-width:0;">'
+              + '<div style="font-size:14.5px;font-weight:900;color:#ffffff;letter-spacing:.5px;">稳 双 组 <span style="font-size:11px;color:#4FD98C;font-weight:700;letter-spacing:0;">· 每期必出 · 从不换注</span></div>'
+              + '<div style="font-size:11px;color:#6f7c89;margin-top:2px;">只押 大双＋小单，成绩全公开，谁都能对</div>'
+              + '</div></div>'
               + '<div style="display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:#c3ccd6;line-height:1.9;">'
               + '<span>已跑 <b style="color:#fff;font-size:14px;">' + _S.total + '</b> 期</span>'
               + '<span>中 <b style="color:#fff;font-size:14px;">' + _S.hit + '</b> 次 <b style="color:#fff;font-size:14px;">' + _S.rate + '%</b></span>'
               + '<span>累计 <b style="color:' + _col + ';font-size:15px;">' + (_pos ? '+' : '') + _S.pnl + '</b> 注</span>'
               + '<span>最长连错 <b style="color:#fff;">' + _S.maxLose + '</b> 期</span>'
+              + '<span>现在 <b style="color:' + (_cW ? '#4FD98C' : '#F1564A') + ';">连' + (_cW ? '中' : '错') + ' ' + _cRun + '</b> 期</span>'
               + '</div>';
             var _sg = '<div style="font-size:12px;color:#9aa7b6;margin-top:6px;line-height:1.8;">';
             _S.segs.forEach(function (s) {
