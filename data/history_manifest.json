@@ -1,0 +1,22 @@
+{
+ "updatedAt": "2026-12-11 21:50:31 (UTC+8)",
+ "count": 20000,
+ "from": 3497337,
+ "to": 3517336,
+ "sha256": "9d7d3c07afbb5fc5a3fbc9f650498ea3bbb7d96a231f71eb1ba67cf0e7fbb9ae",
+ "source": "jnd28",
+ "fields": [
+  "qh",
+  "date",
+  "time",
+  "nums",
+  "sum",
+  "cell",
+  "form",
+  "span",
+  "bz",
+  "lh",
+  "xt"
+ ],
+ "note": "每日全量刷新一次；实时预测直接用现采数据，不依赖本文件"
+}

@@ -91,17 +91,27 @@ function fetchSuper60() {
   });
 }
 
-// 主要采集：返回 {rows, source}
+// 主要采集：返回 {rows, source}。带 3 次重试；备用源只给 60 期，仅作应急，
+// 数据量不够时宁可不写盘，也不让残缺数据覆盖正确历史。
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+
 async function collect(limit) {
-  try {
-    const d = await fetchJnd28(limit || 20000);
-    if (d.length > 100) return { rows: d, source: 'jnd28' };
-    throw new Error('jnd28 条数不足 ' + d.length);
-  } catch (e) {
-    const d2 = await fetchSuper60();
-    if (!d2.length) throw e;
-    return { rows: d2, source: 'super', warn: e.message };
+  const want = limit || 20000;
+  let lastErr = null;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const d = await fetchJnd28(want);
+      if (d.length > Math.min(5000, want * 0.9)) return { rows: d, source: 'jnd28', attempts: i + 1 };
+      lastErr = new Error('jnd28 条数不足 ' + d.length);
+    } catch (e) { lastErr = e; }
+    if (i < 2) await sleep(3000);
   }
+  // 备用源：只给最近 60 期
+  try {
+    const d2 = await fetchSuper60();
+    if (d2.length >= 40) return { rows: d2, source: 'super', warn: lastErr ? lastErr.message : '', attempts: 3, partial: true };
+  } catch (e2) { lastErr = lastErr || e2; }
+  throw lastErr || new Error('采集失败');
 }
 
 async function collectFromUrl(url) {

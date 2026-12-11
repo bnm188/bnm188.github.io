@@ -1,0 +1,580 @@
+{
+ "generatedAt": "2026-12-11 21:49:09 (UTC+8)",
+ "durationSec": 8,
+ "data": {
+  "source": "jnd28",
+  "fetchedRows": 20000,
+  "validUnique": 20000,
+  "dup": 0,
+  "badRows": 0,
+  "badSamples": [],
+  "from": 3497336,
+  "to": 3517335,
+  "fromTime": "2026-10-23 03:39:30",
+  "toTime": "2026-12-11 21:46:00",
+  "missingGaps": 0,
+  "gapSamples": [],
+  "recompute": {
+   "badNum": 0,
+   "mismatchSum": 0,
+   "mismatchCell": 0,
+   "apiMismatch": 0
+  },
+  "timeGaps": {
+   "min": 210,
+   "max": 2190,
+   "median": 210,
+   "abnormal": 50,
+   "dist": [
+    {
+     "sec": 210,
+     "n": 19949
+    },
+    {
+     "sec": 2190,
+     "n": 50
+    }
+   ]
+  },
+  "sha256": "98f9af9f435261cb3737713f25db362161378e417d00d73d8fc75557ed27b4ba",
+  "sha256Short": "98f9af9f435261cb"
+ },
+ "backtest": {
+  "warm": 2000,
+  "tested": 18000,
+  "from": 3499336,
+  "to": 3517335,
+  "models": [
+   {
+    "key": "hist",
+    "name": "历史统计模型",
+    "n": 18000,
+    "hit": 9635,
+    "miss": 8365,
+    "rate": 0.5352777777777777,
+    "ci": [
+     0.528,
+     0.5426
+    ],
+    "maxWin": 14,
+    "maxLoss": 12,
+    "last100": 0.5,
+    "last500": 0.52,
+    "last1000": 0.537,
+    "curStreak": {
+     "n": 5,
+     "type": "win"
+    }
+   },
+   {
+    "key": "ensemble",
+    "name": "动态双格综合模型",
+    "n": 18000,
+    "hit": 9594,
+    "miss": 8406,
+    "rate": 0.533,
+    "ci": [
+     0.5257,
+     0.5403
+    ],
+    "maxWin": 14,
+    "maxLoss": 12,
+    "last100": 0.52,
+    "last500": 0.524,
+    "last1000": 0.541,
+    "curStreak": {
+     "n": 5,
+     "type": "win"
+    }
+   },
+   {
+    "key": "streak",
+    "name": "连续重复模型",
+    "n": 18000,
+    "hit": 9564,
+    "miss": 8436,
+    "rate": 0.5313333333333333,
+    "ci": [
+     0.524,
+     0.5386
+    ],
+    "maxWin": 18,
+    "maxLoss": 11,
+    "last100": 0.52,
+    "last500": 0.526,
+    "last1000": 0.538,
+    "curStreak": {
+     "n": 5,
+     "type": "win"
+    }
+   },
+   {
+    "key": "cross",
+    "name": "四组交叉模型",
+    "n": 18000,
+    "hit": 9506,
+    "miss": 8494,
+    "rate": 0.5281111111111111,
+    "ci": [
+     0.5208,
+     0.5354
+    ],
+    "maxWin": 20,
+    "maxLoss": 12,
+    "last100": 0.54,
+    "last500": 0.518,
+    "last1000": 0.523,
+    "curStreak": {
+     "n": 5,
+     "type": "win"
+    }
+   },
+   {
+    "key": "transition",
+    "name": "形态转换模型",
+    "n": 18000,
+    "hit": 9494,
+    "miss": 8506,
+    "rate": 0.5274444444444445,
+    "ci": [
+     0.5201,
+     0.5347
+    ],
+    "maxWin": 12,
+    "maxLoss": 12,
+    "last100": 0.55,
+    "last500": 0.52,
+    "last1000": 0.537,
+    "curStreak": {
+     "n": 5,
+     "type": "win"
+    }
+   },
+   {
+    "key": "numform",
+    "name": "数字形态模型",
+    "n": 18000,
+    "hit": 9473,
+    "miss": 8527,
+    "rate": 0.5262777777777777,
+    "ci": [
+     0.519,
+     0.5336
+    ],
+    "maxWin": 14,
+    "maxLoss": 12,
+    "last100": 0.52,
+    "last500": 0.502,
+    "last1000": 0.525,
+    "curStreak": {
+     "n": 4,
+     "type": "win"
+    }
+   },
+   {
+    "key": "reversal",
+    "name": "两组反转模型",
+    "n": 18000,
+    "hit": 9390,
+    "miss": 8610,
+    "rate": 0.5216666666666666,
+    "ci": [
+     0.5144,
+     0.529
+    ],
+    "maxWin": 12,
+    "maxLoss": 13,
+    "last100": 0.5,
+    "last500": 0.532,
+    "last1000": 0.537,
+    "curStreak": {
+     "n": 2,
+     "type": "win"
+    }
+   },
+   {
+    "key": "multiwindow",
+    "name": "多窗口融合模型",
+    "n": 18000,
+    "hit": 9247,
+    "miss": 8753,
+    "rate": 0.5137222222222222,
+    "ci": [
+     0.5064,
+     0.521
+    ],
+    "maxWin": 16,
+    "maxLoss": 12,
+    "last100": 0.52,
+    "last500": 0.516,
+    "last1000": 0.537,
+    "curStreak": {
+     "n": 3,
+     "type": "win"
+    }
+   },
+   {
+    "key": "adaptive",
+    "name": "形态自适应",
+    "n": 18000,
+    "hit": 9213,
+    "miss": 8787,
+    "rate": 0.5118333333333334,
+    "ci": [
+     0.5045,
+     0.5191
+    ],
+    "maxWin": 13,
+    "maxLoss": 11,
+    "last100": 0.55,
+    "last500": 0.552,
+    "last1000": 0.559,
+    "curStreak": {
+     "n": 1,
+     "type": "loss"
+    }
+   }
+  ],
+  "fixed": [
+   {
+    "pair": "大双＋小单",
+    "n": 18000,
+    "hit": 9635,
+    "miss": 8365,
+    "rate": 0.5352777777777777,
+    "ci": [
+     0.528,
+     0.5426
+    ],
+    "maxWin": 14,
+    "maxLoss": 12,
+    "last100": 0.5,
+    "last500": 0.52,
+    "last1000": 0.537,
+    "curStreak": {
+     "n": 5,
+     "type": "win"
+    }
+   },
+   {
+    "pair": "大双＋小双",
+    "n": 18000,
+    "hit": 9120,
+    "miss": 8880,
+    "rate": 0.5066666666666667,
+    "ci": [
+     0.4994,
+     0.514
+    ],
+    "maxWin": 14,
+    "maxLoss": 11,
+    "last100": 0.45,
+    "last500": 0.464,
+    "last1000": 0.485,
+    "curStreak": {
+     "n": 5,
+     "type": "loss"
+    }
+   },
+   {
+    "pair": "小单＋小双",
+    "n": 18000,
+    "hit": 9025,
+    "miss": 8975,
+    "rate": 0.5013888888888889,
+    "ci": [
+     0.4941,
+     0.5087
+    ],
+    "maxWin": 11,
+    "maxLoss": 14,
+    "last100": 0.59,
+    "last500": 0.508,
+    "last1000": 0.488,
+    "curStreak": {
+     "n": 6,
+     "type": "win"
+    }
+   },
+   {
+    "pair": "大单＋大双",
+    "n": 18000,
+    "hit": 8975,
+    "miss": 9025,
+    "rate": 0.4986111111111111,
+    "ci": [
+     0.4913,
+     0.5059
+    ],
+    "maxWin": 14,
+    "maxLoss": 11,
+    "last100": 0.41,
+    "last500": 0.492,
+    "last1000": 0.512,
+    "curStreak": {
+     "n": 6,
+     "type": "loss"
+    }
+   },
+   {
+    "pair": "大单＋小单",
+    "n": 18000,
+    "hit": 8880,
+    "miss": 9120,
+    "rate": 0.49333333333333335,
+    "ci": [
+     0.486,
+     0.5006
+    ],
+    "maxWin": 11,
+    "maxLoss": 14,
+    "last100": 0.55,
+    "last500": 0.536,
+    "last1000": 0.515,
+    "curStreak": {
+     "n": 5,
+     "type": "win"
+    }
+   },
+   {
+    "pair": "大单＋小双",
+    "n": 18000,
+    "hit": 8365,
+    "miss": 9635,
+    "rate": 0.4647222222222222,
+    "ci": [
+     0.4574,
+     0.472
+    ],
+    "maxWin": 12,
+    "maxLoss": 14,
+    "last100": 0.5,
+    "last500": 0.48,
+    "last1000": 0.463,
+    "curStreak": {
+     "n": 5,
+     "type": "loss"
+    }
+   }
+  ],
+  "windows": [
+   {
+    "W": 200,
+    "rate": 0.5121666666666667,
+    "n": 18000,
+    "ci": [
+     0.5049,
+     0.5195
+    ]
+   },
+   {
+    "W": 500,
+    "rate": 0.5198333333333334,
+    "n": 18000,
+    "ci": [
+     0.5125,
+     0.5271
+    ]
+   },
+   {
+    "W": 1000,
+    "rate": 0.5321666666666667,
+    "n": 18000,
+    "ci": [
+     0.5249,
+     0.5394
+    ]
+   },
+   {
+    "W": 2000,
+    "rate": 0.5351111111111111,
+    "n": 18000,
+    "ci": [
+     0.5278,
+     0.5424
+    ]
+   }
+  ],
+  "randomBenchmark": {
+   "expected": 0.5,
+   "note": "四格等概率，任押两格期望 50%"
+  }
+ },
+ "coldGrid": [
+  {
+   "W": 50,
+   "z": 1,
+   "all": 0.5240555555555556,
+   "first": 0.5191111111111111,
+   "second": 0.529,
+   "ci": [
+    0.5168,
+    0.5313
+   ]
+  },
+  {
+   "W": 50,
+   "z": 1.5,
+   "all": 0.5291111111111111,
+   "first": 0.5251111111111111,
+   "second": 0.5331111111111111,
+   "ci": [
+    0.5218,
+    0.5364
+   ]
+  },
+  {
+   "W": 50,
+   "z": 1.96,
+   "all": 0.5318333333333334,
+   "first": 0.5278888888888889,
+   "second": 0.5357777777777778,
+   "ci": [
+    0.5245,
+    0.5391
+   ]
+  },
+  {
+   "W": 100,
+   "z": 1,
+   "all": 0.5230555555555556,
+   "first": 0.5172222222222222,
+   "second": 0.5288888888888889,
+   "ci": [
+    0.5158,
+    0.5303
+   ]
+  },
+  {
+   "W": 100,
+   "z": 1.5,
+   "all": 0.5291111111111111,
+   "first": 0.5231111111111111,
+   "second": 0.5351111111111111,
+   "ci": [
+    0.5218,
+    0.5364
+   ]
+  },
+  {
+   "W": 100,
+   "z": 1.96,
+   "all": 0.5317222222222222,
+   "first": 0.5266666666666666,
+   "second": 0.5367777777777778,
+   "ci": [
+    0.5244,
+    0.539
+   ]
+  },
+  {
+   "W": 200,
+   "z": 1,
+   "all": 0.5232777777777777,
+   "first": 0.5206666666666667,
+   "second": 0.5258888888888889,
+   "ci": [
+    0.516,
+    0.5306
+   ]
+  },
+  {
+   "W": 200,
+   "z": 1.5,
+   "all": 0.5287222222222222,
+   "first": 0.5258888888888889,
+   "second": 0.5315555555555556,
+   "ci": [
+    0.5214,
+    0.536
+   ]
+  },
+  {
+   "W": 200,
+   "z": 1.96,
+   "all": 0.5320555555555555,
+   "first": 0.5273333333333333,
+   "second": 0.5367777777777778,
+   "ci": [
+    0.5248,
+    0.5393
+   ]
+  }
+ ],
+ "corr": {
+  "hist×ensemble": 0.9741,
+  "hist×streak": 0.9337,
+  "hist×cross": 0.8533,
+  "hist×transition": 0.8444,
+  "hist×numform": 0.8412,
+  "hist×reversal": 0.7755,
+  "hist×multiwindow": 0.6944,
+  "hist×adaptive": 0.701,
+  "ensemble×streak": 0.9273,
+  "ensemble×cross": 0.864,
+  "ensemble×transition": 0.8476,
+  "ensemble×numform": 0.8396,
+  "ensemble×reversal": 0.7894,
+  "ensemble×multiwindow": 0.7075,
+  "ensemble×adaptive": 0.7257,
+  "streak×cross": 0.857,
+  "streak×transition": 0.8063,
+  "streak×numform": 0.8047,
+  "streak×reversal": 0.7731,
+  "streak×multiwindow": 0.6755,
+  "streak×adaptive": 0.7114,
+  "cross×transition": 0.7777,
+  "cross×numform": 0.7641,
+  "cross×reversal": 0.746,
+  "cross×multiwindow": 0.6581,
+  "cross×adaptive": 0.7025,
+  "transition×numform": 0.7434,
+  "transition×reversal": 0.7404,
+  "transition×multiwindow": 0.6342,
+  "transition×adaptive": 0.6821,
+  "numform×reversal": 0.6978,
+  "numform×multiwindow": 0.64,
+  "numform×adaptive": 0.6749,
+  "reversal×multiwindow": 0.6213,
+  "reversal×adaptive": 0.6754,
+  "multiwindow×adaptive": 0.6411
+ },
+ "calibration": [
+  {
+   "range": "0.4~0.45",
+   "n": 0,
+   "actual": null,
+   "avgProb": null
+  },
+  {
+   "range": "0.45~0.48",
+   "n": 0,
+   "actual": null,
+   "avgProb": null
+  },
+  {
+   "range": "0.48~0.5",
+   "n": 0,
+   "actual": null,
+   "avgProb": null
+  },
+  {
+   "range": "0.5~0.52",
+   "n": 1419,
+   "actual": 0.5186751233262861,
+   "avgProb": 0.5161198816598971
+  },
+  {
+   "range": "0.52~0.55",
+   "n": 15522,
+   "actual": 0.5339518103337199,
+   "avgProb": 0.5342914364387035
+  },
+  {
+   "range": "0.55~0.6",
+   "n": 1059,
+   "actual": 0.5382436260623229,
+   "avgProb": 0.5546321528694254
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { normalizeRow, collect, CELLS, PAIRS } = require('./lib/core');
 const { Engine, pickPair, MODEL_NAMES, CI } = require('./lib/learn');
 const { selectAdaptive, selectCold, priorFrom } = require('./lib/adapt');
@@ -21,6 +22,29 @@ function writeJson(p, obj) {
 function nowCST() {
   const d = new Date(Date.now() + 8 * 3600 * 1000);
   return d.toISOString().replace('T', ' ').slice(0, 19) + ' (UTC+8)';
+}
+function sha256(s) { return crypto.createHash('sha256').update(s).digest('hex'); }
+// 历史数据指纹：期号 + 号码 + 和值，任意一条被改都会变
+function histFingerprint(hist) {
+  return sha256(hist.map(h => h.qh + '|' + h.nums.join(',') + '|' + h.sum).join('\n'));
+}
+// 账本防篡改：每条带前一条的 hash，形成链；改历史条目就会断链
+function hashEntry(prevHash, e) {
+  return sha256(prevHash + '|' + e.qh + '|' + (e.cells || []).join(',') + '|' + (e.createdAt || '') + '|' + (e.label || ''));
+}
+function rebuildChain(ledger) {
+  let prev = 'GENESIS';
+  for (const e of ledger.entries) { e.entryHash = hashEntry(prev, e); prev = e.entryHash; }
+  return prev;
+}
+function verifyChain(ledger) {
+  let prev = 'GENESIS';
+  for (const e of ledger.entries) {
+    const h = hashEntry(prev, e);
+    if (e.entryHash && e.entryHash !== h) return { ok: false, badQh: e.qh };
+    prev = e.entryHash || h;
+  }
+  return { ok: true };
 }
 
 (async () => {
@@ -45,10 +69,38 @@ function nowCST() {
     if (!ex) map.set(n.item.qh, n.item);
   }
   const history = [...map.values()].sort((a, b) => a.qh - b.qh);
+  const historyHash = histFingerprint(history);
+  const dataVersion = { toQh: history[history.length - 1] ? history[history.length - 1].qh : 0, count: history.length, sha256: historyHash };
   const quality = validate(history);
   quality.source = source;
   quality.badRows = bad;
+  quality.dataVersion = dataVersion;
   writeJson(path.join(DATA, 'quality.json'), quality);
+
+  // 数据量不够（备用源只有 60 期）时宁可不写，也不覆盖正确历史
+  if (history.length < 5000) {
+    console.error('历史数据不足（' + history.length + ' 期，来源 ' + source + '），本轮不写盘');
+    process.exit(2);
+  }
+
+  // 每日归档：完整历史落 CSV + 清单（版本、条数、首末期、SHA256）
+  (function archiveHistory() {
+    const manifestPath = path.join(DATA, 'history_manifest.json');
+    const mf = readJson(manifestPath, null);
+    const today = nowCST().slice(0, 10);
+    if (mf && String(mf.updatedAt || '').slice(0, 10) === today) return;
+    const csv = ['qh,date,time,nums,sum,cell,form,span,bz,lh,xt']
+      .concat(history.map(h => [h.qh, h.date, h.time, h.nums.join('+'), h.sum, h.cell, h.form, h.span,
+        String(h.bz || '').replace(/,/g, ''), String(h.lh || ''), String(h.xt || '').replace(/,/g, '')].join(',')))
+      .join('\n');
+    fs.writeFileSync(path.join(DATA, 'history.csv'), csv, 'utf8');
+    writeJson(manifestPath, {
+      updatedAt: nowCST(), count: history.length, from: history[0].qh, to: history[history.length - 1].qh,
+      sha256: historyHash, source,
+      fields: ['qh', 'date', 'time', 'nums', 'sum', 'cell', 'form', 'span', 'bz', 'lh', 'xt'],
+      note: '每日全量刷新一次；实时预测直接用现采数据，不依赖本文件',
+    });
+  })();
 
   const ledgerPath = path.join(DATA, 'ledger.json');
   const ledger = readJson(ledgerPath, { version: 1, entries: [] });
@@ -144,6 +196,7 @@ function nowCST() {
         excess: formal.cellProbs,
       },
       modelVersion: 'v3-cold',
+      dataVersion: { toQh: lastQh, count: history.length, sha256: historyHash },
       basedOnQh: lastQh,
       settled: false,
     });
@@ -153,6 +206,10 @@ function nowCST() {
   // 3) 统计报告
   const report = buildReport({ history, ledger, settledList, engine, nextQh, formal: created ? ledger.entries.find(e => e.qh === nextQh) : ledger.entries.find(e => e.qh === nextQh), quality, source });
   report.backtest = readJson(path.join(DATA, 'backtest.json'), null);
+  report.audit = readJson(path.join(DATA, 'audit.json'), null) ? { available: true } : { available: false };
+  const chainCheck = verifyChain(ledger);      // 先验链（查上一轮有没有被改过）
+  rebuildChain(ledger);                         // 再补/续链
+  report.ledgerIntegrity = { chainOk: chainCheck.ok, badQh: chainCheck.badQh || null, entries: ledger.entries.length };
 
   writeJson(ledgerPath, ledger);
   writeJson(path.join(DATA, 'report.json'), report);
@@ -287,6 +344,7 @@ function buildReport(ctx) {
   return {
     generatedAt: nowCST(),
     engineVersion: 'v3-cold',
+    dataVersion: quality && quality.dataVersion ? quality.dataVersion : null,
     source, dataQuality: { usable: quality.usable, issues: quality.issues, from: quality.from, to: quality.to, total: quality.total, dup: quality.dupCount, gaps: quality.gapCount },
     latest: { qh: last.qh, time: last.date + ' ' + last.time, nums: last.nums, sum: last.sum, cell: last.cell, form: last.form, span: last.span },
     next: next ? {
