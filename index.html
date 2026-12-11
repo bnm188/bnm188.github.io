@@ -200,7 +200,7 @@ details[open] summary .arw{transform:rotate(180deg)}
   </details>
 
   <details>
-    <summary><span>模型竞技场 <span class="lab real">真账</span></span><span class="r">8 个模型各押各的，同一批期数 <i class="arw">▾</i></span></summary>
+    <summary><span>模型竞技场 <span class="lab real">真账</span></span><span class="r">9 个模型各押各的，同一批期数 <i class="arw">▾</i></span></summary>
     <div class="dbody">
       <div class="tablewrap"><table><thead><tr><th>模型</th><th class="num">期数</th><th class="num">中</th><th class="num">累计命中率</th><th class="num">近20期</th></tr></thead>
       <tbody id="modelBody"></tbody></table></div>
@@ -415,7 +415,7 @@ async function load() {
   }).join('') || '<tr><td colspan="4" class="mini">账本还没结算记录</td></tr>';
 
   if (btCache && btCache.summary) {
-    const rows = [['ensemble', '动态双格综合'], ['multiwindow', '多窗口融合'], ['reversal', '两组反转'],
+    const rows = [['adaptive', '形态自适应（现在正式用的）'], ['ensemble', '动态双格综合'], ['multiwindow', '多窗口融合'], ['reversal', '两组反转'],
       ['streak', '连续重复'], ['cross', '四组交叉'], ['numform', '数字形态'], ['transition', '形态转换'],
       ['hist', '历史统计'], ['fix_大双_小单', '死押 大双＋小单（对照）']];
     $('btBody').innerHTML = rows.filter(([k]) => btCache.summary[k]).map(([k, name]) => {
@@ -458,6 +458,7 @@ function tick() {
 </script>
 </body>
 </html>
+
 
 
 
