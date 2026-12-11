@@ -399,11 +399,12 @@ let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache 
 async function load() {
   let rep = null, recent = null, live = null;
   // 开奖、后台成绩、后台运行状态同时拉：谁先回来先用谁，不让慢的那个拖住开奖显示
-  const [r1, r2, r3] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000)]);
+  const [r1, r2, r3, r4] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500)]);
   rep = r1.status === 'fulfilled' ? (r1.value || repCache) : repCache;
   if (r1.status === 'fulfilled' && r1.value) repCache = r1.value;
   live = r2.status === 'fulfilled' ? r2.value : null;
   const stt = r3.status === 'fulfilled' ? r3.value : null;
+  const gp = (r4 && r4.status === 'fulfilled') ? (r4.value || null) : null;
   if (!live) recent = await jFast('draws_recent.json', 2500);
   if (!rep && !live) {
     failStreak++;
@@ -446,6 +447,18 @@ async function load() {
     if (!warn && !q.usable) {
       warn = '<div class="warnbar">数据校验没过，已暂停出新预测：' + ((q.issues || []).join('；')) + '</div>';
     }
+  }
+  if (gp && gp.totalMissing > 0) {
+    const segs = (gp.segments || []).slice().reverse();
+    const ls = segs[0] || {};
+    warn += '<div class="warnbar" style="border-color:rgba(255,196,0,.45);background:rgba(255,196,0,.07)">' +
+      '开奖缺口：共 <b>' + gp.count + '</b> 处、<b>' + gp.totalMissing + '</b> 期没有预测记录（缺口期不计入命中率，不补造预测，已冻结的预测不改）' +
+      (ls.from ? '。最近一处 ' + ls.from + ' → ' + ls.to + '，缺 ' + ls.count + ' 期，首次记录 ' + ls.detectedAt : '') +
+      '。<details style="margin-top:7px"><summary style="cursor:pointer;font-size:12px;opacity:.75">展开缺口明细</summary>' +
+      '<div style="margin-top:6px;font-size:12px;line-height:1.8">' +
+      segs.map(x => '· ' + x.from + ' → ' + x.to + '　缺 ' + x.count + ' 期　' + (x.source === 'runtime' ? '断网/停机检测' : '账本缺口') + '　首次记录 ' + x.detectedAt +
+        (x.count <= 10 ? '<br><span style="opacity:.7">缺失期号：' + x.missing.join('、') + '</span>' : '<br><span style="opacity:.7">缺失区间：' + x.missing[0] + ' ~ ' + x.missing[x.missing.length - 1] + '</span>')).join('<br>') +
+      '</div></details></div>';
   }
   $('warnBox').innerHTML = warn;
 
