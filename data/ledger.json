@@ -107,7 +107,8 @@
     "cell": "大单"
    },
    "hit": false,
-   "settledAt": "2026-12-11 18:22:57 (UTC+8)"
+   "settledAt": "2026-12-11 18:22:57 (UTC+8)",
+   "entryHash": "86abb68e52d9a0f7d9ef60a84e602c3c28d37a7a92d026431701dace542b453c"
   },
   {
    "qh": 3517287,
@@ -215,7 +216,8 @@
     "cell": "小双"
    },
    "hit": false,
-   "settledAt": "2026-12-11 18:41:19 (UTC+8)"
+   "settledAt": "2026-12-11 18:41:19 (UTC+8)",
+   "entryHash": "e7e981d0554a188a588cd20b58fee445feed97bae0a6bde2e2c094856dce8996"
   },
   {
    "qh": 3517292,
@@ -323,7 +325,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 18:48:16 (UTC+8)"
+   "settledAt": "2026-12-11 18:48:16 (UTC+8)",
+   "entryHash": "ca522c35a7c0cf104a8ce36e08d751bbb357ef3578f4032deef950d129b2d9f6"
   },
   {
    "qh": 3517294,
@@ -431,7 +434,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 18:50:48 (UTC+8)"
+   "settledAt": "2026-12-11 18:50:48 (UTC+8)",
+   "entryHash": "b60045c15ceb2ad0c8f9c4199556233432bd65f7c9372e7c027027cd61c72ac3"
   },
   {
    "qh": 3517295,
@@ -539,7 +543,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 18:53:20 (UTC+8)"
+   "settledAt": "2026-12-11 18:53:20 (UTC+8)",
+   "entryHash": "5df37f2636d10e360ffb589b7fc5f330c1e8a148e741849511d4f797354dbf2b"
   },
   {
    "qh": 3517296,
@@ -647,7 +652,8 @@
     "cell": "大单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 18:58:24 (UTC+8)"
+   "settledAt": "2026-12-11 18:58:24 (UTC+8)",
+   "entryHash": "3994c25c0f1f2fc7a2f68bc78edf381a2f5b234157b67723fec78708f73db9eb"
   },
   {
    "qh": 3517297,
@@ -755,7 +761,8 @@
     "cell": "小双"
    },
    "hit": false,
-   "settledAt": "2026-12-11 19:33:09 (UTC+8)"
+   "settledAt": "2026-12-11 19:33:09 (UTC+8)",
+   "entryHash": "4dbc7220a83234c884bf12678f55643e4713bfe5e80d4ce937b553f32561e2b9"
   },
   {
    "qh": 3517298,
@@ -863,7 +870,8 @@
     "cell": "大单"
    },
    "hit": false,
-   "settledAt": "2026-12-11 19:37:45 (UTC+8)"
+   "settledAt": "2026-12-11 19:37:45 (UTC+8)",
+   "entryHash": "a72d673d57f6e461562f99d93daa00d23b1766fb93a2e92d147ba665c1a526d6"
   },
   {
    "qh": 3517299,
@@ -971,7 +979,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 19:40:54 (UTC+8)"
+   "settledAt": "2026-12-11 19:40:54 (UTC+8)",
+   "entryHash": "48f28183b979353d05674f3a92458e18ee7c7808719ee1b771b5a3d86aa91e1c"
   },
   {
    "qh": 3517300,
@@ -1079,7 +1088,8 @@
     "cell": "小双"
    },
    "hit": false,
-   "settledAt": "2026-12-11 19:45:58 (UTC+8)"
+   "settledAt": "2026-12-11 19:45:58 (UTC+8)",
+   "entryHash": "9ec5c36c5a56f8a76aa85b47c3aaed7fc636f06e535fa8295504e9e072f5bf64"
   },
   {
    "qh": 3517301,
@@ -1187,7 +1197,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 19:48:30 (UTC+8)"
+   "settledAt": "2026-12-11 19:48:30 (UTC+8)",
+   "entryHash": "3c5095752083c6e3610dbf9fc7b126a70630a935309d0ce9ece4aa2292c66b9c"
   },
   {
    "qh": 3517302,
@@ -1295,7 +1306,8 @@
     "cell": "小双"
    },
    "hit": false,
-   "settledAt": "2026-12-11 19:51:32 (UTC+8)"
+   "settledAt": "2026-12-11 19:51:32 (UTC+8)",
+   "entryHash": "aa9763f4a6c87b930c627b4e1d1dbea03d79368d8a0bca2f5a091d6ac1ccf6e6"
   },
   {
    "qh": 3517303,
@@ -1403,7 +1415,8 @@
     "cell": "大单"
    },
    "hit": false,
-   "settledAt": "2026-12-11 19:54:57 (UTC+8)"
+   "settledAt": "2026-12-11 19:54:57 (UTC+8)",
+   "entryHash": "ab8000d921278c0a8594ca4076ed13398f3f7695058a5dffc07fa3ae81d974b5"
   },
   {
    "qh": 3517304,
@@ -1511,7 +1524,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 19:58:02 (UTC+8)"
+   "settledAt": "2026-12-11 19:58:02 (UTC+8)",
+   "entryHash": "ef419f6cdf44592734010bc2bc859ac1214c06bd382f23750c5b47294f8c8dba"
   },
   {
    "qh": 3517305,
@@ -1619,7 +1633,8 @@
     "cell": "大单"
    },
    "hit": false,
-   "settledAt": "2026-12-11 20:01:05 (UTC+8)"
+   "settledAt": "2026-12-11 20:01:05 (UTC+8)",
+   "entryHash": "3199baf3316c48cfbf478bdaac7730a09075e01091c9ba4e03f6c9e80d5f8aab"
   },
   {
    "qh": 3517306,
@@ -1727,7 +1742,8 @@
     "cell": "大双"
    },
    "hit": true,
-   "settledAt": "2026-12-11 20:05:14 (UTC+8)"
+   "settledAt": "2026-12-11 20:05:14 (UTC+8)",
+   "entryHash": "762895c2438d531dda61bd27a99fae616ee7d5639117f68883e98e407263eec4"
   },
   {
    "qh": 3517307,
@@ -1835,7 +1851,8 @@
     "cell": "大单"
    },
    "hit": false,
-   "settledAt": "2026-12-11 20:08:18 (UTC+8)"
+   "settledAt": "2026-12-11 20:08:18 (UTC+8)",
+   "entryHash": "45deaab227010abdb3b30dbdbd44337372231f941315060e86bc016b9e023e27"
   },
   {
    "qh": 3517308,
@@ -1943,7 +1960,8 @@
     "cell": "小双"
    },
    "hit": false,
-   "settledAt": "2026-12-11 20:12:27 (UTC+8)"
+   "settledAt": "2026-12-11 20:12:27 (UTC+8)",
+   "entryHash": "44e102c0a197f40a1a802652933d574796da3e881c3ab45f98e9bfd51eb4b577"
   },
   {
    "qh": 3517309,
@@ -2051,7 +2069,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 20:15:08 (UTC+8)"
+   "settledAt": "2026-12-11 20:15:08 (UTC+8)",
+   "entryHash": "dfeff1ac9244c3a134972602d8e5fe575f885104a7c8754c09f95004cdd9f4fe"
   },
   {
    "qh": 3517310,
@@ -2159,7 +2178,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 20:18:51 (UTC+8)"
+   "settledAt": "2026-12-11 20:18:51 (UTC+8)",
+   "entryHash": "27e7c84d62cc6e9f34efe6e419c28e35ff216e1a54daa8f8e32615a777bfa6b1"
   },
   {
    "qh": 3517311,
@@ -2267,7 +2287,8 @@
     "cell": "大双"
    },
    "hit": true,
-   "settledAt": "2026-12-11 20:22:34 (UTC+8)"
+   "settledAt": "2026-12-11 20:22:34 (UTC+8)",
+   "entryHash": "b2dad9366135b2783608f0541521956effaa21e7652317c61465b6d8812d62a1"
   },
   {
    "qh": 3517312,
@@ -2375,7 +2396,8 @@
     "cell": "大单"
    },
    "hit": false,
-   "settledAt": "2026-12-11 20:25:46 (UTC+8)"
+   "settledAt": "2026-12-11 20:25:46 (UTC+8)",
+   "entryHash": "5c4c5f3e8a4a1adef2b8902295d00c3546aee695fed7fd993dba7bca8111d923"
   },
   {
    "qh": 3517313,
@@ -2483,7 +2505,8 @@
     "cell": "小双"
    },
    "hit": false,
-   "settledAt": "2026-12-11 20:29:30 (UTC+8)"
+   "settledAt": "2026-12-11 20:29:30 (UTC+8)",
+   "entryHash": "ea9a0e0da425f7b4ca1e8a89780bf98424b8fc2462b86f8c79d3f739abe15cae"
   },
   {
    "qh": 3517314,
@@ -2591,7 +2614,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 20:32:42 (UTC+8)"
+   "settledAt": "2026-12-11 20:32:42 (UTC+8)",
+   "entryHash": "6107bbb7aace3f5e8012018a2719fd1fe4c8622861f7e388d6efdcbdcaa645c0"
   },
   {
    "qh": 3517315,
@@ -2699,7 +2723,8 @@
     "cell": "大双"
    },
    "hit": true,
-   "settledAt": "2026-12-11 20:36:25 (UTC+8)"
+   "settledAt": "2026-12-11 20:36:25 (UTC+8)",
+   "entryHash": "6cd9fe138a17f8b10f8eb7db96bc538f1fc116fcc7b5e08b06404b42acc9f8dc"
   },
   {
    "qh": 3517316,
@@ -2807,7 +2832,8 @@
     "cell": "小双"
    },
    "hit": false,
-   "settledAt": "2026-12-11 20:39:39 (UTC+8)"
+   "settledAt": "2026-12-11 20:39:39 (UTC+8)",
+   "entryHash": "93a387d5486798f1725ce8656ad8c725a62790d6eafb4912ef8ed353f5a04bf7"
   },
   {
    "qh": 3517317,
@@ -2915,7 +2941,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 20:43:32 (UTC+8)"
+   "settledAt": "2026-12-11 20:43:32 (UTC+8)",
+   "entryHash": "768718ffd226be0d6735b7f9eb321490795a9644041cdf49bde4717bec522ef1"
   },
   {
    "qh": 3517318,
@@ -3036,7 +3063,8 @@
     "cell": "大单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 20:46:58 (UTC+8)"
+   "settledAt": "2026-12-11 20:46:58 (UTC+8)",
+   "entryHash": "2476aedd49eb2460aff88ae10b7530a800a2f83d48867d51314b0b7a0317d4d8"
   },
   {
    "qh": 3517319,
@@ -3157,7 +3185,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 20:50:11 (UTC+8)"
+   "settledAt": "2026-12-11 20:50:11 (UTC+8)",
+   "entryHash": "6fdf3224def463ee2dce67ebefcf47e9fc7c12b8bbc2674d7ea6ef1d0ced01fc"
   },
   {
    "qh": 3517320,
@@ -3278,7 +3307,8 @@
     "cell": "小双"
    },
    "hit": false,
-   "settledAt": "2026-12-11 20:53:46 (UTC+8)"
+   "settledAt": "2026-12-11 20:53:46 (UTC+8)",
+   "entryHash": "7365a5057e681b4cf4aa61f264d47ad12e485f5d08c2c13e6aa6bdd84d2b00d7"
   },
   {
    "qh": 3517321,
@@ -3399,7 +3429,8 @@
     "cell": "大单"
    },
    "hit": false,
-   "settledAt": "2026-12-11 20:57:20 (UTC+8)"
+   "settledAt": "2026-12-11 20:57:20 (UTC+8)",
+   "entryHash": "ba27544abc40f4c88a60d7643afab32dcacd5d83a556fa7c950284e32e5228ae"
   },
   {
    "qh": 3517322,
@@ -3520,7 +3551,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:00:55 (UTC+8)"
+   "settledAt": "2026-12-11 21:00:55 (UTC+8)",
+   "entryHash": "6cef0f6d65e0a63b22ab28d0fc5c494844a951fb6bc3fadf126ae8ed10ee3e4b"
   },
   {
    "qh": 3517323,
@@ -3641,7 +3673,8 @@
     "cell": "大单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:04:30 (UTC+8)"
+   "settledAt": "2026-12-11 21:04:30 (UTC+8)",
+   "entryHash": "c4a2f4347c70e32f44edc23c89fac3d6f9ea51c8f78c9155495be1cb24481363"
   },
   {
    "qh": 3517324,
@@ -3762,7 +3795,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:08:03 (UTC+8)"
+   "settledAt": "2026-12-11 21:08:03 (UTC+8)",
+   "entryHash": "bd94f0a7a24c8f50b3cff2b962106b0e917abba590594460600b1b25c2b0accd"
   },
   {
    "qh": 3517325,
@@ -3883,7 +3917,8 @@
     "cell": "小双"
    },
    "hit": false,
-   "settledAt": "2026-12-11 21:11:07 (UTC+8)"
+   "settledAt": "2026-12-11 21:11:07 (UTC+8)",
+   "entryHash": "c6c8b236917c65722f6656bedf1ed9770a50e70e8c12a2b6a6f75ab064589541"
   },
   {
    "qh": 3517326,
@@ -4004,7 +4039,8 @@
     "cell": "大双"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:14:41 (UTC+8)"
+   "settledAt": "2026-12-11 21:14:41 (UTC+8)",
+   "entryHash": "9b407d0a4ed905b6d298077a00888f4c36baf4bcb0b03ecf865be3f954c78042"
   },
   {
    "qh": 3517327,
@@ -4125,7 +4161,8 @@
     "cell": "大单"
    },
    "hit": false,
-   "settledAt": "2026-12-11 21:18:11 (UTC+8)"
+   "settledAt": "2026-12-11 21:18:11 (UTC+8)",
+   "entryHash": "4d29a2e9f9db113be79c995da52a7aa09f087ca77b31fc4e4c3806f80f644e3d"
   },
   {
    "qh": 3517328,
@@ -4257,7 +4294,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:21:48 (UTC+8)"
+   "settledAt": "2026-12-11 21:21:48 (UTC+8)",
+   "entryHash": "92ef3665fdae01358468d9a3f781dd4c4970f6dc0f92362bdf8b527708c1e3f7"
   },
   {
    "qh": 3517329,
@@ -4389,7 +4427,8 @@
     "cell": "大双"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:25:23 (UTC+8)"
+   "settledAt": "2026-12-11 21:25:23 (UTC+8)",
+   "entryHash": "785226c87ec5c6c616e6ffb3217d4c3f358b31ed5bad7b4d1c67a59f38e23f9e"
   },
   {
    "qh": 3517330,
@@ -4521,7 +4560,8 @@
     "cell": "小双"
    },
    "hit": false,
-   "settledAt": "2026-12-11 21:28:59 (UTC+8)"
+   "settledAt": "2026-12-11 21:28:59 (UTC+8)",
+   "entryHash": "756c7cb78a14155126bce39cb8bd8056c55f0e015d27b10c47193b0987a51f22"
   },
   {
    "qh": 3517331,
@@ -4653,7 +4693,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:32:04 (UTC+8)"
+   "settledAt": "2026-12-11 21:32:04 (UTC+8)",
+   "entryHash": "c2be28cd7e58a52568dfee1969a815e7a200449debc38c28c5dcad595a374f28"
   },
   {
    "qh": 3517332,
@@ -4785,7 +4826,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:35:39 (UTC+8)"
+   "settledAt": "2026-12-11 21:35:39 (UTC+8)",
+   "entryHash": "678d60f251526f2926fad1c9b5dc98f0e3b59864f97fa8b5eaa3717ec7059f15"
   },
   {
    "qh": 3517333,
@@ -4917,7 +4959,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:39:14 (UTC+8)"
+   "settledAt": "2026-12-11 21:39:14 (UTC+8)",
+   "entryHash": "726914c2f75bc451194cb0b93e76a6778954d3de9b79f079af0195c51a1b3901"
   },
   {
    "qh": 3517334,
@@ -5049,7 +5092,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:42:50 (UTC+8)"
+   "settledAt": "2026-12-11 21:42:50 (UTC+8)",
+   "entryHash": "9122799a66a10b4930710b2754bec60d374c3de084170a0ed61f7174803948e6"
   },
   {
    "qh": 3517335,
@@ -5181,7 +5225,8 @@
     "cell": "小单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:46:56 (UTC+8)"
+   "settledAt": "2026-12-11 21:46:56 (UTC+8)",
+   "entryHash": "ec27dd7fb9a412c356f9fbb0f42720183d88086ec7cf67a49157791ccde7db50"
   },
   {
    "qh": 3517336,
@@ -5313,7 +5358,8 @@
     "cell": "大单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:50:02 (UTC+8)"
+   "settledAt": "2026-12-11 21:50:02 (UTC+8)",
+   "entryHash": "9dfb42175968e37e1217038e3cf2a8e388c3f195d2fcad52eb88fb3f4ef93566"
   },
   {
    "qh": 3517337,
@@ -5445,7 +5491,8 @@
     "cell": "大单"
    },
    "hit": true,
-   "settledAt": "2026-12-11 21:53:08 (UTC+8)"
+   "settledAt": "2026-12-11 21:53:08 (UTC+8)",
+   "entryHash": "8f8a49c8fc74d9d38e9ac955d10b28b88e4a8511fac1277fee694c418b36c63f"
   },
   {
    "qh": 3517338,
@@ -5566,7 +5613,146 @@
    },
    "modelVersion": "v3-cold",
    "basedOnQh": 3517337,
-   "settled": false
+   "settled": true,
+   "entryHash": "a3741e4f4d88c857e580e5a941ef069bfc706f63ab0125c5858d82e1b99b258d",
+   "actual": {
+    "nums": [
+     2,
+     2,
+     9
+    ],
+    "sum": 13,
+    "cell": "小单"
+   },
+   "hit": true,
+   "settledAt": "2026-12-11 21:56:44 (UTC+8)"
+  },
+  {
+   "qh": 3517339,
+   "createdAt": "2026-12-11 21:56:44 (UTC+8)",
+   "cells": [
+    "小单",
+    "小双"
+   ],
+   "label": "小单＋小双",
+   "prob": 0.508,
+   "cellProbs": {
+    "大单": 0.235,
+    "大双": 0.258,
+    "小单": 0.267,
+    "小双": 0.241
+   },
+   "models": {
+    "hist": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "streak": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "reversal": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "cross": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "numform": {
+     "label": "小双＋小单",
+     "cells": [
+      "小双",
+      "小单"
+     ]
+    },
+    "multiwindow": {
+     "label": "小单＋大单",
+     "cells": [
+      "小单",
+      "大单"
+     ]
+    },
+    "transition": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "ensemble": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "adaptive": {
+     "label": "大单＋小双",
+     "cells": [
+      "大单",
+      "小双"
+     ]
+    }
+   },
+   "shape": {
+    "lastCell": "小单",
+    "streak": 1,
+    "streakCap": 1,
+    "shapeCat": "sizeOnly",
+    "shapeName": "只变大小",
+    "alt": 1,
+    "form": "对子",
+    "band": "S13",
+    "sum": 13
+   },
+   "sample": 3539,
+   "basis": {
+    "basePair": "大双＋小单",
+    "baseScore": 0.524,
+    "shifted": true,
+    "kickedCold": "大双",
+    "cold": {
+     "cell": "大双",
+     "z": 2.23,
+     "n": 17,
+     "W": 100,
+     "share": 0.17
+    },
+    "probPair": {
+     "大单": 0.235,
+     "大双": 0.258,
+     "小单": 0.267,
+     "小双": 0.241
+    },
+    "excess": {
+     "大单": 0.23457327987679474,
+     "大双": 0.25766699292770096,
+     "小单": 0.26662633949968373,
+     "小双": 0.24113338769582052
+    }
+   },
+   "modelVersion": "v3-cold",
+   "dataVersion": {
+    "toQh": 3517338,
+    "count": 20000,
+    "sha256": "720cdcaeb5d12fb8a58eda88c2163e19af44a0131ef61f7caa38222deca59954"
+   },
+   "basedOnQh": 3517338,
+   "settled": false,
+   "entryHash": "51019a44fc54fc46c113bf96fe8b5be67012fac723f29a7ff8031b707b8f8c1e"
   }
  ]
 }
