@@ -3630,6 +3630,127 @@
    },
    "modelVersion": "v2-adaptive",
    "basedOnQh": 3517322,
+   "settled": true,
+   "actual": {
+    "nums": [
+     9,
+     1,
+     5
+    ],
+    "sum": 15,
+    "cell": "大单"
+   },
+   "hit": true,
+   "settledAt": "2026-12-11 21:04:30 (UTC+8)"
+  },
+  {
+   "qh": 3517324,
+   "createdAt": "2026-12-11 21:04:30 (UTC+8)",
+   "cells": [
+    "大单",
+    "小单"
+   ],
+   "label": "大单＋小单",
+   "prob": 0.51,
+   "cellProbs": {
+    "大单": 0,
+    "大双": -0.003,
+    "小单": 0.019,
+    "小双": -0.016
+   },
+   "models": {
+    "hist": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "streak": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "reversal": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "cross": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "numform": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "multiwindow": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "transition": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "ensemble": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "adaptive": {
+     "label": "大单＋小单",
+     "cells": [
+      "大单",
+      "小单"
+     ]
+    }
+   },
+   "shape": {
+    "lastCell": "大单",
+    "streak": 1,
+    "streakCap": 1,
+    "shapeCat": "sizeOnly",
+    "shapeName": "只变大小",
+    "alt": 1,
+    "form": "杂六",
+    "band": "S17",
+    "sum": 15
+   },
+   "sample": 3941,
+   "basis": {
+    "margin": 0.06,
+    "basePair": "小单＋大双",
+    "baseScore": -0.019,
+    "topPair": "大单＋小单",
+    "topScore": 0.019,
+    "shifted": true,
+    "excess": {
+     "大单": 0.00012039174650389928,
+     "大双": -0.0027075146784874366,
+     "小单": 0.018801595885731,
+     "小双": -0.016214472953747474
+    }
+   },
+   "modelVersion": "v2-adaptive",
+   "basedOnQh": 3517323,
    "settled": false
   }
  ]
