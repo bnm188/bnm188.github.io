@@ -3993,6 +3993,127 @@
    },
    "modelVersion": "v2-adaptive",
    "basedOnQh": 3517325,
+   "settled": true,
+   "actual": {
+    "nums": [
+     8,
+     9,
+     5
+    ],
+    "sum": 22,
+    "cell": "大双"
+   },
+   "hit": true,
+   "settledAt": "2026-12-11 21:14:41 (UTC+8)"
+  },
+  {
+   "qh": 3517327,
+   "createdAt": "2026-12-11 21:14:42 (UTC+8)",
+   "cells": [
+    "大双",
+    "小单"
+   ],
+   "label": "大双＋小单",
+   "prob": 0.535,
+   "cellProbs": {
+    "大单": -0.007,
+    "大双": -0.001,
+    "小单": -0.002,
+    "小双": 0.01
+   },
+   "models": {
+    "hist": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "streak": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "reversal": {
+     "label": "大双＋小双",
+     "cells": [
+      "大双",
+      "小双"
+     ]
+    },
+    "cross": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "numform": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "multiwindow": {
+     "label": "小双＋小单",
+     "cells": [
+      "小双",
+      "小单"
+     ]
+    },
+    "transition": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "ensemble": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "adaptive": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    }
+   },
+   "shape": {
+    "lastCell": "大双",
+    "streak": 1,
+    "streakCap": 1,
+    "shapeCat": "sizeOnly",
+    "shapeName": "只变大小",
+    "alt": 1,
+    "form": "杂六",
+    "band": "S27",
+    "sum": 22
+   },
+   "sample": 3571,
+   "basis": {
+    "margin": 0.06,
+    "basePair": "大双＋小单",
+    "baseScore": -0.003,
+    "topPair": "大双＋小双",
+    "topScore": 0.009,
+    "shifted": false,
+    "excess": {
+     "大单": -0.007076409586446579,
+     "大双": -0.0012892841992116386,
+     "小单": -0.0020116319072354346,
+     "小双": 0.010377325692893648
+    }
+   },
+   "modelVersion": "v2-adaptive",
+   "basedOnQh": 3517326,
    "settled": false
   }
  ]
