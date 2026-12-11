@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { collect, normalizeRow, CELLS, PAIRS } = require('./lib/core');
 const { Engine, pickPair, CI } = require('./lib/learn');
-const { selectAdaptive, priorFrom } = require('./lib/adapt');
+const { selectAdaptive, selectCold, priorFrom } = require('./lib/adapt');
 const { block } = require('./lib/stat');
 
 const WARM = Number(process.argv[2] || 2000);
@@ -18,6 +18,7 @@ const WARM = Number(process.argv[2] || 2000);
   const keys = ['hist', 'streak', 'reversal', 'cross', 'numform', 'multiwindow', 'transition', 'ensemble'];
   const res = {}; keys.forEach(k => res[k] = []);
   res.adaptive = [];
+  res.cold = [];
   for (const p of PAIRS) res['fix_' + p.join('_')] = [];
 
   const acc = {}; keys.forEach(k => acc[k] = []);      // 每个模型最近命中记录
@@ -49,6 +50,19 @@ const WARM = Number(process.argv[2] || 2000);
     });
     const sel = selectAdaptive(models, prior, d.ensemble, picks, { margin: 0.06 });
     res.adaptive.push({ hit: sel.cells.indexOf(actual) >= 0 });
+
+    // 冷门排除：最近 100 局显著偏冷的格子踢掉
+    const cc = [0, 0, 0, 0]; let ct = 0;
+    for (let j = Math.max(0, i - 100); j < i; j++) { cc[CI[hist[j].cell]]++; ct++; }
+    let cidx = -1, cmin = 0;
+    for (let k2 = 0; k2 < 4; k2++) {
+      const ph = cc[k2] / ct, p0 = prior[k2];
+      const se = Math.sqrt(p0 * (1 - p0) / ct);
+      const z = se > 0 ? (ph - p0) / se : 0;
+      if (z < 0 && -z > cmin) { cmin = -z; cidx = k2; }
+    }
+    const coldSel = selectCold(d.ensemble, cmin >= 1.96 ? cidx : -1);
+    res.cold.push({ hit: coldSel.cells.indexOf(actual) >= 0 });
     picks.unshift(sel.cells.join('|'));
     if (picks.length > 5) picks.pop();
     usedPairs[sel.cells.join('＋')] = (usedPairs[sel.cells.join('＋')] || 0) + 1;
@@ -83,4 +97,5 @@ const WARM = Number(process.argv[2] || 2000);
   console.log('综合', summary.ensemble.rate, '死押大双+小单', summary['fix_大双_小单'].rate);
   console.log('自适应用到的组合分布', JSON.stringify(pairsUsed));
 })();
+
 

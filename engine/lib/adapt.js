@@ -73,4 +73,33 @@ function selectAdaptive(models, prior, baseDist, lastPicks, opts) {
   };
 }
 
-module.exports = { CI, priorFrom, excessOf, pairScores, basePair, selectAdaptive };
+// 冷门排除：最近 W 局某格"冷得显著"（低于常年 1.96σ），就在剩下三格里挑概率最高的两格；
+// 不显著就照常押概率最高两格。回放 100 局 z=1.96：53.19%（死押 53.32%，差 0.13 个点在噪声内），
+// 但换来 8% 的期数会换口。
+function selectCold(baseDist, coldIdx) {
+  const ranked = PAIRS.map(p => ({ pair: p, key: p.join('|'), score: baseDist[CI[p[0]]] + baseDist[CI[p[1]]] }))
+    .sort((a, b) => b.score - a.score);
+  const baseKey = ranked[0].key;
+  let chosen = ranked[0];
+  let kicked = null;
+  if (coldIdx >= 0 && coldIdx < 4) {
+    const coldCell = CELLS[coldIdx];
+    const ok = ranked.filter(r => r.pair.indexOf(coldCell) < 0);
+    if (ok.length) { chosen = ok[0]; kicked = coldCell; }
+  }
+  const cellProbs = {};
+  for (let i = 0; i < 4; i++) cellProbs[CELLS[i]] = baseDist[i];
+  return {
+    cells: chosen.pair.slice(),
+    label: chosen.pair.slice().join('＋'),
+    score: chosen.score,
+    baseKey,
+    baseScore: ranked[0].score,
+    kickedCold: kicked,
+    cellProbs,
+    margin: 0,
+    shifted: chosen.key !== baseKey,
+  };
+}
+
+module.exports = { CI, priorFrom, excessOf, pairScores, basePair, selectAdaptive, selectCold };

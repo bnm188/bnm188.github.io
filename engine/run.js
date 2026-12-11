@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 const { normalizeRow, collect, CELLS, PAIRS } = require('./lib/core');
 const { Engine, pickPair, MODEL_NAMES, CI } = require('./lib/learn');
-const { selectAdaptive, priorFrom } = require('./lib/adapt');
+const { selectAdaptive, selectCold, priorFrom } = require('./lib/adapt');
 const { validate } = require('./validate');
 const { block, streaks, wilson } = require('./lib/stat');
 
@@ -92,11 +92,28 @@ function nowCST() {
     const prior = priorFrom(cellCounts, m + 1);
     const recentPicks = ledger.entries.filter(e => e.settled)
       .sort((a, b) => b.qh - a.qh).slice(0, 4).map(e => e.cells.join('|'));
-    const formal = selectAdaptive(wModels, prior, dists.ensemble, recentPicks, { margin: 0.06 });
+    const adaptivePick = selectAdaptive(wModels, prior, dists.ensemble, recentPicks, { margin: 0.06 });
+
+    // 冷门排除：最近 100 局，哪格冷得显著（低于常年 1.96σ）就踢掉
+    const COLD_W = 100;
+    const cold = (() => {
+      const cnt = [0, 0, 0, 0];
+      let tot = 0;
+      for (let k = Math.max(0, m + 1 - COLD_W); k <= m; k++) { cnt[CI[history[k].cell]]++; tot++; }
+      let idx = -1, zMin = 0, share = 0;
+      for (let i = 0; i < 4; i++) {
+        const ph = tot ? cnt[i] / tot : prior[i];
+        const se = Math.sqrt(prior[i] * (1 - prior[i]) / (tot || 1));
+        const z = se > 0 ? (ph - prior[i]) / se : 0;
+        if (z < 0 && -z > zMin) { zMin = -z; idx = i; share = ph; }
+      }
+      return { idx: zMin >= 1.96 ? idx : -1, z: zMin, n: cnt[idx >= 0 ? idx : 0], share, W: tot, cell: idx >= 0 ? CELLS[idx] : null };
+    })();
+    const formal = selectCold(dists.ensemble, cold.idx);
 
     const models = {};
     for (const k of MODEL_KEYS) {
-      const p = k === 'adaptive' ? formal : pickPair(dists[k]);
+      const p = k === 'adaptive' ? adaptivePick : pickPair(dists[k]);
       models[k] = { label: p.label, cells: p.cells };
     }
     const f = engine.F[m];
@@ -118,15 +135,15 @@ function nowCST() {
       shape: describeShape(f, history),
       sample,
       basis: {
-        margin: formal.margin,
         basePair: formal.baseKey.replace('|', '＋'),
         baseScore: Math.round(formal.baseScore * 1000) / 1000,
-        topPair: formal.topKey.replace('|', '＋'),
-        topScore: Math.round(formal.topScore * 1000) / 1000,
         shifted: formal.shifted,
+        kickedCold: formal.kickedCold || null,
+        cold: { cell: cold.cell, z: Math.round(cold.z * 100) / 100, n: cold.n, W: cold.W, share: Math.round(cold.share * 1000) / 1000 },
+        probPair: { 大单: Math.round(dists.ensemble[0] * 1000) / 1000, 大双: Math.round(dists.ensemble[1] * 1000) / 1000, 小单: Math.round(dists.ensemble[2] * 1000) / 1000, 小双: Math.round(dists.ensemble[3] * 1000) / 1000 },
         excess: formal.cellProbs,
       },
-      modelVersion: 'v2-adaptive',
+      modelVersion: 'v3-cold',
       basedOnQh: lastQh,
       settled: false,
     });
@@ -269,7 +286,7 @@ function buildReport(ctx) {
 
   return {
     generatedAt: nowCST(),
-    engineVersion: 'v2-adaptive',
+    engineVersion: 'v3-cold',
     source, dataQuality: { usable: quality.usable, issues: quality.issues, from: quality.from, to: quality.to, total: quality.total, dup: quality.dupCount, gaps: quality.gapCount },
     latest: { qh: last.qh, time: last.date + ' ' + last.time, nums: last.nums, sum: last.sum, cell: last.cell, form: last.form, span: last.span },
     next: next ? {
@@ -283,4 +300,5 @@ function buildReport(ctx) {
     pending: ledger.entries.filter(e => !e.settled).map(e => ({ qh: e.qh, label: e.label, createdAt: e.createdAt })),
   };
 }
+
 

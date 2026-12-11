@@ -364,10 +364,17 @@ async function load() {
     const s = N.shape || {};
     let basisTxt = '';
     const b = N.basis;
-    if (b && b.excess) {
-      const cs = ['大单', '大双', '小单', '小双'].slice().sort((x, y) => b.excess[y] - b.excess[x]);
-      basisTxt = ' ｜ 依据：这种形势历史上「' + cs[0] + '」偏多 ' + (b.excess[cs[0]] * 100).toFixed(1) +
-        ' 个点 ｜ ' + (b.shifted ? '换口了' : '守着不动') + '（领先 ' + (b.topScore - b.baseScore).toFixed(3) + '，门槛 ' + b.margin + '）';
+    if (b && b.cold) {
+      const z = Math.abs(b.cold.z || 0).toFixed(2);
+      if (b.kickedCold) {
+        basisTxt = ' ｜ 依据：最近 ' + b.cold.W + ' 局「' + b.kickedCold + '」只出 ' + b.cold.n + ' 次（偏 -' + z +
+          ' 个标准差，冷过头了），踢掉它，在剩下三格里挑概率最高的两格';
+      } else if (b.cold.cell) {
+        basisTxt = ' ｜ 依据：最近 ' + b.cold.W + ' 局最冷的是「' + b.cold.cell + '」（偏 -' + z +
+          ' 个标准差，没超 ±1.96 线），按概率押最高的两格';
+      } else {
+        basisTxt = ' ｜ 依据：最近 ' + b.cold.W + ' 局四格都在正常波动范围内，按概率押最高的两格';
+      }
     }
     $('pmeta').textContent = '押第 ' + N.qh + ' 期 · 冻结于 ' + (N.createdAt || '—').slice(11, 19) +
       ' · 上期 ' + (s.lastCell || '—') + ' 连' + (s.streak || '—') + '把 · ' + (s.shapeName || '—') + ' · 相似样本 ' + (N.sample || 0) + ' 期' + basisTxt;
@@ -451,7 +458,7 @@ async function load() {
   }
 
   if (btCache && btCache.summary) {
-    const rows = [['adaptive', '形态自适应（现在正式用的）'], ['ensemble', '动态双格综合'], ['multiwindow', '多窗口融合'], ['reversal', '两组反转'],
+    const rows = [['cold', '踢冷门（现在正式用的）'], ['adaptive', '形态自适应（备选）'], ['ensemble', '动态双格综合'], ['multiwindow', '多窗口融合'], ['reversal', '两组反转'],
       ['streak', '连续重复'], ['cross', '四组交叉'], ['numform', '数字形态'], ['transition', '形态转换'],
       ['hist', '历史统计'], ['fix_大双_小单', '死押 大双＋小单（对照）']];
     $('btBody').innerHTML = rows.filter(([k]) => btCache.summary[k]).map(([k, name]) => {
@@ -494,6 +501,7 @@ function tick() {
 </script>
 </body>
 </html>
+
 
 
 
