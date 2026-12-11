@@ -158,8 +158,20 @@ summary .r{color:var(--dim);font-size:12px}
 summary .arw{transition:transform .2s;color:var(--dim);font-size:12px}
 details[open] summary .arw{transform:rotate(180deg)}
 .dbody{padding:0 16px 16px}
+/* 总折叠：成绩明细与说明（默认收起，点开里面还是逐项折叠） */
+.morebox>.dbody{padding:0 12px 13px}
+.morebox>.dbody>details{margin-top:8px;background:var(--card2);border-color:#1e2c44}
+.morebox>.dbody>details>summary{padding:11px 12px;font-size:13.5px}
 
 .warnbar{background:#2a1a1a;border:1px solid #6b2a2a;color:#ffb4b4;padding:10px 12px;border-radius:10px;font-size:13px;margin-top:12px}
+/* 缺口告警：默认只露一行摘要，点开才看明细 */
+.gapbar{padding:9px 12px}
+.gapbar>details{background:transparent;border:0;border-radius:0;margin:0;overflow:visible}
+.gapbar>details>summary{padding:0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;line-height:1.7;color:#ffd782;flex-wrap:wrap}
+.gapbar>details>summary b{color:#fff}
+.gapbar .garw{color:#ffc861;font-size:12px;transition:transform .2s;display:inline-block}
+.gapbar>details[open] .garw{transform:rotate(180deg)}
+.gapbar .gapbody{margin-top:7px;font-size:12.5px;line-height:1.85;color:#e8d9b0}
 .note{font-size:12px;color:var(--dim);background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:12px;line-height:1.8}
 .simbox{border:1px dashed #3a4552;border-radius:12px;padding:14px;background:#0f1520}
 .simnote{font-size:12.5px;color:#c2a15a;background:#1d1a12;border:1px solid #4a3c1c;border-radius:8px;padding:9px 11px;margin-bottom:10px;line-height:1.7}
@@ -458,6 +470,10 @@ body{overflow-x:hidden}
     </div>
   </details>
 
+  <details class="morebox" id="moreBox">
+    <summary><span>成绩明细与说明 <span class="lab">8 项</span></span><span class="r">默认收起，点开逐项看 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+
   <details>
     <summary><span>正式实盘成绩 <span class="lab real">真账</span></span><span class="r">只算已开奖 <i class="arw">▾</i></span></summary>
     <div class="dbody">
@@ -540,6 +556,9 @@ body{overflow-x:hidden}
         4. 数据优先 jnd28，失败自动换备用源；号码、和值、大小单双全部重算复核，对不上就不出新预测。<br>
         5. 绿标「真账」= 实盘；灰标「模拟」= 回放，两者永远分开摆。
       </div>
+    </div>
+  </details>
+
     </div>
   </details>
 
@@ -701,14 +720,14 @@ async function load() {
   if (gp && gp.totalMissing > 0) {
     const segs = (gp.segments || []).slice().reverse();
     const ls = segs[0] || {};
-    warn += '<div class="warnbar" style="border-color:rgba(255,196,0,.45);background:rgba(255,196,0,.07)">' +
-      '开奖缺口：共 <b>' + gp.count + '</b> 处、<b>' + gp.totalMissing + '</b> 期没有预测记录（缺口期不计入命中率，不补造预测，已冻结的预测不改）' +
-      (ls.from ? '。最近一处 ' + ls.from + ' → ' + ls.to + '，缺 ' + ls.count + ' 期，首次记录 ' + ls.detectedAt : '') +
-      '。<details style="margin-top:7px"><summary style="cursor:pointer;font-size:12px;opacity:.75">展开缺口明细</summary>' +
-      '<div style="margin-top:6px;font-size:12px;line-height:1.8">' +
+    warn += '<div class="warnbar gapbar" style="border-color:rgba(255,196,0,.45);background:rgba(255,196,0,.07)">' +
+      '<details><summary><span>开奖缺口：共 <b>' + gp.count + '</b> 处、<b>' + gp.totalMissing + '</b> 期没有预测记录</span><i class="garw">▾</i></summary>' +
+      '<div class="gapbody">缺口期不计入命中率，不补造预测，已冻结的预测不改。' +
+      (ls.from ? '最近一处 ' + ls.from + ' → ' + ls.to + '，缺 ' + ls.count + ' 期，首次记录 ' + ls.detectedAt + '。' : '') +
+      '<div style="margin-top:6px">' +
       segs.map(x => '· ' + x.from + ' → ' + x.to + '　缺 ' + x.count + ' 期　' + (x.source === 'runtime' ? '断网/停机检测' : '账本缺口') + '　首次记录 ' + x.detectedAt +
         (x.count <= 10 ? '<br><span style="opacity:.7">缺失期号：' + x.missing.join('、') + '</span>' : '<br><span style="opacity:.7">缺失区间：' + x.missing[0] + ' ~ ' + x.missing[x.missing.length - 1] + '</span>')).join('<br>') +
-      '</div></details></div>';
+      '</div></div></details></div>';
   }
   $('warnBox').innerHTML = warn;
 
