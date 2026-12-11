@@ -62,7 +62,9 @@ h1{font-size:16px;margin:0;font-weight:600;display:flex;align-items:center;gap:8
 .lab.sim{background:rgba(139,152,168,.12);color:#9aa7b6;border:1px solid #3a4552}
 .pcells{display:flex;gap:12px;margin:12px 0 8px}
 .pcells div{flex:1;text-align:center;font-size:34px;font-weight:800;padding:14px 0;border-radius:14px;
-  background:#0a1120;border:1px solid #2a3a5a}
+  background:#0a1120;border:1px solid #2a3a5a;
+  font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.02em;font-variant-numeric:tabular-nums}
 .pcells .o{color:var(--red)}.pcells .e{color:var(--blue)}
 .pprob{font-size:13px;color:var(--gold)}
 .pmeta{font-size:12px;color:var(--dim);margin-top:4px}
@@ -90,6 +92,39 @@ td.num{text-align:right}
 .fm-对子{color:#f5b544;background:rgba(245,181,68,.14)}
 .fm-顺子{color:#c085ff;background:rgba(192,133,255,.14)}
 .fm-豹子{color:#ff7b7d;background:rgba(255,123,125,.15)}
+
+/* ===== 历史开奖记录（纯只读展示，不碰任何账本与预测） ===== */
+.histtip{font-size:12px;color:var(--dim);line-height:1.7;padding:4px 0 10px}
+.histtip.err{color:#ffb3b3}
+.histstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:8px;margin-bottom:12px}
+.hs{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.hs .k{font-size:11px;color:var(--dim);line-height:1.5}
+.hs .v{font-size:15px;font-weight:800;color:#eaf0fb;font-variant-numeric:tabular-nums;margin-top:3px}
+.hs .bar{height:5px;border-radius:3px;background:#1b2740;margin-top:7px;overflow:hidden;display:flex}
+.hs .bar i{display:block;height:100%}
+.hs .lg{display:flex;justify-content:space-between;font-size:10.5px;color:#93a3bd;margin-top:5px;font-variant-numeric:tabular-nums}
+.histtbl tbody tr{cursor:pointer}
+.histtbl tbody tr:hover td{background:rgba(47,155,255,.07)}
+.histtbl tbody tr.on td{background:rgba(47,155,255,.14)}
+.hpager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:12px;font-size:12px;color:#93a3bd}
+.hpager button{background:#16223a;border:1px solid #2a3a5a;color:#cfd9ea;border-radius:7px;padding:5px 10px;font-size:12px;line-height:1.5;cursor:pointer;font-variant-numeric:tabular-nums}
+.hpager button[disabled]{opacity:.35;cursor:default}
+.hpager button.on{background:#1f3a63;border-color:#3d6ba8;color:#fff;font-weight:700}
+.hpager .pg-in{width:58px;background:#0a1120;border:1px solid #2a3a5a;color:#eaf0fb;border-radius:7px;padding:4px 6px;font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+.hpager .pg-txt{white-space:nowrap;color:#cfd9ea}
+.histdet{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px}
+.histdet .hd-t{font-size:12.5px;color:#93a3bd}
+.histdet .hd-nums{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:10px 0 9px}
+.histdet .hdnb{min-width:30px;height:33px;padding:0 8px;border-radius:8px;background:#0a1120;border:1px solid #2a3a5a;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.histdet .hds{background:#101a2c;border-color:#3a4d70;color:#ffe08a}
+.histdet .hd-op{color:#5a6b88;font-size:15px}
+.histdet .hd-tags{font-size:12.5px;color:#cfd9ea;line-height:2}
+.histdet .hd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.hd-cell{background:#0a1120;border:1px solid #22304a;border-radius:9px;padding:7px 9px}
+.hd-cell .k{font-size:10.5px;color:#93a3bd}
+.hd-cell .v{font-size:14.5px;font-weight:800;color:#eaf0fb;font-variant-numeric:tabular-nums;margin-top:2px}
+.histdet .hd-sub{font-size:11.5px;color:#93a3bd;margin-top:10px;line-height:1.9}
+.histdet .hd-sub b{color:#cfd9ea}
 /* 位置 */
 .pos{display:inline-block;padding:2px 9px;border-radius:6px;font-size:12.5px;font-weight:600}
 .pos-edge{background:rgba(47,155,255,.16);color:#7cc0ff}
@@ -267,6 +302,16 @@ body{overflow-x:hidden}
   .meta{font-size:12.5px;line-height:1.65}
   .pred{margin-top:10px}
   .pcells{gap:10px;margin:10px 0 8px}
+  /* 历史记录：手机上统计两列、页码只留箭头，避免挤成一片 */
+  .histstats{grid-template-columns:repeat(2,1fr);gap:7px}
+  .hs{padding:8px 10px}
+  .hs .v{font-size:14px}
+  .hd-grid{grid-template-columns:repeat(2,1fr)!important}
+  .hpager{gap:5px}
+  .hpager .pg-num{display:none}
+  .hpager button{padding:5px 9px}
+  .hpager .pg-in{width:52px}
+  .histdet{padding:10px}
   .pcells div{font-size:26px;padding:12px 0}
   .pprob{font-size:13.5px;line-height:1.65}
   .pmeta{font-size:12.5px;line-height:1.85;letter-spacing:.1px}
@@ -386,6 +431,22 @@ body{overflow-x:hidden}
   </div>
 
   <!-- 以下全部收起 -->
+  <details id="histCard">
+    <summary><span>历史开奖记录 <span class="lab sim">只读</span></span><span class="r">点开看全部历史，可翻页，点某期看数据 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="histtip" id="histTip">展开后开始加载历史开奖（只读文件，不动账本、不动预测）</div>
+      <div class="histstats" id="histStats" hidden></div>
+      <div class="tablewrap">
+        <table class="drawtbl histtbl">
+          <thead><tr><th>期号</th><th>时间</th><th>号码</th><th>组合</th><th>形态</th></tr></thead>
+          <tbody id="histBody"></tbody>
+        </table>
+      </div>
+      <div class="hpager" id="histPager" hidden></div>
+      <div class="histdet" id="histDet" hidden></div>
+    </div>
+  </details>
+
   <details>
     <summary><span>正式实盘成绩 <span class="lab real">真账</span></span><span class="r">只算已开奖 <i class="arw">▾</i></span></summary>
     <div class="dbody">
@@ -916,6 +977,176 @@ function tick() {
   }
   setTimeout(tick, 1000);
 }
+
+// ===== 历史开奖记录：纯只读展示（只读 data/history.csv，不写任何数据、不参与预测） =====
+let HIST = null, HIST_LOADING = false, HIST_PAGE = 1, HIST_PER = 20, HIST_SEL = -1, HIST_AGG = null;
+
+async function loadHist() {
+  if (HIST) return HIST;
+  if (HIST_LOADING) return null;
+  HIST_LOADING = true;
+  try {
+    const r = await fetch('./data/history.csv?t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(25000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const lines = (await r.text()).split(/\r?\n/);
+    const rows = [];
+    for (let i = 1; i < lines.length; i++) {
+      const ln = lines[i];
+      if (!ln) continue;
+      const p = ln.split(',');
+      if (p.length < 9) continue;
+      const qh = parseInt(p[0], 10);
+      const nums = p[3].split('+').map(Number);
+      if (!qh || nums.length !== 3 || nums.some(isNaN)) continue;
+      rows.push({ qh, date: p[1], time: p[2], nums, sum: parseInt(p[4], 10) || nums.reduce((a, b) => a + b, 0), cell: p[5], form: p[6], span: parseInt(p[7], 10), pos: p[8] || '', lh: p[9] || '' });
+    }
+    rows.sort((a, b) => b.qh - a.qh);
+    if (!rows.length) throw new Error('空文件');
+    HIST = rows;
+    HIST_AGG = aggHist(rows);
+    return rows;
+  } finally { HIST_LOADING = false; }
+}
+
+function aggHist(rows) {
+  const n = rows.length;
+  let big = 0, dan = 0;
+  const cells = { 大单: 0, 大双: 0, 小单: 0, 小双: 0 }, forms = {};
+  for (const d of rows) {
+    if (d.cell[0] === '大') big++;
+    if (d.cell[1] === '单') dan++;
+    if (cells[d.cell] !== undefined) cells[d.cell]++;
+    forms[d.form] = (forms[d.form] || 0) + 1;
+  }
+  return { n, big, dan, cells, forms };
+}
+
+function pc1(x, n) { return n ? (x / n * 100).toFixed(1) : '0.0'; }
+
+function renderHistStats() {
+  const a = HIST_AGG; if (!a) return;
+  const n = a.n, bigP = a.big / n * 100, danP = a.dan / n * 100;
+  const C = a.cells;
+  const topForm = Object.keys(a.forms).sort((x, y) => a.forms[y] - a.forms[x])[0] || '—';
+  $('histStats').hidden = false;
+  $('histStats').innerHTML =
+    '<div class="hs"><div class="k">历史总期数（只读）</div><div class="v">' + n.toLocaleString('en-US') + ' 期</div><div class="lg"><span>' + HIST[n - 1].qh + '</span><span>→</span><span>' + HIST[0].qh + '</span></div></div>' +
+    '<div class="hs"><div class="k">大 / 小</div><div class="v">' + bigP.toFixed(1) + '% <span style="font-size:11px;color:#93a3bd">/</span> ' + (100 - bigP).toFixed(1) + '%</div>' +
+      '<div class="bar"><i style="width:' + bigP + '%;background:#ff4d4f"></i><i style="width:' + (100 - bigP) + '%;background:#2f9bff"></i></div></div>' +
+    '<div class="hs"><div class="k">单 / 双</div><div class="v">' + danP.toFixed(1) + '% <span style="font-size:11px;color:#93a3bd">/</span> ' + (100 - danP).toFixed(1) + '%</div>' +
+      '<div class="bar"><i style="width:' + danP + '%;background:#ff4d4f"></i><i style="width:' + (100 - danP) + '%;background:#2f9bff"></i></div></div>' +
+    '<div class="hs"><div class="k">四格各占多少</div><div class="v" style="font-size:12.5px;line-height:1.7">' + ['大单', '大双', '小单', '小双'].map(k => k + ' ' + pc1(C[k], n) + '%').join('　') + '</div></div>' +
+    '<div class="hs"><div class="k">出现最多的形态</div><div class="v">' + topForm + '</div><div class="lg"><span>杂六 ' + pc1(a.forms['杂六'] || 0, n) + '%</span><span>对子 ' + pc1(a.forms['对子'] || 0, n) + '%</span><span>顺子 ' + pc1(a.forms['顺子'] || 0, n) + '%</span></div></div>';
+}
+
+function renderHist(page) {
+  if (!HIST) return;
+  const total = Math.max(1, Math.ceil(HIST.length / HIST_PER));
+  HIST_PAGE = Math.max(1, Math.min(page, total));
+  const rows = HIST.slice((HIST_PAGE - 1) * HIST_PER, HIST_PAGE * HIST_PER);
+  $('histBody').innerHTML = rows.map((d, k) => {
+    const i = (HIST_PAGE - 1) * HIST_PER + k;
+    return '<tr data-i="' + i + '"' + (i === HIST_SEL ? ' class="on"' : '') + '>' +
+      '<td class="qhc">' + d.qh + '</td>' +
+      '<td class="tm">' + d.time + '</td>' +
+      '<td class="nm">' + d.nums.join(' + ') + ' = <b>' + d.sum + '</b></td>' +
+      '<td><span class="minib ' + chipCls(d.cell[0]) + '">' + d.cell[0] + '</span><span class="minib ' + chipCls(d.cell[1]) + '">' + d.cell[1] + '</span></td>' +
+      '<td><span class="fm fm-' + d.form + '">' + d.form + '</span></td></tr>';
+  }).join('');
+  renderHistPager(total);
+}
+
+function renderHistPager(total) {
+  const p = HIST_PAGE, win = [];
+  for (let i = Math.max(1, p - 2); i <= Math.min(total, p + 2); i++) win.push(i);
+  $('histPager').hidden = false;
+  $('histPager').innerHTML =
+    '<button data-p="1"' + (p === 1 ? ' disabled' : '') + '>首页</button>' +
+    '<button data-p="' + (p - 1) + '"' + (p === 1 ? ' disabled' : '') + '>上一页</button>' +
+    win.map(i => '<button class="pg-num' + (i === p ? ' on' : '') + '" data-p="' + i + '">' + i + '</button>').join('') +
+    '<button data-p="' + (p + 1) + '"' + (p === total ? ' disabled' : '') + '>下一页</button>' +
+    '<button data-p="' + total + '"' + (p === total ? ' disabled' : '') + '>末页</button>' +
+    '<span class="pg-txt">第 ' + p + ' / ' + total + ' 页</span>' +
+    '<input class="pg-in" id="histJump" inputmode="numeric" placeholder="页码">';
+}
+
+function renderHistDetail(i) {
+  const d = HIST && HIST[i]; if (!d) return;
+  HIST_SEL = i;
+  $('histBody').querySelectorAll('tr[data-i]').forEach(tr => tr.classList.toggle('on', +tr.dataset.i === i));
+  const seg = HIST.slice(i, Math.min(i + 100, HIST.length));   // 这一期 + 往前 100 期（倒序数组里越往后越早）
+  const n = seg.length, c = { 大单: 0, 大双: 0, 小单: 0, 小双: 0 }, f = {};
+  let b = 0, o = 0;
+  for (const x of seg) {
+    if (c[x.cell] !== undefined) c[x.cell]++;
+    f[x.form] = (f[x.form] || 0) + 1;
+    if (x.cell[0] === '大') b++;
+    if (x.cell[1] === '单') o++;
+  }
+  const fTop = Object.keys(f).sort((x, y) => f[y] - f[x]).map(k => k + ' ' + f[k] + '/' + n).join('　');
+  const el = $('histDet');
+  el.hidden = false;
+  el.innerHTML =
+    '<div class="hd-t">第 ' + d.qh + ' 期　·　' + d.date + ' ' + d.time + '</div>' +
+    '<div class="hd-nums">' + d.nums.map(x => '<span class="hdnb">' + x + '</span>').join('<span class="hd-op">+</span>') +
+      '<span class="hd-op">=</span><span class="hdnb hds">' + d.sum + '</span>' +
+      '<span class="minib ' + chipCls(d.cell[0]) + '">' + d.cell[0] + '</span><span class="minib ' + chipCls(d.cell[1]) + '">' + d.cell[1] + '</span></div>' +
+    '<div class="hd-tags">形态 <b>' + d.form + '</b>　位置 ' + (d.pos || '—') + '　龙虎 ' + (d.lh || '—') + '　跨度 ' + d.span + '</div>' +
+    '<div class="hd-grid">' +
+      '<div class="hd-cell"><div class="k">和值</div><div class="v">' + d.sum + '</div></div>' +
+      '<div class="hd-cell"><div class="k">大小</div><div class="v">' + d.cell[0] + '</div></div>' +
+      '<div class="hd-cell"><div class="k">单双</div><div class="v">' + d.cell[1] + '</div></div>' +
+      '<div class="hd-cell"><div class="k">跨度</div><div class="v">' + d.span + '</div></div>' +
+    '</div>' +
+    '<div class="hd-sub">这一期往前 <b>' + n + '</b> 期的实际分布（只数发生过的事，不做预测）：<br>' +
+      '大 <b>' + b + '</b> / 小 <b>' + (n - b) + '</b>　·　单 <b>' + o + '</b> / 双 <b>' + (n - o) + '</b><br>' +
+      ['大单', '大双', '小单', '小双'].map(k => k + ' <b>' + c[k] + '</b>').join('　') + '<br>' +
+      '形态：' + fTop + '</div>';
+}
+
+function initHist() {
+  const card = $('histCard'), pg = $('histPager'), body = $('histBody');
+  if (!card || !pg || !body) return;
+  card.addEventListener('toggle', async () => {
+    if (!card.open || HIST) return;
+    const tip = $('histTip');
+    tip.classList.remove('err');
+    tip.hidden = false;
+    tip.textContent = '正在加载历史开奖…（只读文件，约 1.4 MB）';
+    try {
+      await loadHist();
+      tip.hidden = true;
+      renderHistStats();
+      renderHist(1);
+    } catch (e) {
+      tip.classList.add('err');
+      tip.textContent = '这次没拉下来（多半是网络抖了）：' + e.message + '。收起再展开就能重试。';
+    }
+  });
+  pg.addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]');
+    if (!b || b.disabled) return;
+    const p = parseInt(b.dataset.p, 10);
+    if (!p) return;
+    HIST_SEL = -1;
+    $('histDet').hidden = true;
+    renderHist(p);
+  });
+  pg.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !e.target.matches('#histJump')) return;
+    const v = parseInt(e.target.value, 10);
+    if (!v) return;
+    HIST_SEL = -1;
+    $('histDet').hidden = true;
+    renderHist(v);
+  });
+  body.addEventListener('click', e => {
+    const tr = e.target.closest('tr[data-i]');
+    if (!tr) return;
+    renderHistDetail(parseInt(tr.dataset.i, 10));
+  });
+}
+initHist();
 </script>
 </body>
 </html>
