@@ -3103,7 +3103,7 @@ body{
         <!-- 组合档：外站 double_group（一次报两注，中一个就算中） -->
         <div id="liveCombo" style="margin-top:14px;padding-top:14px;border-top:1px dashed rgba(79,217,140,.28)">
             <div style="display:flex;justify-content:space-between;align-items:center;color:#4FD98C;font-size:12px;letter-spacing:3px;margin-bottom:6px">
-                <span>组 合 玩 法 · 打 两 注</span>
+                <span>群 众 押 什 么 · 只 看 不 跟</span>
                 <span id="lcSub" style="font-size:11px;letter-spacing:0;color:#6f7c89">两格各买 1 注（共 2 注），开出任一个就算中</span>
             </div>
             <div id="lastCombo" style="display:none;font-size:12px;letter-spacing:0;color:#b9c3cd;margin:0 0 6px"></div>
@@ -13477,7 +13477,7 @@ function masKeepRead() {
                 var others = kRank.slice(1, 5).map(function (o) { return o + ' ' + ac[o] + '人'; }).join(' · ');
                 if (others) why += '<div style="color:#5d6773;font-size:12px">别家：' + others + '</div>';
                 why = cntLine + lockLine + why;
-                paint(inner, why, '玩法：跟人数最多的那一对 · 两格各买 1 注（共 2 注），开出任一个就算中 · 只在差 15 人以上才跟 · ' + formal.length + ' 人转正（连中5把以上）' + (dailDG ? ' · 4把实习' + (det.length - formal.length) + '人一起算（薄）' : ' · 4把实习' + (det.length - formal.length) + '人只看不投'));
+                paint(inner, why, '这只是一群算法在押什么，不是给你的答案。押什么看上最前面那行——押法本身才决定输赢 · ' + formal.length + ' 人转正（连中5把以上）' + (dailDG ? ' · 4把实习' + (det.length - formal.length) + '人一起算（薄）' : ' · 4把实习' + (det.length - formal.length) + '人只看不投'));
                 busy = false;
             }
             pump(); window.__dgStage = "pump" + top.length;
