@@ -3,12 +3,13 @@ const fs = require('fs');
 const path = require('path');
 const { normalizeRow, collect, CELLS, PAIRS } = require('./lib/core');
 const { Engine, pickPair, MODEL_NAMES, CI } = require('./lib/learn');
+const { selectAdaptive, priorFrom } = require('./lib/adapt');
 const { validate } = require('./validate');
 const { block, streaks, wilson } = require('./lib/stat');
 
 const ROOT = process.cwd();
 const DATA = path.join(ROOT, 'data');
-const MODEL_KEYS = ['hist', 'streak', 'reversal', 'cross', 'numform', 'multiwindow', 'transition', 'ensemble'];
+const MODEL_KEYS = ['hist', 'streak', 'reversal', 'cross', 'numform', 'multiwindow', 'transition', 'ensemble', 'adaptive'];
 
 function readJson(p, def) {
   try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch (e) { return def; }
@@ -75,11 +76,28 @@ function nowCST() {
   let created = false;
   if (quality.usable && !ledger.entries.some(e => e.qh === nextQh)) {
     const dists = engine.allDists(m);
-    const formal = pickPair(dists.ensemble);
+    // 模型权重：按最近 200 笔实盘表现给分（打平时给 0.5）
+    const settledForW = ledger.entries.filter(e => e.settled && e.models).slice(-200);
+    const wOf = k => {
+      const n = settledForW.length;
+      if (!n) return 1;
+      const h = settledForW.filter(e => e.models[k] && e.actual && e.models[k].cells.indexOf(e.actual.cell) >= 0).length;
+      const rate = (h + 5) / (n + 10);            // 收缩到 50%
+      return Math.max(0.05, Math.min(2, 0.5 + (rate - 0.5) * 3));
+    };
+    const wModels = Object.keys(dists).map(k => ({ dist: dists[k], w: wOf(k) }));
+    // 常年占比（用开奖前的全部历史，不掺未来）
+    const cellCounts = [0, 0, 0, 0];
+    for (let k = 0; k <= m; k++) cellCounts[CI[history[k].cell]]++;
+    const prior = priorFrom(cellCounts, m + 1);
+    const recentPicks = ledger.entries.filter(e => e.settled)
+      .sort((a, b) => b.qh - a.qh).slice(0, 4).map(e => e.cells.join('|'));
+    const formal = selectAdaptive(wModels, prior, dists.ensemble, recentPicks, { margin: 0.06 });
+
     const models = {};
     for (const k of MODEL_KEYS) {
-      const p = pickPair(dists[k]);
-      models[k] = { label: p.label, cells: p.cells, prob: Math.round(p.prob * 1000) / 1000 };
+      const p = k === 'adaptive' ? formal : pickPair(dists[k]);
+      models[k] = { label: p.label, cells: p.cells };
     }
     const f = engine.F[m];
     // 该判断在历史上出现过多少次
@@ -94,12 +112,21 @@ function nowCST() {
       createdAt: nowCST(),
       cells: formal.cells,
       label: formal.label,
-      prob: Math.round(formal.prob * 1000) / 1000,
+      prob: Math.round((dists.ensemble[CI[formal.cells[0]]] + dists.ensemble[CI[formal.cells[1]]]) * 1000) / 1000,
       cellProbs: { 大单: Math.round(formal.cellProbs.大单 * 1000) / 1000, 大双: Math.round(formal.cellProbs.大双 * 1000) / 1000, 小单: Math.round(formal.cellProbs.小单 * 1000) / 1000, 小双: Math.round(formal.cellProbs.小双 * 1000) / 1000 },
       models,
       shape: describeShape(f, history),
       sample,
-      modelVersion: 'v1-8model-ensemble',
+      basis: {
+        margin: formal.margin,
+        basePair: formal.baseKey.replace('|', '＋'),
+        baseScore: Math.round(formal.baseScore * 1000) / 1000,
+        topPair: formal.topKey.replace('|', '＋'),
+        topScore: Math.round(formal.topScore * 1000) / 1000,
+        shifted: formal.shifted,
+        excess: formal.cellProbs,
+      },
+      modelVersion: 'v2-adaptive',
       basedOnQh: lastQh,
       settled: false,
     });
@@ -193,7 +220,7 @@ function buildReport(ctx) {
     latest: { qh: last.qh, time: last.date + ' ' + last.time, nums: last.nums, sum: last.sum, cell: last.cell, form: last.form, span: last.span },
     next: next ? {
       qh: next.qh, cells: next.cells, label: next.label, prob: next.prob, cellProbs: next.cellProbs,
-      shape: next.shape, sample: next.sample, createdAt: next.createdAt, models: next.models, frozen: true,
+      shape: next.shape, sample: next.sample, createdAt: next.createdAt, models: next.models, basis: next.basis, frozen: true,
     } : null,
     settled: settledList.length,
     windows, streaks: st,
@@ -202,3 +229,4 @@ function buildReport(ctx) {
     pending: ledger.entries.filter(e => !e.settled).map(e => ({ qh: e.qh, label: e.label, createdAt: e.createdAt })),
   };
 }
+

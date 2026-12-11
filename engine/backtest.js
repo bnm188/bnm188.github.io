@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { collect, normalizeRow, CELLS, PAIRS } = require('./lib/core');
 const { Engine, pickPair, CI } = require('./lib/learn');
+const { selectAdaptive, priorFrom } = require('./lib/adapt');
 const { block } = require('./lib/stat');
 
 const WARM = Number(process.argv[2] || 2000);
@@ -16,20 +17,43 @@ const WARM = Number(process.argv[2] || 2000);
   const engine = new Engine(hist);
   const keys = ['hist', 'streak', 'reversal', 'cross', 'numform', 'multiwindow', 'transition', 'ensemble'];
   const res = {}; keys.forEach(k => res[k] = []);
+  res.adaptive = [];
   for (const p of PAIRS) res['fix_' + p.join('_')] = [];
 
+  const acc = {}; keys.forEach(k => acc[k] = []);      // 每个模型最近命中记录
+  const cellCounts = [0, 0, 0, 0];
+  const picks = [];                                     // 最近用过的组合（新的在前）
+  const usedPairs = {};
+
   for (let i = WARM; i < hist.length; i++) {
+    if (i > WARM) cellCounts[CI[hist[i - 1].cell]]++;   // 用 i 期之前的历史算常年占比
     engine.growTo(i - 2);
     const m = i - 1;
     const d = engine.allDists(m);
     const actual = hist[i].cell;
+
     for (const k of keys) {
       const pick = pickPair(d[k]);
       res[k].push({ hit: pick.cells.indexOf(actual) >= 0 });
     }
-    for (const p of PAIRS) {
-      res['fix_' + p.join('_')].push({ hit: p.indexOf(actual) >= 0 });
-    }
+    for (const p of PAIRS) res['fix_' + p.join('_')].push({ hit: p.indexOf(actual) >= 0 });
+
+    // 自适应：模型按近 200 期表现加权 + 只押"偏离常年"的两格
+    const prior = priorFrom(cellCounts, i - WARM > 0 ? i - WARM : 1);
+    const models = keys.map(k => {
+      const rec = acc[k].slice(-200);
+      const n = rec.length, h = rec.filter(Boolean).length;
+      const rate = (h + 10 * 0.5) / (n + 10);           // 收缩到 50%
+      const w = Math.max(0.05, Math.min(2, 0.5 + (rate - 0.5) * 3));
+      return { dist: d[k], w };
+    });
+    const sel = selectAdaptive(models, prior, d.ensemble, picks, { margin: 0.06 });
+    res.adaptive.push({ hit: sel.cells.indexOf(actual) >= 0 });
+    picks.unshift(sel.cells.join('|'));
+    if (picks.length > 5) picks.pop();
+    usedPairs[sel.cells.join('＋')] = (usedPairs[sel.cells.join('＋')] || 0) + 1;
+    for (const k of keys) acc[k].push(pickPair(d[k]).cells.indexOf(actual) >= 0);
+    if (acc[keys[0]].length > 400) for (const k of keys) acc[k].splice(0, 200);
   }
 
   const summary = {};
@@ -42,16 +66,21 @@ const WARM = Number(process.argv[2] || 2000);
       w300: block(list.slice(-300)).rate, w500: block(list.slice(-500)).rate,
     };
   }
+  const pairsUsed = Object.keys(usedPairs).sort((a, b) => usedPairs[b] - usedPairs[a])
+    .map(k => ({ label: k, n: usedPairs[k], share: Math.round(usedPairs[k] / res.adaptive.length * 1000) / 10 }));
   const out = {
     generatedAt: new Date(Date.now() + 8 * 3600 * 1000).toISOString().replace('T', ' ').slice(0, 19) + ' (UTC+8)',
     testedPeriods: [hist[WARM].qh, hist[hist.length - 1].qh],
-    testedCount: res.hist.length,
+    testedCount: res.adaptive.length,
     baseline: 0.53,
     summary,
+    adaptivePairs: pairsUsed,
   };
   fs.mkdirSync('data', { recursive: true });
   fs.writeFileSync(path.join('data', 'backtest.json'), JSON.stringify(out, null, 1));
   console.log('回放完成', out.testedCount, '期');
-  console.log('综合模型', summary.ensemble.rate, summary.ensemble.hit + '/' + summary.ensemble.n);
-  console.log('死押大双+小单', summary['fix_大双_小单'].rate);
+  console.log('自适应', summary.adaptive.rate, summary.adaptive.hit + '/' + summary.adaptive.n, '近300', summary.adaptive.w300);
+  console.log('综合', summary.ensemble.rate, '死押大双+小单', summary['fix_大双_小单'].rate);
+  console.log('自适应用到的组合分布', JSON.stringify(pairsUsed));
 })();
+

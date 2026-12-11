@@ -104,6 +104,7 @@ const MODEL_NAMES = {
   multiwindow: '多窗口融合模型',
   transition: '形态转换模型',
   ensemble: '动态双格综合模型',
+  adaptive: '形态自适应模型',
 };
 
 // 一个模型的状态：按 key 记 next-cell 计数
@@ -205,3 +206,4 @@ class Engine {
 }
 
 module.exports = { CI, buildFeatures, pickPair, Engine, MODEL_NAMES, KEYFNS, shrink };
+
