@@ -56,7 +56,8 @@ jobs:
             else
               echo "本轮采集失败，等下一轮"
             fi
-            sleep 60
+            sleep 30
           done
           echo "本轮盯盘结束，等下一次定时唤醒"
+
 
