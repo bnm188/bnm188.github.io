@@ -6,7 +6,8 @@ name: PC28 auto predict & settle
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    # 5 分钟一次，但错开整点：每小时 :02 :07 ... :57（整点是平台调度最高峰，容易被延后或丢掉）
+    - cron: "2-59/5 * * * *"
   workflow_dispatch:
 
 permissions:
