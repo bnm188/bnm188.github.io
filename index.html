@@ -268,14 +268,38 @@ async function j(name) {
 
 function chipCls(t) { return (t === '大' || t === '双') ? 'r' : 'b'; }
 
+// 直接问开奖源要数据（秒级，不等我们后台跑完）
+async function fetchLive() {
+  const r = await fetch('https://jnd28.pw/api/kj?limit=60&t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw new Error('live');
+  const j = await r.json();
+  const arr = (j.data || j || []).slice();
+  const rows = arr.map(x => {
+    const nums = String(x.pc28 || '').split('+').map(Number);
+    const sum = nums.reduce((a, b) => a + b, 0);
+    const big = sum >= 14, odd = sum % 2 === 1;
+    return {
+      qh: Number(x.qh), time: (x.date || '') + ' ' + (x.time || ''),
+      nums, sum, cell: (big ? '大' : '小') + (odd ? '单' : '双'),
+      form: x.xt || '', pos: x.bz || '', lh: x.lh || '',
+      span: Math.max(...nums) - Math.min(...nums),
+      extreme: sum <= 5 ? '极小' : (sum >= 22 ? '极大' : '')
+    };
+  }).filter(x => x.nums.length === 3 && !x.nums.some(n => isNaN(n)));
+  rows.sort((a, b) => b.qh - a.qh);
+  if (!rows.length) throw new Error('live empty');
+  return rows;
+}
+
 let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000, tickStarted = false; // 2.5 分钟一期
 
-let failStreak = 0, btCache = null;
+let failStreak = 0, btCache = null, liveOK = false;
 async function load() {
-  let rep = null, recent = null, bt = null;
+  let rep = null, recent = null, live = null;
   try { rep = await j('report.json'); } catch (e) { rep = null; }
-  try { recent = await j('draws_recent.json'); } catch (e) { recent = null; }
-  if (!rep) {
+  try { live = await fetchLive(); } catch (e) { live = null; }
+  if (!live) { try { recent = await j('draws_recent.json'); } catch (e) { recent = null; } }
+  if (!rep && !live) {
     failStreak++;
     $('stamp').textContent = '这轮没抓到数据（第 ' + failStreak + ' 次），30 秒后自动重试';
     return;
@@ -283,13 +307,18 @@ async function load() {
   failStreak = 0;
   if (!btCache) { try { btCache = await j('backtest.json'); } catch (e) { btCache = null; } }
 
-  $('stamp').textContent = '数据更新 ' + rep.generatedAt + '　· 每 30 秒自动刷新';
-  const q = rep.dataQuality || {};
-  $('qbadge').textContent = q.usable ? ('数据正常 · ' + q.total + ' 期') : '数据异常';
-  $('qbadge').className = 'badge ' + (q.usable ? 'good' : 'warn');
-  if (!q.usable) $('warnBox').innerHTML = '<div class="warnbar">数据校验没过，已暂停出新预测：' + ((q.issues || []).join('；')) + '</div>';
+  liveOK = !!live;
+  $('stamp').textContent = '开奖数据 ' + (live ? '直连源站·秒级' : '走后台') +
+    (rep ? '　成绩更新 ' + rep.generatedAt : '') + '　· 每 15 秒自动刷新';
+  if (rep) {
+    const q = rep.dataQuality || {};
+    $('qbadge').textContent = q.usable ? ('数据正常 · ' + q.total + ' 期') : '数据异常';
+    $('qbadge').className = 'badge ' + (q.usable ? 'good' : 'warn');
+    if (!q.usable) $('warnBox').innerHTML = '<div class="warnbar">数据校验没过，已暂停出新预测：' + ((q.issues || []).join('；')) + '</div>';
+  }
 
-  const L = rep.latest;
+  const L = live ? live[0] : rep.latest;
+  const list = live || ((recent && recent.list) || []);
   $('lastQh').textContent = '第 ' + L.qh + ' 期　' + L.time.slice(-8);
   const sum = L.nums.reduce((a, b) => a + b, 0);
   $('lastNums').innerHTML =
@@ -300,7 +329,7 @@ async function load() {
   $('lastMeta').textContent = '形态 ' + L.form + '　跨度 ' + L.span + '　组合 ' + L.cell;
 
   // 倒计时：间隔按最近几期真实间隔自动算（源站有时 2.5 分钟、有时 3.5 分钟）
-  const times = ((recent && recent.list) || []).slice(0, 6).map(d => new Date(String(d.time).replace(/-/g, '/')).getTime());
+  const times = list.slice(0, 6).map(d => new Date(String(d.time).replace(/-/g, '/')).getTime());
   const gaps = times.slice(1).map((t2, i) => times[i] - t2).filter(g => g > 30000 && g < 900000).sort((a, b) => a - b);
   if (gaps.length) CYCLE = gaps[Math.floor(gaps.length / 2)];
   const t = new Date(String(L.time).replace(/-/g, '/'));
@@ -311,10 +340,11 @@ async function load() {
   if (!tickStarted) { tickStarted = true; tick(); }
 
   // 预测
-  const N = rep.next;
+  const N = rep ? rep.next : null;
   if (N) {
     $('pcells').innerHTML = N.cells.map(c => '<div class="' + (c[1] === '单' ? 'o' : 'e') + '">' + c + '</div>').join('');
-    $('pprob').textContent = '模型概率估计 ' + pct0(N.prob) + '（模型打分，不是实测命中率）';
+    const drawn = !!(live && live[0] && live[0].qh >= N.qh);
+    $('pprob').textContent = (drawn ? '这一期已经开奖，等后台结算成绩' : ('模型概率估计 ' + pct0(N.prob) + '（模型打分，不是实测命中率）'));
     const s = N.shape || {};
     $('pmeta').textContent = '押第 ' + N.qh + ' 期 · 冻结于 ' + (N.createdAt || '—').slice(11, 19) +
       ' · 上期 ' + (s.lastCell || '—') + ' 连' + (s.streak || '—') + '把 · ' + (s.shapeName || '—') + ' · 相似样本 ' + (N.sample || 0) + ' 期';
@@ -328,7 +358,7 @@ async function load() {
   const posCls = p => p && p !== '中' && p !== '' && p !== '—' ? 'pos pos-edge' : 'pos pos-mid';
   const extCls = e => e === '极大' ? 'ext-max' : (e === '极小' ? 'ext-min' : 'mini');
   const lhCls = l => l ? ('lh lh-' + l) : 'mini';
-  $('drawBody').innerHTML = ((recent && recent.list) || []).slice(0, 30).map(d =>
+  $('drawBody').innerHTML = list.slice(0, 30).map(d =>
     '<tr><td class="qhc">' + d.qh + '</td><td class="mini tm">' + String(d.time).slice(-8) + '</td><td class="nm">' +
     d.nums.join(' + ') + ' = <b>' + d.sum + '</b></td><td>' +
     '<span class="minib ' + chipCls(d.cell[0]) + '">' + d.cell[0] + '</span> ' +
@@ -339,8 +369,8 @@ async function load() {
     '<td>' + (d.lh ? '<span class="' + lhCls(d.lh) + '">' + d.lh + '</span>' : '<span class="mini">—</span>') + '</td></tr>'
   ).join('');
 
-  // 展开区数据
-  const w = rep.windows;
+  // 展开区数据（成绩相关，需要后台数据）
+  const w = rep ? (rep.windows || {}) : {};
   const order = [['w20', '近 20 期'], ['w50', '近 50 期'], ['w100', '近 100 期'], ['w300', '近 300 期'], ['w500', '近 500 期'], ['all', '累计']];
   $('winGrid').innerHTML = order.map(([k, label]) => {
     const b = w[k] || { n: 0, hit: 0, rate: null };
@@ -348,29 +378,29 @@ async function load() {
       '</div><div class="n">' + b.hit + '/' + b.n + '　区间 ' + (b.ci ? pct0(b.ci[0]) + '~' + pct0(b.ci[1]) : '—') + '</div></div>';
   }).join('');
 
-  const st = rep.streaks || {};
+  const st = (rep && rep.streaks) || {};
   $('streakBox').innerHTML =
     '<div class="mini" style="line-height:2">当前连中 <b class="hit">' + (st.currentType === 'win' ? st.current : 0) + '</b> · 连挂 <b class="miss">' +
     (st.currentType === 'loss' ? st.current : 0) + '</b>　|　历史最大连中 <b class="hit">' + (st.maxWin || 0) +
-    '</b>　最大连挂 <b class="miss">' + (st.maxLoss || 0) + '</b>　|　已结算 ' + (rep.settled || 0) + ' 笔</div>';
-  if (!rep.settled) $('emptyNote').style.display = 'block';
+    '</b>　最大连挂 <b class="miss">' + (st.maxLoss || 0) + '</b>　|　已结算 ' + ((rep && rep.settled) || 0) + ' 笔</div>';
+  if (!(rep && rep.settled)) $('emptyNote').style.display = 'block';
 
-  $('pairBody').innerHTML = (rep.pairs || []).map(p =>
+  $('pairBody').innerHTML = ((rep && rep.pairs) || []).map(p =>
     '<tr><td>' + p.label + '</td><td class="num">' + p.picked + '</td><td class="num">' + p.hit +
     '</td><td class="num">' + pct(p.rate) + '</td><td class="num">' + (p.ci && p.picked ? pct0(p.ci[0]) + '~' + pct0(p.ci[1]) : '—') + '</td></tr>').join('');
-  $('pairNote').textContent = '长期底子：大双 ' + (rep.distPct ? rep.distPct.大双 : '—') + '% · 小单 ' + (rep.distPct ? rep.distPct.小单 : '—') +
-    '% · 小双 ' + (rep.distPct ? rep.distPct.小双 : '—') + '% · 大单 ' + (rep.distPct ? rep.distPct.大单 : '—') + '%';
+  $('pairNote').textContent = '长期底子：大双 ' + ((rep && rep.distPct) ? rep.distPct.大双 : '—') + '% · 小单 ' + ((rep && rep.distPct) ? rep.distPct.小单 : '—') +
+    '% · 小双 ' + ((rep && rep.distPct) ? rep.distPct.小双 : '—') + '% · 大单 ' + ((rep && rep.distPct) ? rep.distPct.大单 : '—') + '%';
 
-  $('modelBody').innerHTML = (rep.models || []).map(m =>
+  $('modelBody').innerHTML = ((rep && rep.models) || []).map(m =>
     '<tr><td>' + m.name + (m.n < 30 ? ' <span class="tag">样本少</span>' : '') + '</td><td class="num">' + m.n + '</td><td class="num">' + m.hit +
     '</td><td class="num">' + pct(m.rate) + '</td><td class="num">' + pct(m.last20) + '</td></tr>').join('');
 
-  $('shapeBody').innerHTML = (rep.shapes || []).map(s =>
+  $('shapeBody').innerHTML = ((rep && rep.shapes) || []).map(s =>
     '<tr><td>' + s.name + '</td><td class="num">' + s.n + '</td><td class="num">' + s.hit +
     '</td><td class="num">' + pct(s.rate) + '</td><td>' + (s.small ? '<span class="tag">样本少</span>' : '够') + '</td></tr>').join('')
     || '<tr><td colspan="5" class="mini">还没有结算数据</td></tr>';
 
-  $('ledgerBody').innerHTML = (rep.ledgerRecent || []).map(e => {
+  $('ledgerBody').innerHTML = ((rep && rep.ledgerRecent) || []).map(e => {
     const a = e.actual || {};
     return '<tr><td>' + e.qh + '</td><td>' + e.label + '</td><td>' +
       (a.nums ? a.nums.join('+') + '=' + a.sum + ' ' + a.cell : '—') + '</td><td>' +
@@ -393,7 +423,7 @@ async function load() {
 }
 
 load();
-setInterval(load, 30000);   // 每 30 秒自己抓一次新数据，页面不用手动刷
+setInterval(load, 15000);   // 每 15 秒抓一次：开奖直连源站，成绩走后台
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 
 function tick() {
@@ -421,6 +451,9 @@ function tick() {
 </script>
 </body>
 </html>
+
+
+
 
 
 
