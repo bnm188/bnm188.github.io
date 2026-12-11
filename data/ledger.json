@@ -108,7 +108,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 18:22:57 (UTC+8)",
-   "entryHash": "86abb68e52d9a0f7d9ef60a84e602c3c28d37a7a92d026431701dace542b453c"
+   "entryHash": "c8018b39a38ada9dc011fcd3e69c19fd68e306c7d9dc8b2227231eed93abbc7c"
   },
   {
    "qh": 3517287,
@@ -217,7 +217,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 18:41:19 (UTC+8)",
-   "entryHash": "e7e981d0554a188a588cd20b58fee445feed97bae0a6bde2e2c094856dce8996"
+   "entryHash": "c7dc6d705e3cc53b72077e0e2826a0cbe3d0ba7d7095182d5d664a086130d813"
   },
   {
    "qh": 3517292,
@@ -326,7 +326,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 18:48:16 (UTC+8)",
-   "entryHash": "ca522c35a7c0cf104a8ce36e08d751bbb357ef3578f4032deef950d129b2d9f6"
+   "entryHash": "63490beee42f51cc952a75f224864828e0c0a5be26d11c80cd51c8ee1ee21ea3"
   },
   {
    "qh": 3517294,
@@ -435,7 +435,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 18:50:48 (UTC+8)",
-   "entryHash": "b60045c15ceb2ad0c8f9c4199556233432bd65f7c9372e7c027027cd61c72ac3"
+   "entryHash": "cf5ba32eb6cac32bd09d4ff63e57922a719ab0ae5a1219a6ef128587c57fe886"
   },
   {
    "qh": 3517295,
@@ -544,7 +544,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 18:53:20 (UTC+8)",
-   "entryHash": "5df37f2636d10e360ffb589b7fc5f330c1e8a148e741849511d4f797354dbf2b"
+   "entryHash": "516ec23f75b190f00fd6f3c96abd8068b0768a020e436a846b7c311e30ad3964"
   },
   {
    "qh": 3517296,
@@ -653,7 +653,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 18:58:24 (UTC+8)",
-   "entryHash": "3994c25c0f1f2fc7a2f68bc78edf381a2f5b234157b67723fec78708f73db9eb"
+   "entryHash": "44a94c01a7151d87ac33862c55a85a0f86029d4a3d7b055dde1320fab87d84ed"
   },
   {
    "qh": 3517297,
@@ -762,7 +762,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 19:33:09 (UTC+8)",
-   "entryHash": "4dbc7220a83234c884bf12678f55643e4713bfe5e80d4ce937b553f32561e2b9"
+   "entryHash": "8d144d6616c2ea06151b5b1902e2034f7fc4ada54295b171e9c46a8431234333"
   },
   {
    "qh": 3517298,
@@ -871,7 +871,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 19:37:45 (UTC+8)",
-   "entryHash": "a72d673d57f6e461562f99d93daa00d23b1766fb93a2e92d147ba665c1a526d6"
+   "entryHash": "ba8aaf7afcfac0c5a06d694bc15a748739e66ace71acfc33d8fec628d21e8b03"
   },
   {
    "qh": 3517299,
@@ -980,7 +980,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 19:40:54 (UTC+8)",
-   "entryHash": "48f28183b979353d05674f3a92458e18ee7c7808719ee1b771b5a3d86aa91e1c"
+   "entryHash": "121b1ab06f5742c55a5827833bc7551e34cb4ddf3a37dc76f586a761925863f7"
   },
   {
    "qh": 3517300,
@@ -1089,7 +1089,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 19:45:58 (UTC+8)",
-   "entryHash": "9ec5c36c5a56f8a76aa85b47c3aaed7fc636f06e535fa8295504e9e072f5bf64"
+   "entryHash": "174e96a5f4c697ef073ecada10f7da4e20bfb19b03566e4b40cba8518b79475c"
   },
   {
    "qh": 3517301,
@@ -1198,7 +1198,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 19:48:30 (UTC+8)",
-   "entryHash": "3c5095752083c6e3610dbf9fc7b126a70630a935309d0ce9ece4aa2292c66b9c"
+   "entryHash": "9a67869638b3060c6ca574745372eda7cbdae80e09cd49ecf3df1f35b647f6ea"
   },
   {
    "qh": 3517302,
@@ -1307,7 +1307,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 19:51:32 (UTC+8)",
-   "entryHash": "aa9763f4a6c87b930c627b4e1d1dbea03d79368d8a0bca2f5a091d6ac1ccf6e6"
+   "entryHash": "4ce34ca839a7a2e68f6b9fed1f18866cd1a2b9042d0b8d8ee140fb63e1f25ed3"
   },
   {
    "qh": 3517303,
@@ -1416,7 +1416,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 19:54:57 (UTC+8)",
-   "entryHash": "ab8000d921278c0a8594ca4076ed13398f3f7695058a5dffc07fa3ae81d974b5"
+   "entryHash": "85d2b70e8009f7b6ac3cacd03e95b931562a8f514dc8f85a34284ed828f30483"
   },
   {
    "qh": 3517304,
@@ -1525,7 +1525,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 19:58:02 (UTC+8)",
-   "entryHash": "ef419f6cdf44592734010bc2bc859ac1214c06bd382f23750c5b47294f8c8dba"
+   "entryHash": "54c715364a023e64a506a93ed7f877b9ccaa16c988a7173421550f384db416ed"
   },
   {
    "qh": 3517305,
@@ -1634,7 +1634,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 20:01:05 (UTC+8)",
-   "entryHash": "3199baf3316c48cfbf478bdaac7730a09075e01091c9ba4e03f6c9e80d5f8aab"
+   "entryHash": "c4fc8125ba3d76ef33561e5df2c097be66062ab460e0bfb8dbdf2c7eee3dbbab"
   },
   {
    "qh": 3517306,
@@ -1743,7 +1743,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 20:05:14 (UTC+8)",
-   "entryHash": "762895c2438d531dda61bd27a99fae616ee7d5639117f68883e98e407263eec4"
+   "entryHash": "46066b78b067b7398793737b88097d8c5be1f58130593313b573c4849030afc3"
   },
   {
    "qh": 3517307,
@@ -1852,7 +1852,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 20:08:18 (UTC+8)",
-   "entryHash": "45deaab227010abdb3b30dbdbd44337372231f941315060e86bc016b9e023e27"
+   "entryHash": "032a9f849c55a59e3c0dfe665ed826aa0de076a4dcdeb6e933f8967ec9c7d7fb"
   },
   {
    "qh": 3517308,
@@ -1961,7 +1961,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 20:12:27 (UTC+8)",
-   "entryHash": "44e102c0a197f40a1a802652933d574796da3e881c3ab45f98e9bfd51eb4b577"
+   "entryHash": "9168953a70abc67219cdcf21d2ccabc633a850abd437aa18bf2600f2854a48bc"
   },
   {
    "qh": 3517309,
@@ -2070,7 +2070,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 20:15:08 (UTC+8)",
-   "entryHash": "dfeff1ac9244c3a134972602d8e5fe575f885104a7c8754c09f95004cdd9f4fe"
+   "entryHash": "3df1120395267fd8388ff8ef14a530be4e35438df48279360d54c61a3824a5cf"
   },
   {
    "qh": 3517310,
@@ -2179,7 +2179,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 20:18:51 (UTC+8)",
-   "entryHash": "27e7c84d62cc6e9f34efe6e419c28e35ff216e1a54daa8f8e32615a777bfa6b1"
+   "entryHash": "0ddbe958f43930e9eaa5ac7b002ce5d02c8786c236eef689d917444008b9da32"
   },
   {
    "qh": 3517311,
@@ -2288,7 +2288,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 20:22:34 (UTC+8)",
-   "entryHash": "b2dad9366135b2783608f0541521956effaa21e7652317c61465b6d8812d62a1"
+   "entryHash": "9f668c2d4271023811f682014edbf2929ab401e73bde837b163239f2d0442b84"
   },
   {
    "qh": 3517312,
@@ -2397,7 +2397,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 20:25:46 (UTC+8)",
-   "entryHash": "5c4c5f3e8a4a1adef2b8902295d00c3546aee695fed7fd993dba7bca8111d923"
+   "entryHash": "82dc6b668281392b27748d943d706cf473ee3f0db09184641d14ec1698d4b2c6"
   },
   {
    "qh": 3517313,
@@ -2506,7 +2506,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 20:29:30 (UTC+8)",
-   "entryHash": "ea9a0e0da425f7b4ca1e8a89780bf98424b8fc2462b86f8c79d3f739abe15cae"
+   "entryHash": "6b60f2424bdcf71580a784636f3ffe29e9c1073df03138656276e57296d67b06"
   },
   {
    "qh": 3517314,
@@ -2615,7 +2615,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 20:32:42 (UTC+8)",
-   "entryHash": "6107bbb7aace3f5e8012018a2719fd1fe4c8622861f7e388d6efdcbdcaa645c0"
+   "entryHash": "3fd11aaa9eb87c8d7dab04c4a760e416a181bdca0cc64d25cd204259afd9aa39"
   },
   {
    "qh": 3517315,
@@ -2724,7 +2724,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 20:36:25 (UTC+8)",
-   "entryHash": "6cd9fe138a17f8b10f8eb7db96bc538f1fc116fcc7b5e08b06404b42acc9f8dc"
+   "entryHash": "968641b643c7b6bb4ed972a97abdf17f57a882bc25ee363e49228d06218822f3"
   },
   {
    "qh": 3517316,
@@ -2833,7 +2833,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 20:39:39 (UTC+8)",
-   "entryHash": "93a387d5486798f1725ce8656ad8c725a62790d6eafb4912ef8ed353f5a04bf7"
+   "entryHash": "4fbf3497b1081047ac46ecde7d308bd61f65d31d9a37b382c12f759f72c20f29"
   },
   {
    "qh": 3517317,
@@ -2942,7 +2942,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 20:43:32 (UTC+8)",
-   "entryHash": "768718ffd226be0d6735b7f9eb321490795a9644041cdf49bde4717bec522ef1"
+   "entryHash": "a193fae11704b6b3d7e972966ffd16f233d979d4899ef8701a8d4b8812122c0b"
   },
   {
    "qh": 3517318,
@@ -3064,7 +3064,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 20:46:58 (UTC+8)",
-   "entryHash": "2476aedd49eb2460aff88ae10b7530a800a2f83d48867d51314b0b7a0317d4d8"
+   "entryHash": "0faf0b543aa0d1b0b616e7d691ae4cc9be0f011dd081f9265beaa9ca98e349db"
   },
   {
    "qh": 3517319,
@@ -3186,7 +3186,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 20:50:11 (UTC+8)",
-   "entryHash": "6fdf3224def463ee2dce67ebefcf47e9fc7c12b8bbc2674d7ea6ef1d0ced01fc"
+   "entryHash": "5b4d25b5346a263aefa1504d8e3c425f9e87a2534ec6855116ac665b58b334dc"
   },
   {
    "qh": 3517320,
@@ -3308,7 +3308,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 20:53:46 (UTC+8)",
-   "entryHash": "7365a5057e681b4cf4aa61f264d47ad12e485f5d08c2c13e6aa6bdd84d2b00d7"
+   "entryHash": "b5bb064794daff1ef9492ed7911a44f97c6ed851ee52a98cb3be9d366bba89f3"
   },
   {
    "qh": 3517321,
@@ -3430,7 +3430,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 20:57:20 (UTC+8)",
-   "entryHash": "ba27544abc40f4c88a60d7643afab32dcacd5d83a556fa7c950284e32e5228ae"
+   "entryHash": "7478527da9d89455fff7433d78c7672f76a9cc9269cb21a5b3d36c0ded98f824"
   },
   {
    "qh": 3517322,
@@ -3552,7 +3552,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:00:55 (UTC+8)",
-   "entryHash": "6cef0f6d65e0a63b22ab28d0fc5c494844a951fb6bc3fadf126ae8ed10ee3e4b"
+   "entryHash": "81e23591e5be10a37c12e0c0ec55bd77a6723c8ffed51ad4f684396564c50e48"
   },
   {
    "qh": 3517323,
@@ -3674,7 +3674,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:04:30 (UTC+8)",
-   "entryHash": "c4a2f4347c70e32f44edc23c89fac3d6f9ea51c8f78c9155495be1cb24481363"
+   "entryHash": "044aced4f4919f901e6159b1e0715e4a4b172c1ad6a46bb8f20f32e14b8d13f3"
   },
   {
    "qh": 3517324,
@@ -3796,7 +3796,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:08:03 (UTC+8)",
-   "entryHash": "bd94f0a7a24c8f50b3cff2b962106b0e917abba590594460600b1b25c2b0accd"
+   "entryHash": "9edcbca394a1998fcdc6cc36f910d30c520cc65dda50562f0725346bf5cea56c"
   },
   {
    "qh": 3517325,
@@ -3918,7 +3918,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 21:11:07 (UTC+8)",
-   "entryHash": "c6c8b236917c65722f6656bedf1ed9770a50e70e8c12a2b6a6f75ab064589541"
+   "entryHash": "277aff6baed1d508328a7bb735f6a40e27a1d71ed74cc996ad4441c12cb77ec6"
   },
   {
    "qh": 3517326,
@@ -4040,7 +4040,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:14:41 (UTC+8)",
-   "entryHash": "9b407d0a4ed905b6d298077a00888f4c36baf4bcb0b03ecf865be3f954c78042"
+   "entryHash": "ca3124fd6b427b98f3300e15c25c55fc8602969a081df7cba9628973b0365467"
   },
   {
    "qh": 3517327,
@@ -4162,7 +4162,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 21:18:11 (UTC+8)",
-   "entryHash": "4d29a2e9f9db113be79c995da52a7aa09f087ca77b31fc4e4c3806f80f644e3d"
+   "entryHash": "b329c9409634a7073ef23838fc5c4cbad16292d71db1eaf676884ec80910d44f"
   },
   {
    "qh": 3517328,
@@ -4295,7 +4295,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:21:48 (UTC+8)",
-   "entryHash": "92ef3665fdae01358468d9a3f781dd4c4970f6dc0f92362bdf8b527708c1e3f7"
+   "entryHash": "bacf023f7fced9a2b04681886da4b7d18ec4d2fd5b73a76ee03352b887fc7548"
   },
   {
    "qh": 3517329,
@@ -4428,7 +4428,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:25:23 (UTC+8)",
-   "entryHash": "785226c87ec5c6c616e6ffb3217d4c3f358b31ed5bad7b4d1c67a59f38e23f9e"
+   "entryHash": "10790ae1af7ee9bd3c35d1d7b8b46ba5524f6b9303fb62f35a6ef869c41d9c30"
   },
   {
    "qh": 3517330,
@@ -4561,7 +4561,7 @@
    },
    "hit": false,
    "settledAt": "2026-12-11 21:28:59 (UTC+8)",
-   "entryHash": "756c7cb78a14155126bce39cb8bd8056c55f0e015d27b10c47193b0987a51f22"
+   "entryHash": "5c1f0b461e8d566f377b9220f09455a4e1aadabd392dbe9fed8e701f361f4b34"
   },
   {
    "qh": 3517331,
@@ -4694,7 +4694,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:32:04 (UTC+8)",
-   "entryHash": "c2be28cd7e58a52568dfee1969a815e7a200449debc38c28c5dcad595a374f28"
+   "entryHash": "04dac879436655f951fa63c6deefcb6db13db7159d9a55586e22e000fc6307d0"
   },
   {
    "qh": 3517332,
@@ -4827,7 +4827,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:35:39 (UTC+8)",
-   "entryHash": "678d60f251526f2926fad1c9b5dc98f0e3b59864f97fa8b5eaa3717ec7059f15"
+   "entryHash": "4b12e0ace835dea046e752d970da5c7e50d786df3f207c79c0829f1255f73e5e"
   },
   {
    "qh": 3517333,
@@ -4960,7 +4960,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:39:14 (UTC+8)",
-   "entryHash": "726914c2f75bc451194cb0b93e76a6778954d3de9b79f079af0195c51a1b3901"
+   "entryHash": "8cb3507a5c8d47b93202c1c02234ab52cb7feb0f0fcc7cc0746957bfbefdab70"
   },
   {
    "qh": 3517334,
@@ -5093,7 +5093,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:42:50 (UTC+8)",
-   "entryHash": "9122799a66a10b4930710b2754bec60d374c3de084170a0ed61f7174803948e6"
+   "entryHash": "107416cc5b5a07dfe6246abddbb46fe01e5b3277723ef7f590507e074c00545e"
   },
   {
    "qh": 3517335,
@@ -5226,7 +5226,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:46:56 (UTC+8)",
-   "entryHash": "ec27dd7fb9a412c356f9fbb0f42720183d88086ec7cf67a49157791ccde7db50"
+   "entryHash": "0968fc4cff300cb5f0c6355a26f1bffc321f7e8c015ab0b8859fe91e4a4730ea"
   },
   {
    "qh": 3517336,
@@ -5359,7 +5359,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:50:02 (UTC+8)",
-   "entryHash": "9dfb42175968e37e1217038e3cf2a8e388c3f195d2fcad52eb88fb3f4ef93566"
+   "entryHash": "c8ece6990dcd307959f7c5990f1b4d012bec4f27ee7f0be1de6a6cf66e819a01"
   },
   {
    "qh": 3517337,
@@ -5492,7 +5492,7 @@
    },
    "hit": true,
    "settledAt": "2026-12-11 21:53:08 (UTC+8)",
-   "entryHash": "8f8a49c8fc74d9d38e9ac955d10b28b88e4a8511fac1277fee694c418b36c63f"
+   "entryHash": "d149b7903d6278b6053037a558e3d3362c528ec86d38f754d3c5c82333de2e92"
   },
   {
    "qh": 3517338,
@@ -5614,7 +5614,7 @@
    "modelVersion": "v3-cold",
    "basedOnQh": 3517337,
    "settled": true,
-   "entryHash": "a3741e4f4d88c857e580e5a941ef069bfc706f63ab0125c5858d82e1b99b258d",
+   "entryHash": "6f4f13d2e68f8f9d9417a8a221733bf62771e6b8b3390d777c6cc5927f1fe5ef",
    "actual": {
     "nums": [
      2,
@@ -5752,7 +5752,7 @@
    },
    "basedOnQh": 3517338,
    "settled": true,
-   "entryHash": "51019a44fc54fc46c113bf96fe8b5be67012fac723f29a7ff8031b707b8f8c1e",
+   "entryHash": "7972123994d74421e6666fb15ae431a1dde4e7a490b6bf9206e200dd7a9cd1b2",
    "actual": {
     "nums": [
      1,
@@ -5890,7 +5890,7 @@
    },
    "basedOnQh": 3517339,
    "settled": true,
-   "entryHash": "de1a23845002b9884f7bcef5c7455f72a48b6e4db811c785a99e1af7a13ca82b",
+   "entryHash": "fa208d0d62805f37c32b1dfba7aed3e41697a1b362ebf7d22d04a9473f71eb76",
    "actual": {
     "nums": [
      1,
@@ -6028,7 +6028,7 @@
    },
    "basedOnQh": 3517340,
    "settled": true,
-   "entryHash": "70cf88d418db380b10f407c5ccba3b7d4baa75e0c1d76d3ea4c611efad832987",
+   "entryHash": "f8e8c24f304ea4f8e5a1dbd3a8a8c262674ccb1ea5c291a82d1e5258e9614b81",
    "actual": {
     "nums": [
      2,
@@ -6166,7 +6166,7 @@
    },
    "basedOnQh": 3517341,
    "settled": true,
-   "entryHash": "321899b18fa7a91ad466a2f639afa1b5dd95f6a8febc5a994584acd59ac89595",
+   "entryHash": "f0c7008fc97d6bad2c4f5a931d43afac0d2b0dc7ad53cccd6102ba953e547808",
    "actual": {
     "nums": [
      1,
@@ -6304,7 +6304,7 @@
    },
    "basedOnQh": 3517342,
    "settled": true,
-   "entryHash": "d1e930e4f3a71b58b8b9b0c9a248907dc42b154798a02c6342a3674230e7f9f2",
+   "entryHash": "4317417db1eb275b6dc539f8aa7acb1419ab1aec036120317792c79e29cb93ff",
    "actual": {
     "nums": [
      4,
@@ -6442,7 +6442,7 @@
    },
    "basedOnQh": 3517343,
    "settled": true,
-   "entryHash": "87b4e93fb812e5eeaa1665d510f52659e9676f06f0f487dd86511934ec7a8b9d",
+   "entryHash": "3e43f2136ffe9f72ac415da2863978aa7a0d898344cdaf20f3b5201a02fe60d9",
    "actual": {
     "nums": [
      9,
@@ -6579,8 +6579,147 @@
     "sha256": "ca6f2de298aebb1b99ea8c916bea74a8c4e24a67ab9daeee2b55d9ec76a0b68b"
    },
    "basedOnQh": 3517344,
+   "settled": true,
+   "entryHash": "ae545d4fe7d573f0a66cf8d0218c4d8db0decb19eed55b64ac32581ab96df3b1",
+   "actual": {
+    "nums": [
+     3,
+     0,
+     4
+    ],
+    "sum": 7,
+    "cell": "小单"
+   },
+   "hit": true,
+   "settledAt": "2026-12-11 22:27:36 (UTC+8)"
+  },
+  {
+   "qh": 3517347,
+   "createdAt": "2026-12-11 22:27:36 (UTC+8)",
+   "cells": [
+    "小单",
+    "小双"
+   ],
+   "label": "小单＋小双",
+   "prob": 0.506,
+   "cellProbs": {
+    "大单": 0.236,
+    "大双": 0.259,
+    "小单": 0.265,
+    "小双": 0.241
+   },
+   "models": {
+    "hist": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "streak": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "reversal": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "cross": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "numform": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "multiwindow": {
+     "label": "小双＋大单",
+     "cells": [
+      "小双",
+      "大单"
+     ]
+    },
+    "transition": {
+     "label": "大双＋小单",
+     "cells": [
+      "大双",
+      "小单"
+     ]
+    },
+    "ensemble": {
+     "label": "小单＋大双",
+     "cells": [
+      "小单",
+      "大双"
+     ]
+    },
+    "adaptive": {
+     "label": "大单＋小双",
+     "cells": [
+      "大单",
+      "小双"
+     ]
+    }
+   },
+   "shape": {
+    "lastCell": "大双",
+    "streak": 1,
+    "streakCap": 1,
+    "shapeCat": "reverse",
+    "shapeName": "对角反转",
+    "alt": 2,
+    "form": "杂六",
+    "band": "S20",
+    "sum": 18
+   },
+   "sample": 3944,
+   "basis": {
+    "basePair": "大双＋小单",
+    "baseScore": 0.524,
+    "shifted": true,
+    "kickedCold": "大双",
+    "cold": {
+     "cell": "大双",
+     "z": 2,
+     "n": 18,
+     "W": 100,
+     "share": 0.18
+    },
+    "probPair": {
+     "大单": 0.236,
+     "大双": 0.259,
+     "小单": 0.265,
+     "小双": 0.241
+    },
+    "excess": {
+     "大单": 0.23552436395621926,
+     "大双": 0.2586313757659332,
+     "小单": 0.2649109777622358,
+     "小双": 0.2409332825156117
+    }
+   },
+   "modelVersion": "v3-cold",
+   "dataVersion": {
+    "toQh": 3517346,
+    "count": 20000,
+    "sha256": "9ddef22dfd91be66c0d9e981107d6f615ef6c8449be3d96ee7550dd93dade145"
+   },
+   "basedOnQh": 3517346,
    "settled": false,
-   "entryHash": "9cfc2ff4318681cbfd55cd8d3d35644dbec46aeb1928af7abfd3c2d53b69d92e"
+   "entryHash": "99638ad93f89c3cf2c285449bf5f5023953843c27ab0ba1f6e32f24c4326c4c3"
   }
- ]
+ ],
+ "chainVersion": 2
 }
