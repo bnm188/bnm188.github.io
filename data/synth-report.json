@@ -1,12 +1,12 @@
 {
- "updatedAt": "2026-12-12 22:49:21 (UTC+8)",
+ "updatedAt": "2026-12-12 22:50:21 (UTC+8)",
  "version": "synth-v1",
  "mode": "live",
- "targetQh": 3517755,
+ "targetQh": 3517756,
  "partial": false,
  "latestQh": 3517755,
  "current": {
-  "qh": 3517755,
+  "qh": 3517756,
   "watch": false,
   "kind": "dual",
   "cells": [
@@ -16,37 +16,29 @@
   "prob": 53.2,
   "conf": 53.2,
   "reason": "综合双格：前两格合计 53.2%",
-  "frozenAt": "2026-12-12 22:47:21 (UTC+8)",
-  "generatedAt": "2026-12-12 22:47:21 (UTC+8)",
-  "settled": true,
-  "hit": false,
-  "actual": {
-   "cell": "大单",
-   "nums": [
-    8,
-    4,
-    3
-   ],
-   "sum": 15
-  },
+  "frozenAt": "2026-12-12 22:50:21 (UTC+8)",
+  "generatedAt": "2026-12-12 22:50:21 (UTC+8)",
+  "settled": false,
+  "hit": null,
+  "actual": null,
   "inputs": {
    "A": {
-    "qh": 3517755,
+    "qh": 3517756,
     "signal": "dual",
     "picks": [
      "大双",
      "小单"
     ],
-    "conf": 54.7
+    "conf": 54.4
    },
    "B": {
-    "qh": 3517755,
+    "qh": 3517756,
     "signal": "watch",
     "picks": [],
     "conf": 0
    },
    "C": {
-    "qh": 3517755,
+    "qh": 3517756,
     "signal": "dual",
     "picks": [
      "大双",
@@ -55,14 +47,14 @@
     "conf": 55
    },
    "D": {
-    "qh": 3517755,
+    "qh": 3517756,
     "signal": "watch",
     "picks": [],
     "conf": 0
    }
   },
   "weights": {
-   "A": 0.583,
+   "A": 0.58,
    "B": 0,
    "C": 0.58,
    "D": 0
@@ -76,18 +68,18 @@
    "小单": 26.6,
    "小双": 0
   },
-  "effectiveWeight": 0.757,
+  "effectiveWeight": 0.754,
   "legacy": {
-   "qh": 3517755,
+   "qh": 3517756,
    "cells": [
     "大双",
     "小单"
    ],
-   "prob": 0.551
+   "prob": 0.547
   }
  },
  "stats": {
-  "entries": 12,
+  "entries": 13,
   "settled": 12,
   "hit": 5,
   "rate": 41.7,
@@ -249,6 +241,19 @@
    "hit": false,
    "actual": "大单",
    "frozenAt": "2026-12-12 22:47:21 (UTC+8)",
+   "version": "synth-v1"
+  },
+  {
+   "qh": 3517756,
+   "watch": false,
+   "cells": [
+    "大双",
+    "小单"
+   ],
+   "prob": 53.2,
+   "hit": null,
+   "actual": null,
+   "frozenAt": "2026-12-12 22:50:21 (UTC+8)",
    "version": "synth-v1"
   }
  ]
