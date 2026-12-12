@@ -1,18 +1,13 @@
 {
- "checkedAt": "2026-12-12 18:08:06 (UTC+8)",
- "lastOkAt": "2026-12-12 18:08:06 (UTC+8)",
- "lastOkQh": 3517684,
+ "checkedAt": "2026-12-12 18:12:06 (UTC+8)",
+ "lastOkAt": "2026-12-12 18:12:06 (UTC+8)",
+ "lastOkQh": 3517685,
  "stale": false,
  "ok": true,
  "stage": "ok",
  "reason": "",
  "source": "jnd28",
- "dataToQh": 3517684,
+ "dataToQh": 3517685,
  "count": 20000,
- "sha256": "130c0bce59494ab8b4b73f0449d3e172474f4e7cc43c38ee97674ee620178694",
- "pushOk": true,
- "pushFailAt": null,
- "pushTries": 0,
- "noNewRounds": 0,
- "alertUpdatedAt": "2026-12-12 18:11:03 (UTC+8)"
+ "sha256": "a573d0cc2ba3c964db98fa43eb451804ffdef00f15c540b71bae7e2ba6740b09"
 }
