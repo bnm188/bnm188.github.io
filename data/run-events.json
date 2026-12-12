@@ -1,0 +1,35 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-12 12:15:12 (UTC+8)",
+ "events": [
+  {
+   "start": "2026-12-12 12:15:00",
+   "end": "2026-12-12 12:15:12",
+   "skip": false,
+   "source": "jnd28",
+   "fetched": 20000,
+   "qualityOk": true,
+   "qualityUsable": true,
+   "issues": [],
+   "dup": 0,
+   "dupConflict": 0,
+   "gapCount": 0,
+   "dataFrom": 3497584,
+   "dataTo": 3517583,
+   "apiLatest": 3517583,
+   "localPrev": 3517582,
+   "reportQh": 3517583,
+   "predicted": 3517584,
+   "predictedQh": 3517584,
+   "settled": 248,
+   "ledgerN": 249,
+   "lastLedgerQh": 3517584,
+   "chainOk": true,
+   "rc": 0,
+   "commitRc": 0,
+   "pushRc": 0,
+   "pushTries": 1,
+   "reason": ""
+  }
+ ]
+}
