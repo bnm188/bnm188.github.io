@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12 22:08:07 (UTC+8)",
+ "updatedAt": "2026-12-12 22:10:11 (UTC+8)",
  "pushFail": {
   "active": false,
   "at": null,
@@ -8,10 +8,10 @@
  },
  "noNew": {
   "active": false,
-  "count": 0,
-  "from": null,
-  "to": null,
-  "reason": ""
+  "count": 1,
+  "from": 3517743,
+  "to": 3517742,
+  "reason": "未生成新预测：已有预测，冻结未改"
  },
  "stale": {
   "active": false,
@@ -19,7 +19,7 @@
   "note": ""
  },
  "lastEvent": {
-  "at": "2026-12-12 22:08:07",
+  "at": "2026-12-12 22:10:11",
   "skip": true,
   "reason": "api=local（还没开新期）",
   "predictedQh": null,
