@@ -1,32 +1,32 @@
 {
- "at": "2026-12-12 23:20:09 (UTC+8)",
- "series": 20370,
+ "at": "2026-12-12 23:24:08 (UTC+8)",
+ "series": 20372,
  "from": 3497394,
- "to": 3517763,
+ "to": 3517765,
  "engines": {
   "A": {
-   "settled": 126,
-   "acted": 122,
+   "settled": 127,
+   "acted": 123,
    "newRecords": 0,
-   "lastQh": 3517763
+   "lastQh": 3517764
   },
   "B": {
-   "settled": 126,
+   "settled": 127,
    "acted": 0,
    "newRecords": 0,
-   "lastQh": 3517763
+   "lastQh": 3517764
   },
   "C": {
-   "settled": 126,
-   "acted": 126,
+   "settled": 127,
+   "acted": 127,
    "newRecords": 0,
-   "lastQh": 3517763
+   "lastQh": 3517764
   },
   "D": {
-   "settled": 126,
+   "settled": 127,
    "acted": 0,
    "newRecords": 0,
-   "lastQh": 3517763
+   "lastQh": 3517764
   }
  },
  "candidates": {
@@ -37,13 +37,13 @@
  },
  "shadow": {
   "control": "大双+小单",
-  "entries": 20369,
-  "hits": 10894,
+  "entries": 20371,
+  "hits": 10895,
   "rate": 53.48,
-  "newEntries": 0
+  "newEntries": 1
  },
  "market": {
-  "n": 20370,
+  "n": 20372,
   "controlRate": 53.48
  }
 }
