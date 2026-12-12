@@ -148,16 +148,18 @@ td.num{text-align:right}
 .lh-虎{background:#2f9bff;color:#fff}
 .lh-合{background:#a56cff;color:#fff}
 .hit{color:var(--green);font-weight:700}
-/* 跟投记录条：绿=对 红=错 灰=待开 */
-.hstrip{margin-top:12px;padding-top:11px;border-top:1px dashed #243149;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+/* 跟投记录条：绿=对 红=错 灰=待开，默认收起 */
+.hstrip{margin-top:12px;padding-top:11px;border-top:1px dashed #243149}
+.hstrip details{margin:0;background:transparent;border:0;border-radius:0;overflow:visible}
+.hstrip details>summary{padding:0;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:#cfd9ea}
 .hstrip .hsl{font-size:12.5px;color:#cfd9ea;white-space:nowrap}
 .hstrip .hsl em{font-style:normal;color:#8fa3c0;font-size:11.5px;margin-left:5px}
-.hstrip .hsq{flex:1 1 240px;min-width:0;display:flex;flex-wrap:wrap;gap:4px}
+.hstrip .hsq{padding-top:9px;display:flex;flex-wrap:wrap;gap:4px}
 .hdot{width:14px;height:14px;border-radius:4px;flex:0 0 auto}
 .hdot.ok{background:#17914c;border:1px solid #2fbf72}
 .hdot.bad{background:#a12a30;border:1px solid #e25057}
 .hdot.pd{background:#26313f;border:1px solid #3b4a63}
-.hstrip .hst{font-size:12.5px;color:#cfd9ea;white-space:nowrap}
+.hstrip .hst{font-size:12.5px;color:#cfd9ea;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .hstrip .hst .ok{color:var(--green);font-weight:700}
 .hstrip .hst .bad{color:#ff6b6b;font-weight:700}
 .miss{color:var(--red);font-weight:700}
@@ -334,8 +336,7 @@ body{overflow-x:hidden}
 }
 @media (max-width:640px){
   body{font-size:15px;line-height:1.7}
-  .hstrip{gap:6px 8px}
-  .hstrip .hsq{gap:3px}
+  .hstrip details>.hsq{gap:3px}
   .hdot{width:12px;height:12px;border-radius:3px}
   .wrap{padding:10px 10px 36px}
   h1{font-size:17.5px;letter-spacing:.2px}
@@ -950,6 +951,7 @@ function labelizeTables() {
   });
 }
 function zCls(z) { return Math.abs(z) >= 1.96 ? 'style="color:#ff9b9b;font-weight:600"' : ''; }
+let hitSig = '';
 function renderHitStrip(rep) {
   const box = $('hitStrip'); if (!box) return;
   const all = ((rep && rep.ledgerRecent) || []).slice();
@@ -957,19 +959,26 @@ function renderHitStrip(rep) {
   all.sort((a, b) => (a.qh || 0) - (b.qh || 0));
   const N = window.innerWidth < 560 ? 20 : 30;
   const rs = all.slice(-N);
+  const win = rs.filter(e => e.hit === true).length;
+  const loss = rs.filter(e => e.hit === false).length;
+  const done = win + loss;
+  const rate = done ? (win / done * 100) : null;
+  const sig = rs.map(e => e.qh + ':' + (e.hit === true ? 1 : (e.hit === false ? 0 : -1))).join(',') + '#' + N;
+  if (sig === hitSig && !box.hidden) return;   // 数据没变就不重绘，保住用户展开的状态
+  const oldD = box.querySelector('details');
+  const wasOpen = !!(oldD && oldD.open);
+  hitSig = sig;
   const dots = rs.map(e => {
     const cls = e.hit === true ? 'ok' : (e.hit === false ? 'bad' : 'pd');
     const cell = (e.actual && e.actual.cell) ? e.actual.cell : '待开';
     const t = e.qh + ' 押' + e.label + ' 开' + cell + ' ' + (e.hit === true ? '中' : (e.hit === false ? '错' : '待开'));
     return '<span class="hdot ' + cls + '" title="' + t + '"></span>';
   }).join('');
-  const win = rs.filter(e => e.hit === true).length;
-  const loss = rs.filter(e => e.hit === false).length;
-  const done = win + loss;
-  const rate = done ? (win / done * 100) : null;
-  box.innerHTML = '<div class="hsl">跟投记录<em>最近 ' + rs.length + ' 期 · 绿对 红错</em></div>' +
-    '<div class="hsq">' + dots + '</div>' +
-    '<div class="hst">' + (done ? ('<span class="ok">中 ' + win + '</span> / <span class="bad">错 ' + loss + '</span> · 命中 ' + rate.toFixed(1) + '%') : '<span class="mini">还没有结算</span>') + '</div>';
+  box.innerHTML = '<details' + (wasOpen ? ' open' : '') + '><summary>' +
+    '<span class="hsl">跟投记录<em>最近 ' + rs.length + ' 期 · 绿对 红错</em></span>' +
+    '<span class="hst">' + (done ? ('<span class="ok">中 ' + win + '</span> / <span class="bad">错 ' + loss + '</span> · 命中 ' + rate.toFixed(1) + '%') : '<span class="mini">还没有结算</span>') +
+    '<i class="foldtxt"></i><i class="arw">▾</i></span></summary>' +
+    '<div class="hsq">' + dots + '</div></details>';
   box.hidden = false;
 }
 
