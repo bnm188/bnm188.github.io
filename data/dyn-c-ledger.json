@@ -2,8 +2,8 @@
  "meta": {
   "engine": "C",
   "version": "C-dyn-v1",
-  "updatedAt": "2026-12-12 16:16:01 (UTC+8)",
-  "entries": 15,
+  "updatedAt": "2026-12-12 16:20:01 (UTC+8)",
+  "entries": 16,
   "chainOk": true,
   "adjusted": null
  },
@@ -1234,10 +1234,94 @@
     ]
    },
    "note": "混合后前两格合计 0.545 超过 0.52",
+   "settled": true,
+   "hit": true,
+   "prevHash": "cf2ac5ab038f54ba8ce9707255fb191ea4e7844bc915e849595ec2abebd5ce30",
+   "entryHash": "3d6efdc3c2edd0f71b0816c844e23feecb825e3fcba89a509966f460d409998f",
+   "actual": {
+    "cell": "大双",
+    "form": "对子",
+    "sum": 24
+   },
+   "settledAt": "2026-12-12 16:17:01 (UTC+8)",
+   "review": {
+    "hit": true,
+    "watched": false,
+    "actual": "大双",
+    "predicted": "小单＋大双",
+    "missed": 0,
+    "subHits": {
+     "hist": 1,
+     "recent": 1
+    }
+   }
+  },
+  {
+   "qh": 3517653,
+   "createdAt": "2026-12-12 16:17:01 (UTC+8)",
+   "baseQh": 3517652,
+   "baseCount": 20257,
+   "version": "C-dyn-v1",
+   "state": "形态 对子 · 近期样本 64",
+   "signal": "dual",
+   "picks": [
+    "大双",
+    "小单"
+   ],
+   "conf": 54.7,
+   "basis": {
+    "form": "对子",
+    "alpha": 0.5,
+    "recN": 64,
+    "mix": [
+     22.5,
+     27.4,
+     27.3,
+     22.7
+    ],
+    "histTop": [
+     "小单",
+     "大双"
+    ],
+    "recentTop": [
+     "大双",
+     "小单"
+    ],
+    "note": "混合后前两格合计 0.547 超过 0.52",
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "histDist": [
+     22.9,
+     25.9,
+     26.9,
+     24.3
+    ],
+    "recentDist": [
+     22.2,
+     28.9,
+     27.7,
+     21.2
+    ]
+   },
+   "subs": {
+    "hist": [
+     "小单",
+     "大双"
+    ],
+    "recent": [
+     "大双",
+     "小单"
+    ]
+   },
+   "note": "混合后前两格合计 0.547 超过 0.52",
    "settled": false,
    "hit": null,
-   "prevHash": "cf2ac5ab038f54ba8ce9707255fb191ea4e7844bc915e849595ec2abebd5ce30",
-   "entryHash": "3d6efdc3c2edd0f71b0816c844e23feecb825e3fcba89a509966f460d409998f"
+   "prevHash": "3d6efdc3c2edd0f71b0816c844e23feecb825e3fcba89a509966f460d409998f",
+   "entryHash": "8eea410bd34e9b0204b2c6bd1e8b7776b0f927a16acddf132c4e793779d6de92"
   }
  ]
 }
