@@ -2,7 +2,7 @@
  "version": "learn-v1",
  "candidates": [],
  "history": [],
- "updatedAt": "2026-12-13 00:20:09 (UTC+8)",
+ "updatedAt": "2026-12-13 00:24:09 (UTC+8)",
  "stats": {
   "evaluatedBuckets": 33,
   "passed": 0,
@@ -23,11 +23,11 @@
    "family": "formBand",
    "bucket": "form=对子|band=S13",
    "pair": "大双+小双",
-   "trainN": 844,
-   "testN": 363,
-   "trainRate": 51.9,
-   "testRate": 51,
-   "controlTestRate": 50.4
+   "trainN": 845,
+   "testN": 362,
+   "trainRate": 52,
+   "testRate": 50.8,
+   "controlTestRate": 50.3
   },
   {
    "family": "formBand",
@@ -44,30 +44,30 @@
    "bucket": "band=S9",
    "pair": "小单+小双",
    "trainN": 1916,
-   "testN": 791,
+   "testN": 792,
    "trainRate": 51.6,
-   "testRate": 48.3,
-   "controlTestRate": 54.2
+   "testRate": 48.2,
+   "controlTestRate": 54.3
   },
   {
    "family": "formBand",
    "bucket": "form=杂六|band=S9",
    "pair": "小单+小双",
    "trainN": 1285,
-   "testN": 524,
+   "testN": 525,
    "trainRate": 51.4,
-   "testRate": 48.1,
-   "controlTestRate": 55.9
+   "testRate": 48,
+   "controlTestRate": 56
   },
   {
    "family": "cellForm",
    "bucket": "prev=小双|form=对子",
    "pair": "小单+小双",
-   "trainN": 927,
-   "testN": 399,
-   "trainRate": 53,
-   "testRate": 47.4,
-   "controlTestRate": 55.1
+   "trainN": 928,
+   "testN": 398,
+   "trainRate": 52.9,
+   "testRate": 47.5,
+   "controlTestRate": 55
   },
   {
    "family": "formBand",
