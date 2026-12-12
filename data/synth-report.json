@@ -1,84 +1,77 @@
 {
- "updatedAt": "2026-12-13 00:31:21 (UTC+8)",
+ "updatedAt": "2026-12-13 00:32:21 (UTC+8)",
  "version": "synth-v1",
  "mode": "live",
- "targetQh": 3517784,
+ "targetQh": 3517785,
  "partial": false,
  "latestQh": 3517784,
  "current": {
-  "qh": 3517784,
+  "qh": 3517785,
   "watch": false,
   "kind": "dual",
   "cells": [
    "大双",
    "小单"
   ],
-  "prob": 55.3,
-  "conf": 55.3,
-  "reason": "综合双格：前两格合计 55.3%",
-  "frozenAt": "2026-12-13 00:28:21 (UTC+8)",
-  "generatedAt": "2026-12-13 00:28:21 (UTC+8)",
-  "settled": true,
-  "hit": true,
-  "actual": {
-   "cell": "小单",
-   "nums": [
-    5,
-    4,
-    2
-   ],
-   "sum": 11
-  },
+  "prob": 55.9,
+  "conf": 55.9,
+  "reason": "综合双格：前两格合计 55.9%",
+  "frozenAt": "2026-12-13 00:32:21 (UTC+8)",
+  "generatedAt": "2026-12-13 00:32:21 (UTC+8)",
+  "settled": false,
+  "hit": null,
+  "actual": null,
   "inputs": {
    "A": {
-    "qh": 3517784,
-    "signal": "dual",
-    "picks": [
-     "小单",
-     "大双"
-    ],
-    "conf": 54
-   },
-   "B": {
-    "qh": 3517784,
-    "signal": "watch",
-    "picks": [],
-    "conf": 0
-   },
-   "C": {
-    "qh": 3517784,
+    "qh": 3517785,
     "signal": "dual",
     "picks": [
      "大双",
      "小单"
     ],
-    "conf": 53
+    "conf": 53.8
+   },
+   "B": {
+    "qh": 3517785,
+    "signal": "watch",
+    "picks": [],
+    "conf": 0
+   },
+   "C": {
+    "qh": 3517785,
+    "signal": "dual",
+    "picks": [
+     "小单",
+     "大双"
+    ],
+    "conf": 54.7
    },
    "D": {
-    "qh": 3517784,
+    "qh": 3517785,
     "signal": "watch",
     "picks": [],
     "conf": 0
    }
   },
   "weights": {
-   "A": 0.599,
+   "A": 0.604,
    "B": 0,
-   "C": 0.581,
+   "C": 0.608,
    "D": 0
   },
   "clusters": [
-   "A+C"
+   "C",
+   "A"
   ],
   "scores": {
    "大单": 0,
-   "大双": 27.7,
-   "小单": 27.7,
+   "大双": 27.9,
+   "小单": 27.9,
    "小双": 0
   },
-  "effectiveWeight": 0.773,
+  "effectiveWeight": 1.212,
   "legacy": {
-   "qh": 3517784,
+   "qh": 3517785,
    "cells": [
     "大双",
     "小单"
@@ -87,7 +80,7 @@
   }
  },
  "stats": {
-  "entries": 41,
+  "entries": 42,
   "settled": 41,
   "hit": 22,
   "rate": 53.7,
@@ -95,19 +88,6 @@
   "chainOk": true
  },
  "recent": [
-  {
-   "qh": 3517755,
-   "watch": false,
-   "cells": [
-    "大双",
-    "小单"
-   ],
-   "prob": 53.2,
-   "hit": false,
-   "actual": "大单",
-   "frozenAt": "2026-12-12 22:47:21 (UTC+8)",
-   "version": "synth-v1"
-  },
   {
    "qh": 3517756,
    "watch": false,
@@ -483,6 +463,19 @@
    "hit": true,
    "actual": "小单",
    "frozenAt": "2026-12-13 00:28:21 (UTC+8)",
+   "version": "synth-v1"
+  },
+  {
+   "qh": 3517785,
+   "watch": false,
+   "cells": [
+    "大双",
+    "小单"
+   ],
+   "prob": 55.9,
+   "hit": null,
+   "actual": null,
+   "frozenAt": "2026-12-13 00:32:21 (UTC+8)",
    "version": "synth-v1"
   }
  ]
