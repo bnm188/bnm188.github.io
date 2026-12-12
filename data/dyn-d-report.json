@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12 20:26:01 (UTC+8)",
+ "updatedAt": "2026-12-12 20:30:01 (UTC+8)",
  "engine": "D",
  "engineName": "D 正反转通道",
  "desc": "正转、反转两条通道各自计分，按实盘表现动态加权",
@@ -14,18 +14,18 @@
  },
  "lastSkip": null,
  "current": {
-  "qh": 3517714,
-  "state": "切换 大单→大双",
+  "qh": 3517715,
+  "state": "反转 大双→小单",
   "signal": "watch",
   "picks": [],
   "conf": 0,
   "basis": {
    "window": 200,
-   "rel": "other",
+   "rel": "cross",
    "streak": 1,
-   "revN": 52,
-   "revRate": 28.8,
-   "revThr": 36.8,
+   "revN": 53,
+   "revRate": 28.3,
+   "revThr": 36.7,
    "revSig": false,
    "sameN": 49,
    "sameRate": 28.6,
@@ -35,15 +35,15 @@
     "rev": 1,
     "same": 1
    },
-   "note": "通道未显著或通道权重被压低（反转 28.8%，正转 28.6%）"
+   "note": "通道未显著或通道权重被压低（反转 28.3%，正转 28.6%）"
   },
-  "note": "通道未显著或通道权重被压低（反转 28.8%，正转 28.6%）",
-  "frozenAt": "2026-12-12 20:24:01 (UTC+8)",
-  "baseQh": 3517713,
+  "note": "通道未显著或通道权重被压低（反转 28.3%，正转 28.6%）",
+  "frozenAt": "2026-12-12 20:27:01 (UTC+8)",
+  "baseQh": 3517714,
   "version": "D-dyn-v1"
  },
  "stats": {
-  "total": 77,
+  "total": 78,
   "settled": 0,
   "single": {
    "n": 0,
@@ -56,7 +56,7 @@
    "rate": null
   },
   "watch": {
-   "n": 77,
+   "n": 78,
    "open": 1
   },
   "overall": {
