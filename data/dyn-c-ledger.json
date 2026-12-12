@@ -2,8 +2,8 @@
  "meta": {
   "engine": "C",
   "version": "C-dyn-v1",
-  "updatedAt": "2026-12-12 17:09:01 (UTC+8)",
-  "entries": 30,
+  "updatedAt": "2026-12-12 17:12:02 (UTC+8)",
+  "entries": 31,
   "chainOk": true,
   "adjusted": null
  },
@@ -2494,10 +2494,94 @@
     ]
    },
    "note": "混合后前两格合计 0.547 超过 0.52",
+   "settled": true,
+   "hit": false,
+   "prevHash": "54e2317141435f76fc16087b8cff059fca0208fa03be4518dcc8ef1dcd13b58d",
+   "entryHash": "850f1cba1e2b92f30ea57ca49b0b61d03f7a3788147631a74fac0e652c722c28",
+   "actual": {
+    "cell": "小双",
+    "form": "顺子",
+    "sum": 12
+   },
+   "settledAt": "2026-12-12 17:10:02 (UTC+8)",
+   "review": {
+    "hit": false,
+    "watched": false,
+    "actual": "小双",
+    "predicted": "小单＋大双",
+    "missed": 0,
+    "subHits": {
+     "hist": 0,
+     "recent": 0
+    }
+   }
+  },
+  {
+   "qh": 3517668,
+   "createdAt": "2026-12-12 17:10:02 (UTC+8)",
+   "baseQh": 3517667,
+   "baseCount": 20272,
+   "version": "C-dyn-v1",
+   "state": "形态 顺子 · 近期样本 17",
+   "signal": "dual",
+   "picks": [
+    "小单",
+    "大双"
+   ],
+   "conf": 53.7,
+   "basis": {
+    "form": "顺子",
+    "alpha": 0.5,
+    "recN": 17,
+    "mix": [
+     22.9,
+     26.8,
+     26.9,
+     23.4
+    ],
+    "histTop": [
+     "小单",
+     "大双"
+    ],
+    "recentTop": [
+     "小单",
+     "大双"
+    ],
+    "note": "混合后前两格合计 0.537 超过 0.52",
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "histDist": [
+     22.9,
+     26.8,
+     26.9,
+     23.4
+    ],
+    "recentDist": [
+     22.9,
+     26.8,
+     26.9,
+     23.4
+    ]
+   },
+   "subs": {
+    "hist": [
+     "小单",
+     "大双"
+    ],
+    "recent": [
+     "小单",
+     "大双"
+    ]
+   },
+   "note": "混合后前两格合计 0.537 超过 0.52",
    "settled": false,
    "hit": null,
-   "prevHash": "54e2317141435f76fc16087b8cff059fca0208fa03be4518dcc8ef1dcd13b58d",
-   "entryHash": "850f1cba1e2b92f30ea57ca49b0b61d03f7a3788147631a74fac0e652c722c28"
+   "prevHash": "850f1cba1e2b92f30ea57ca49b0b61d03f7a3788147631a74fac0e652c722c28",
+   "entryHash": "04764b97f4be7b06fab5c494621847337a367e3d7bf14f1b9e60e350d8d3d126"
   }
  ]
 }
