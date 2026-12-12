@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12 16:30:01 (UTC+8)",
+ "updatedAt": "2026-12-12 16:34:01 (UTC+8)",
  "engine": "C",
  "engineName": "C 形态×组合",
  "desc": "看上一期形态决定下一期四格，历史与近期漂移自适应混合",
@@ -8,13 +8,13 @@
  "adjustCount": 0,
  "lastAdjust": {
   "version": "C-dyn-v1",
-  "at": "2026-12-12 16:30:01 (UTC+8)",
+  "at": "2026-12-12 16:34:01 (UTC+8)",
   "reason": "初始版本：默认参数起步，之后每 50 期结算按复盘调一次",
   "evidence": {}
  },
  "lastSkip": null,
  "current": {
-  "qh": 3517656,
+  "qh": 3517657,
   "state": "形态 杂六 · 近期样本 116",
   "signal": "dual",
   "picks": [
@@ -48,7 +48,7 @@
     "小双"
    ],
    "histDist": [
-    23.2,
+    23.1,
     27.1,
     26.6,
     23.1
@@ -61,35 +61,35 @@
    ]
   },
   "note": "混合后前两格合计 0.543 超过 0.52",
-  "frozenAt": "2026-12-12 16:28:01 (UTC+8)",
-  "baseQh": 3517655,
+  "frozenAt": "2026-12-12 16:31:01 (UTC+8)",
+  "baseQh": 3517656,
   "version": "C-dyn-v1"
  },
  "stats": {
-  "total": 19,
-  "settled": 18,
+  "total": 20,
+  "settled": 19,
   "single": {
    "n": 0,
    "hit": 0,
    "rate": null
   },
   "dual": {
-   "n": 18,
-   "hit": 7,
-   "rate": 38.9
+   "n": 19,
+   "hit": 8,
+   "rate": 42.1
   },
   "watch": {
    "n": 0,
    "open": 0
   },
   "overall": {
-   "n": 18,
-   "hit": 7,
-   "rate": 38.9
+   "n": 19,
+   "hit": 8,
+   "rate": 42.1
   },
   "streak": {
-   "currentType": "loss",
-   "current": 2,
+   "currentType": "win",
+   "current": 1,
    "maxWin": 2,
    "maxLoss": 4
   }
@@ -1072,6 +1072,61 @@
     ]
    },
    "note": "混合后前两格合计 0.550 超过 0.52"
+  },
+  {
+   "qh": 3517656,
+   "state": "形态 杂六 · 近期样本 116",
+   "signal": "dual",
+   "picks": [
+    "小单",
+    "大双"
+   ],
+   "actual": {
+    "cell": "大双",
+    "form": "杂六",
+    "sum": 14
+   },
+   "hit": true,
+   "conf": 54.3,
+   "basis": {
+    "form": "杂六",
+    "alpha": 0.5,
+    "recN": 116,
+    "mix": [
+     22.8,
+     26.2,
+     28.1,
+     22.9
+    ],
+    "histTop": [
+     "大双",
+     "小单"
+    ],
+    "recentTop": [
+     "小单",
+     "大双"
+    ],
+    "note": "混合后前两格合计 0.543 超过 0.52",
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "histDist": [
+     23.2,
+     27.1,
+     26.6,
+     23.1
+    ],
+    "recentDist": [
+     22.5,
+     25.3,
+     29.5,
+     22.6
+    ]
+   },
+   "note": "混合后前两格合计 0.543 超过 0.52"
   }
  ]
 }
