@@ -1,57 +1,63 @@
 {
- "updatedAt": "2026-12-12 21:12:00 (UTC+8)",
+ "updatedAt": "2026-12-12 21:15:00 (UTC+8)",
  "version": "consensus-v1",
  "current": {
-  "qh": 3517727,
+  "qh": 3517728,
   "cells": [
    "小单",
    "大双"
   ],
-  "conf": 53.4,
+  "conf": 54,
   "reason": "A、C 一致",
-  "frozenAt": "2026-12-12 21:09:02 (UTC+8)",
+  "frozenAt": "2026-12-12 21:13:01 (UTC+8)",
   "members": {
    "A": {
     "picks": [
      "小单",
      "大双"
     ],
-    "conf": 53.1,
+    "conf": 52.9,
     "signal": "dual",
-    "state": "切换 小单→小双"
+    "state": "反转 小双→大单"
    },
    "B": {
     "picks": [],
     "conf": 0,
     "signal": "watch",
-    "state": "混沌"
+    "state": "反转 小双→大单"
    },
    "C": {
     "picks": [
      "大双",
      "小单"
     ],
-    "conf": 53.7,
+    "conf": 55,
     "signal": "dual",
-    "state": "形态 顺子 · 近期样本 15"
+    "state": "形态 对子 · 近期样本 56"
    },
    "D": {
     "picks": [],
     "conf": 0,
     "signal": "watch",
-    "state": "切换 小单→小双"
+    "state": "反转 小双→大单"
    }
   },
   "watch": false,
-  "updatedAt": "2026-12-12 21:12:00 (UTC+8)"
+  "updatedAt": "2026-12-12 21:15:00 (UTC+8)"
  },
  "stats": {
-  "n": 15,
-  "settled": 14,
+  "n": 16,
+  "settled": 15,
   "hit": 9,
-  "rate": 64.3
+  "rate": 60
  },
  "recent": [
+  {
+   "qh": 3517727,
+   "label": "小单＋大双",
+   "actual": "大单",
+   "hit": false
+  },
   {
    "qh": 3517726,
    "label": "小单＋大单",
@@ -138,11 +144,11 @@
   }
  ],
  "legacy": {
-  "qh": 3517727,
+  "qh": 3517728,
   "cells": [
    "大双",
    "小单"
   ],
-  "prob": 0.523
+  "prob": 0.545
  }
 }
