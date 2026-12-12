@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12 15:48:02 (UTC+8)",
+ "updatedAt": "2026-12-12 15:52:01 (UTC+8)",
  "engine": "A",
  "engineName": "A 动态集成",
  "desc": "8 个模型加权，权重按实盘表现自动调",
@@ -8,31 +8,32 @@
  "adjustCount": 0,
  "lastAdjust": {
   "version": "A-dyn-v1",
-  "at": "2026-12-12 15:48:02 (UTC+8)",
+  "at": "2026-12-12 15:52:01 (UTC+8)",
   "reason": "初始版本：默认参数起步，之后每 50 期结算按复盘调一次",
   "evidence": {}
  },
+ "lastSkip": null,
  "current": {
-  "qh": 3517644,
-  "state": "切换 大双→小双",
+  "qh": 3517645,
+  "state": "正转 连2",
   "signal": "dual",
   "picks": [
    "大双",
    "小单"
   ],
-  "conf": 55.5,
+  "conf": 55.3,
   "basis": {
    "dist": [
-    22.4,
-    28.2,
-    27.3,
-    22
+    22.1,
+    28,
+    27.4,
+    22.6
    ],
    "top": [
     "大双",
     "小单"
    ],
-   "topProb": 28.2,
+   "topProb": 28,
    "weights": {},
    "cells": [
     "大单",
@@ -40,40 +41,40 @@
     "小单",
     "小双"
    ],
-   "note": "前两格合计 0.555 超过 0.52"
+   "note": "前两格合计 0.553 超过 0.52"
   },
-  "note": "前两格合计 0.555 超过 0.52",
-  "frozenAt": "2026-12-12 15:46:02 (UTC+8)",
-  "baseQh": 3517643,
+  "note": "前两格合计 0.553 超过 0.52",
+  "frozenAt": "2026-12-12 15:49:02 (UTC+8)",
+  "baseQh": 3517644,
   "version": "A-dyn-v1"
  },
  "stats": {
-  "total": 7,
-  "settled": 6,
+  "total": 8,
+  "settled": 7,
   "single": {
    "n": 0,
    "hit": 0,
    "rate": null
   },
   "dual": {
-   "n": 6,
+   "n": 7,
    "hit": 3,
-   "rate": 50
+   "rate": 42.9
   },
   "watch": {
    "n": 0,
    "open": 0
   },
   "overall": {
-   "n": 6,
+   "n": 7,
    "hit": 3,
-   "rate": 50
+   "rate": 42.9
   },
   "streak": {
    "currentType": "loss",
-   "current": 1,
+   "current": 2,
    "maxWin": 1,
-   "maxLoss": 1
+   "maxLoss": 2
   }
  },
  "recent": [
@@ -292,6 +293,44 @@
     "note": "前两格合计 0.558 超过 0.52"
    },
    "note": "前两格合计 0.558 超过 0.52"
+  },
+  {
+   "qh": 3517644,
+   "state": "切换 大双→小双",
+   "signal": "dual",
+   "picks": [
+    "大双",
+    "小单"
+   ],
+   "actual": {
+    "cell": "小双",
+    "form": "对子",
+    "sum": 12
+   },
+   "hit": false,
+   "conf": 55.5,
+   "basis": {
+    "dist": [
+     22.4,
+     28.2,
+     27.3,
+     22
+    ],
+    "top": [
+     "大双",
+     "小单"
+    ],
+    "topProb": 28.2,
+    "weights": {},
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "note": "前两格合计 0.555 超过 0.52"
+   },
+   "note": "前两格合计 0.555 超过 0.52"
   }
  ]
 }
