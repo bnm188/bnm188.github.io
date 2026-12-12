@@ -1,13 +1,13 @@
 {
  "2026-12-12": {
-  "n": 125,
-  "settled": 124,
+  "n": 126,
+  "settled": 125,
   "single": 0,
   "singleHit": 0,
-  "dual": 125,
-  "dualHit": 61,
+  "dual": 126,
+  "dualHit": 62,
   "watch": 0,
-  "lastQh": 3517762,
+  "lastQh": 3517763,
   "adjust": null
  }
 }
