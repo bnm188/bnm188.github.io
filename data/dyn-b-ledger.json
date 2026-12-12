@@ -2,8 +2,8 @@
  "meta": {
   "engine": "B",
   "version": "B-dyn-v1",
-  "updatedAt": "2026-12-12 17:02:01 (UTC+8)",
-  "entries": 28,
+  "updatedAt": "2026-12-12 17:05:02 (UTC+8)",
+  "entries": 29,
   "chainOk": true,
   "adjusted": null
  },
@@ -1526,10 +1526,65 @@
     "reverse": "小双"
    },
    "note": "阶段比例未超门槛（正转 31.4%，反转 26.7%）",
-   "settled": false,
+   "settled": true,
    "hit": null,
    "prevHash": "38cb1cafd79da4bdae39884e70d70865dbdcba22af320dc8604412175abf7592",
-   "entryHash": "ed2047baa3f484c95e331540744c3f4b882639d0a358b97cbb2d1c72d82e68b0"
+   "entryHash": "ed2047baa3f484c95e331540744c3f4b882639d0a358b97cbb2d1c72d82e68b0",
+   "actual": {
+    "cell": "小单",
+    "form": "杂六",
+    "sum": 13
+   },
+   "settledAt": "2026-12-12 17:03:01 (UTC+8)",
+   "review": {
+    "hit": null,
+    "watched": true,
+    "actual": "小单",
+    "predicted": "观望",
+    "missed": 0,
+    "subHits": {
+     "forward": 0,
+     "reverse": 0
+    }
+   }
+  },
+  {
+   "qh": 3517666,
+   "createdAt": "2026-12-12 17:03:01 (UTC+8)",
+   "baseQh": 3517665,
+   "baseCount": 20270,
+   "version": "B-dyn-v1",
+   "state": "混沌",
+   "signal": "watch",
+   "picks": [],
+   "conf": 0,
+   "basis": {
+    "stage": "chaos",
+    "sameN": 50,
+    "sameRate": 30,
+    "sameThr": 37,
+    "cxN": 45,
+    "cxRate": 26.7,
+    "cxThr": 37.7,
+    "gates": {
+     "same": 36,
+     "cross": 36
+    },
+    "Ks": {
+     "same": 3,
+     "cross": 3
+    },
+    "note": "阶段比例未超门槛（正转 30.0%，反转 26.7%）"
+   },
+   "subs": {
+    "forward": "小单",
+    "reverse": "大双"
+   },
+   "note": "阶段比例未超门槛（正转 30.0%，反转 26.7%）",
+   "settled": false,
+   "hit": null,
+   "prevHash": "ed2047baa3f484c95e331540744c3f4b882639d0a358b97cbb2d1c72d82e68b0",
+   "entryHash": "510b0d2ec9ff5fa1e2f073901feaf60defc7369867587e14801b9ce855301556"
   }
  ]
 }
