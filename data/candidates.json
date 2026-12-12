@@ -2,7 +2,7 @@
  "version": "learn-v1",
  "candidates": [],
  "history": [],
- "updatedAt": "2026-12-13 00:02:08 (UTC+8)",
+ "updatedAt": "2026-12-13 00:06:08 (UTC+8)",
  "stats": {
   "evaluatedBuckets": 33,
   "passed": 0,
@@ -13,61 +13,71 @@
    "family": "formBand",
    "bucket": "form=杂六|band=S6",
    "pair": "大单+小单",
-   "trainN": 414,
-   "testN": 181,
-   "trainRate": 56.3,
-   "testRate": 53.6,
-   "controlTestRate": 53.6
+   "trainN": 409,
+   "testN": 179,
+   "trainRate": 56.5,
+   "testRate": 53.1,
+   "controlTestRate": 53.1
   },
   {
    "family": "formBand",
    "bucket": "form=对子|band=S13",
    "pair": "大双+小双",
-   "trainN": 859,
-   "testN": 366,
-   "trainRate": 52,
+   "trainN": 844,
+   "testN": 362,
+   "trainRate": 51.9,
    "testRate": 51.1,
-   "controlTestRate": 50.5
+   "controlTestRate": 50.6
+  },
+  {
+   "family": "formBand",
+   "bucket": "form=对子|band=S9",
+   "pair": "小单+小双",
+   "trainN": 546,
+   "testN": 214,
+   "trainRate": 52.7,
+   "testRate": 49.5,
+   "controlTestRate": 49.5
   },
   {
    "family": "band",
    "bucket": "band=S9",
    "pair": "小单+小双",
-   "trainN": 1964,
-   "testN": 805,
-   "trainRate": 51.2,
-   "testRate": 48.7,
+   "trainN": 1916,
+   "testN": 791,
+   "trainRate": 51.6,
+   "testRate": 48.3,
    "controlTestRate": 54.2
   },
   {
    "family": "formBand",
    "bucket": "form=杂六|band=S9",
    "pair": "小单+小双",
-   "trainN": 1318,
-   "testN": 535,
-   "trainRate": 51.3,
-   "testRate": 48.4,
+   "trainN": 1285,
+   "testN": 524,
+   "trainRate": 51.4,
+   "testRate": 48.1,
    "controlTestRate": 55.9
   },
   {
    "family": "cellForm",
    "bucket": "prev=小双|form=对子",
    "pair": "小单+小双",
-   "trainN": 946,
-   "testN": 405,
-   "trainRate": 52.6,
-   "testRate": 47.7,
-   "controlTestRate": 54.8
+   "trainN": 927,
+   "testN": 399,
+   "trainRate": 53,
+   "testRate": 47.4,
+   "controlTestRate": 55.1
   },
   {
    "family": "formBand",
    "bucket": "form=对子|band=S6",
    "pair": "小单+小双",
-   "trainN": 544,
-   "testN": 227,
-   "trainRate": 52.8,
-   "testRate": 42.7,
-   "controlTestRate": 54.2
+   "trainN": 535,
+   "testN": 224,
+   "trainRate": 53.1,
+   "testRate": 42.4,
+   "controlTestRate": 54.5
   }
  ]
 }
