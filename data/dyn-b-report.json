@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12 21:33:01 (UTC+8)",
+ "updatedAt": "2026-12-12 21:36:01 (UTC+8)",
  "engine": "B",
  "engineName": "B 阶段切换",
  "desc": "识别正转/反转/交替/混沌，按阶段出手，门槛自适应",
@@ -14,7 +14,7 @@
  },
  "lastSkip": null,
  "current": {
-  "qh": 3517733,
+  "qh": 3517734,
   "state": "混沌",
   "signal": "watch",
   "picks": [],
@@ -38,12 +38,12 @@
    "note": "阶段比例未超门槛（正转 28.0%，反转 28.8%）"
   },
   "note": "阶段比例未超门槛（正转 28.0%，反转 28.8%）",
-  "frozenAt": "2026-12-12 21:30:01 (UTC+8)",
-  "baseQh": 3517732,
+  "frozenAt": "2026-12-12 21:34:01 (UTC+8)",
+  "baseQh": 3517733,
   "version": "B-dyn-v1"
  },
  "stats": {
-  "total": 96,
+  "total": 97,
   "settled": 0,
   "single": {
    "n": 0,
@@ -56,7 +56,7 @@
    "rate": null
   },
   "watch": {
-   "n": 96,
+   "n": 97,
    "open": 1
   },
   "overall": {
