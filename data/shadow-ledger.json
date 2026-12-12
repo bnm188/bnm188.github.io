@@ -13,12 +13,12 @@
   "version": "dynamic-v1"
  },
  "state": {
-  "hold": "大双＋小单",
+  "hold": null,
   "pendN": 0,
   "pendLab": null,
   "coolUntil": 3517602,
-  "waitRun": 1,
-  "updatedAt": "2026-12-12 16:09:09 (UTC+8)"
+  "waitRun": 2,
+  "updatedAt": "2026-12-12 16:13:12 (UTC+8)"
  },
  "entries": [
   {
@@ -19884,23 +19884,117 @@
      "score": -0.605
     }
    ],
-   "holdAfter": "大双＋小单"
+   "holdAfter": "大双＋小单",
+   "settled": true,
+   "actual": "大单",
+   "hit": false,
+   "prodHit": false,
+   "settledAt": "2026-12-12 16:13:12 (UTC+8)"
+  },
+  {
+   "qh": 3517652,
+   "frozenAt": "2026-12-12 16:13:12 (UTC+8)",
+   "modelVersion": "dynamic-v1",
+   "form": "杂六",
+   "formState": "正常",
+   "cells": [],
+   "label": "观望",
+   "prob": null,
+   "cellProbs": {
+    "大单": 0.228,
+    "大双": 0.279,
+    "小单": 0.265,
+    "小双": 0.228
+   },
+   "prodCells": [
+    "大双",
+    "小单"
+   ],
+   "prodLabel": "大双＋小单",
+   "prodProb": 0.544,
+   "kept": false,
+   "switchedFrom": null,
+   "reason": "原组合褪色且无合格挑战者，观望（第 2 期）",
+   "waiting": true,
+   "scores": [
+    {
+     "label": "大双＋小单",
+     "i": 1,
+     "j": 2,
+     "z": 0.706,
+     "trend": -0.07,
+     "modelP": 0.544,
+     "base": 0.5348,
+     "score": 0.593
+    },
+    {
+     "label": "大单＋小单",
+     "i": 0,
+     "j": 2,
+     "z": 0.272,
+     "trend": -0.11,
+     "modelP": 0.493,
+     "base": 0.4964,
+     "score": 0.042
+    },
+    {
+     "label": "大单＋大双",
+     "i": 0,
+     "j": 1,
+     "z": 0.42,
+     "trend": -0.22,
+     "modelP": 0.507,
+     "base": 0.499,
+     "score": 0.004
+    },
+    {
+     "label": "小单＋小双",
+     "i": 2,
+     "j": 3,
+     "z": -0.42,
+     "trend": 0.22,
+     "modelP": 0.493,
+     "base": 0.501,
+     "score": -0.004
+    },
+    {
+     "label": "大双＋小双",
+     "i": 1,
+     "j": 3,
+     "z": -0.272,
+     "trend": 0.11,
+     "modelP": 0.507,
+     "base": 0.5036,
+     "score": -0.042
+    },
+    {
+     "label": "大单＋小双",
+     "i": 0,
+     "j": 3,
+     "z": -0.706,
+     "trend": 0.07,
+     "modelP": 0.456,
+     "base": 0.4652,
+     "score": -0.593
+    }
+   ],
+   "holdAfter": null
   }
  ],
  "summary": {
-  "n": 199,
+  "n": 200,
   "hit": 100,
-  "rate": 0.5025,
-  "prodN": 199,
+  "rate": 0.5,
+  "prodN": 200,
   "prodHit": 109,
-  "prodRate": 0.5477,
+  "prodRate": 0.545,
   "switches": 2,
-  "waits": 5,
+  "waits": 6,
   "last10": {
    "n": 10,
-   "hit": 3,
-   "prodHit": 3
+   "hit": 2,
+   "prodHit": 2
   },
-  "updatedAt": "2026-12-12 16:09:09 (UTC+8)"
+  "updatedAt": "2026-12-12 16:13:12 (UTC+8)"
  }
 }
