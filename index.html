@@ -449,7 +449,7 @@ body{overflow-x:hidden}
   </div>
 
   <details class="morebox" id="morePanel">
-  <summary><span>更多数据面板 <span class="lab">3 项</span></span><span class="r">开奖缺口 · 形态分析 · 动态模型 <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
+  <summary><span>更多数据面板 <span class="lab">4 项</span></span><span class="r">开奖缺口 · 形态分析 · 动态模型 · 正反转 D <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
   <div class="dbody">
 
   <div id="warnBox"></div>
@@ -482,6 +482,20 @@ body{overflow-x:hidden}
       <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>期号</th><th>动态模型</th><th>生产模型</th><th>实际开奖</th><th>动态</th><th>生产</th><th class="num">切换</th></tr></thead>
         <tbody id="shwBody"></tbody></table></div>
       <div class="mini" id="shwNote" style="margin-top:8px"></div>
+    </div>
+  </details>
+
+  <details id="dPanel">
+    <summary><span>正反转实验 D <span class="lab sim">独立账本</span></span><span class="r">正转/反转 · 单选/双选/观望 <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="mini" id="dCur" style="line-height:1.9">加载中…</div>
+      <div class="grid3" id="dGrid" style="margin-top:10px"></div>
+      <div class="mini" id="dStreak" style="margin-top:10px"></div>
+      <div class="hstrip" id="dStrip">
+        <details><summary><span class="hsl">D 出手记录<em>绿对 红错 · 点格子看当时怎么判的</em></span><span class="hst"><span class="mini">加载中…</span><i class="foldtxt"></i><i class="arw">▾</i></span></summary><div class="hsq"></div></details>
+      </div>
+      <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>期号</th><th>判定</th><th>出手</th><th>押</th><th>实开</th><th>结果</th></tr></thead><tbody id="dBody"></tbody></table></div>
+      <div class="mini" id="dNote" style="margin-top:8px"></div>
     </div>
   </details>
 
@@ -715,7 +729,7 @@ let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache 
 async function load() {
   let rep = null, recent = null, live = null;
   // 开奖、后台成绩、后台运行状态同时拉：谁先回来先用谁，不让慢的那个拖住开奖显示
-  const [r1, r2, r3, r4, r5, r6] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500), jFast('shape.json', 2600), jFast('shadow-ledger.json', 2600)]);
+  const [r1, r2, r3, r4, r5, r6, r7] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500), jFast('shape.json', 2600), jFast('shadow-ledger.json', 2600), jFast('d-report.json', 2600)]);
   rep = r1.status === 'fulfilled' ? (r1.value || repCache) : repCache;
   if (r1.status === 'fulfilled' && r1.value) repCache = r1.value;
   live = r2.status === 'fulfilled' ? r2.value : null;
@@ -723,6 +737,7 @@ async function load() {
   const gp = (r4 && r4.status === 'fulfilled') ? (r4.value || null) : null;
   const shp = (r5 && r5.status === 'fulfilled') ? (r5.value || null) : null;
   const shw = (r6 && r6.status === 'fulfilled') ? (r6.value || null) : null;
+  const drep = (r7 && r7.status === 'fulfilled') ? (r7.value || null) : null;
   if (!live) recent = await jFast('draws_recent.json', 2500);
   if (!rep && !live) {
     failStreak++;
@@ -938,6 +953,7 @@ async function load() {
   }
   renderShapePanel(shp);
   renderShadowPanel(shw);
+  renderDPanel(drep);
   labelizeTables();
 }
 
@@ -1076,6 +1092,99 @@ function renderShadowPanel(shw) {
     '<td class="num">' + (e.switchedFrom ? '切' : (e.waiting ? '观望' : '保')) + '</td></tr>'
   ).join('') || '<tr><td colspan="7" class="mini">还没有记录</td></tr>';
   $('shwNote').textContent = '这是影子账本：动态模型用和生产同一期的真实开奖数据提前冻结预测，开奖后自动结算，和生产账本完全分开、互不影响。策略参数：连续 ' + (shw.policy ? shw.policy.K : 6) + ' 期确认才切、切换后冷静 ' + (shw.policy ? shw.policy.COOL : 12) + ' 期、没依据最多观望 ' + (shw.policy ? shw.policy.WAIT_MAX : 2) + ' 期。';
+  labelizeTables();
+}
+
+let dSig = '', dRows = [];
+function renderDPanel(d) {
+  const box = $('dStrip'); if (!box) return;
+  const sig = v => v === 'single' ? '单选' : (v === 'dual' ? '双选' : '观望');
+  if (!box._bound) {
+    box._bound = true;
+    box.addEventListener('click', function (e) {
+      const el = e.target;
+      const dot = (el && el.closest) ? el.closest('.hdot') : null;
+      if (!dot) return;
+      e.stopPropagation();
+      const row = dRows[+dot.getAttribute('data-i')];
+      if (!row) return;
+      const wasSel = dot.classList.contains('sel');
+      box.querySelectorAll('.hdot.sel').forEach(x => x.classList.remove('sel'));
+      const old = box.querySelector('.hnote'); if (old) old.remove();
+      if (wasSel) return;
+      dot.classList.add('sel');
+      const dd = box.querySelector('details');
+      if (dd && !dd.open) dd.open = true;   // 点格子时把条拉开展示判定依据
+      const b = row.basis || {}, a = row.actual || {};
+      const res = row.hit === true ? '<span class="ok">中</span>' : (row.hit === false ? '<span class="bad">错</span>' : '<span class="mini">待开</span>');
+      const note = document.createElement('div');
+      note.className = 'hnote';
+      note.innerHTML = '第 <b>' + row.qh + '</b> 期　判定 <b>' + row.state + '</b>　出手 <b>' + sig(row.signal) + '</b>' +
+        ((row.picks && row.picks.length) ? '　押 <b>' + row.picks.join(' ＋ ') + '</b>' : '') +
+        '　实开 <b>' + (a.cell || '—') + '</b>　' + res +
+        '<br><span class="mini">窗口 ' + (b.window || '—') + ' 期：反转 ' + (b.revN || 0) + ' 次→继续反转 ' + (b.revRate != null ? b.revRate : '—') +
+        '%（阈值 ' + (b.revThr != null ? b.revThr : '—') + '%，' + (b.revSig ? '显著' : '不显著') + '）；正转 ' + (b.sameN || 0) + ' 次→继续正转 ' +
+        (b.sameRate != null ? b.sameRate : '—') + '%（阈值 ' + (b.sameThr != null ? b.sameThr : '—') + '%，' + (b.sameSig ? '显著' : '不显著') +
+        '）　再点这个格子可关掉</span>';
+      const dd2 = box.querySelector('details');
+      if (dd2) dd2.appendChild(note); else box.appendChild(note);
+    });
+  }
+  if (!d) {
+    $('dCur').innerHTML = '<div class="mini">D 还没出数据（后台独立任务每分钟一跑，下一轮自动补）</div>';
+    $('dGrid').innerHTML = '';
+    $('dStreak').textContent = '';
+    $('dBody').innerHTML = '<tr><td colspan="6" class="mini">还没有记录</td></tr>';
+    $('dNote').textContent = '';
+    return;
+  }
+  const c = d.current, st = d.stats || {};
+  if (c) {
+    const b = c.basis || {};
+    $('dCur').innerHTML = '已冻结第 <b>' + c.qh + '</b> 期　出手 <b>' + sig(c.signal) + '</b>' +
+      ((c.picks && c.picks.length) ? '　押 <b>' + c.picks.join(' ＋ ') + '</b>' : '') +
+      '　|　' + c.state + (c.signal === 'single' && c.conf ? '（概率 ' + c.conf + '%）' : '') +
+      '<br><span class="mini">窗口 ' + (b.window || '—') + ' 期：反转 ' + (b.revN || 0) + ' 次，继续反转 ' + (b.revRate != null ? b.revRate : '—') +
+      '%（阈值 ' + (b.revThr != null ? b.revThr : '—') + '%，' + (b.revSig ? '显著' : '不显著') + '）；正转 ' + (b.sameN || 0) + ' 次，继续正转 ' +
+      (b.sameRate != null ? b.sameRate : '—') + '%（阈值 ' + (b.sameThr != null ? b.sameThr : '—') + '%，' + (b.sameSig ? '显著' : '不显著') + '）</span>' +
+      '<br><span class="mini">冻结于 ' + (c.frozenAt || '—') + '　数据截止第 ' + (c.baseQh || '—') + ' 期　账本链 ' +
+      (d.chainOk ? '正常' : '<span style="color:#ff6b6b">异常</span>') + '</span>';
+  } else {
+    $('dCur').innerHTML = '<div class="mini">暂时没有待开奖的冻结记录</div>';
+  }
+  const rr = v => (v == null ? '—' : v + '%');
+  $('dGrid').innerHTML =
+    '<div class="stat"><div class="k">单选（显著才押）</div><div class="v">' + rr(st.single && st.single.rate) + '</div><div class="n">' + (st.single ? st.single.hit : 0) + '/' + (st.single ? st.single.n : 0) + '</div></div>' +
+    '<div class="stat"><div class="k">双选（两路都显著）</div><div class="v">' + rr(st.dual && st.dual.rate) + '</div><div class="n">' + (st.dual ? st.dual.hit : 0) + '/' + (st.dual ? st.dual.n : 0) + '</div></div>' +
+    '<div class="stat"><div class="k">观望</div><div class="v">' + (st.watch ? st.watch.n : 0) + '</div><div class="n">合计 ' + (st.total || 0) + ' 期</div></div>';
+  const sk = st.streak || {};
+  $('dStreak').innerHTML = '当前 ' + (sk.currentType === 'win' ? '<span class="ok">连中 ' + sk.current + '</span>' : (sk.currentType === 'loss' ? '<span class="bad">连挂 ' + sk.current + '</span>' : '无')) +
+    '　|　最大连中 <span class="ok">' + (sk.maxWin || 0) + '</span>　最大连挂 <span class="bad">' + (sk.maxLoss || 0) + '</span>　|　已结算 ' + (st.settled || 0) + ' 期';
+
+  const rs = (d.recent || []).slice().sort((a, b) => a.qh - b.qh);
+  dRows = rs;
+  const dots = rs.map((e, i) => {
+    const cls = e.hit === true ? 'ok' : (e.hit === false ? 'bad' : 'pd');
+    const cell = (e.actual && e.actual.cell) ? e.actual.cell : '待开';
+    return '<span class="hdot ' + cls + '" data-i="' + i + '" title="' + e.qh + ' ' + sig(e.signal) + ' 开' + cell + ' ' + (e.hit === true ? '中' : (e.hit === false ? '错' : '待开')) + '"></span>';
+  }).join('');
+  const gWin = rs.filter(e => e.hit === true).length, gLoss = rs.filter(e => e.hit === false).length;
+  const sgn = rs.map(e => e.qh + ':' + (e.hit === true ? 1 : (e.hit === false ? 0 : -1))).join(',') + '#' + rs.length;
+  if (sgn !== dSig) {
+    dSig = sgn;
+    const det = box.querySelector('details');
+    const wasOpen = !!(det && det.open);
+    box.innerHTML = '<details' + (wasOpen ? ' open' : '') + '><summary><span class="hsl">D 出手记录<em>最近 ' + rs.length + ' 期 · 绿对 红错 · 点格子看当时怎么判的</em></span>' +
+      '<span class="hst">' + (rs.length ? ('<span class="ok">中 ' + gWin + '</span> / <span class="bad">错 ' + gLoss + '</span>') : '<span class="mini">还没出手</span>') +
+      '<i class="foldtxt"></i><i class="arw">▾</i></span></summary><div class="hsq">' + dots + '</div></details>';
+  }
+  $('dBody').innerHTML = rs.slice(-15).reverse().map(e => {
+    const a = e.actual || {};
+    return '<tr><td>' + e.qh + '</td><td>' + e.state + '</td><td>' + sig(e.signal) + '</td><td>' +
+      ((e.picks && e.picks.length) ? e.picks.join('＋') : '—') + '</td><td>' + (a.cell || '—') + '</td><td>' +
+      (e.hit === true ? '<span class="hit">中</span>' : '<span class="miss">错</span>') + '</td></tr>';
+  }).join('') || '<tr><td colspan="6" class="mini">还没有出手记录（全在不显著区间，D 一直观望）</td></tr>';
+  $('dNote').textContent = 'D 是独立实验：只看"交叉对来回倒（反转）"和"同一形态连着出（正转）"两件事，窗口 200 期，比例必须超过 25%+1.96 倍标准误才算数，不超就观望。账本、日志、定时任务全和生产 A 分开，互不影响，也不自动下注。';
   labelizeTables();
 }
 
