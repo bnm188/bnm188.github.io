@@ -1,0 +1,16 @@
+{
+ "engine": "B",
+ "current": {
+  "version": "B-dyn-v1",
+  "params": {},
+  "sinceHits": 24
+ },
+ "history": [
+  {
+   "version": "B-dyn-v1",
+   "at": "2026-12-12 16:49:13 (UTC+8)",
+   "reason": "初始版本：默认参数起步，之后每 200 期结算按复盘调一次",
+   "evidence": {}
+  }
+ ]
+}
