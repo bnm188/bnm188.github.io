@@ -447,11 +447,12 @@ body{overflow-x:hidden}
   <div class="card pred">
     <div class="ttl">
       <span>下 一 期 正 式 预 测</span>
-      <span><span class="lab real">真押 · 已冻结</span></span>
+      <span><span class="lab sim">数据源：原 A 生产（report.json，非 dyn-A）</span> <span class="lab real">真押 · 已冻结</span></span>
     </div>
     <div class="pcells" id="pcells"><div>—</div><div>—</div></div>
     <div class="pprob" id="pprob"></div>
     <div class="pmeta" id="pmeta"></div>
+    <div class="mini" id="dynACross" style="margin-top:9px;padding-top:8px;border-top:1px dashed #24314d"></div>
     <div class="hstrip" id="hitStrip" hidden></div>
   </div>
 
@@ -1249,6 +1250,23 @@ function renderDyn(dyns) {
     });
   }
   const order = ['A', 'B', 'C', 'D'];
+  const dc = $('dynACross');
+  if (dc) {
+    const da = dyns.A;
+    if (da && da.current) {
+      const c = da.current, so = (da.stats || {}).overall || {};
+      dc.innerHTML = '<b style="color:#8fa3c0">对照 dyn-A（独立账本，与上面原 A 是两套，互不覆盖）：</b>第 <b>' + c.qh + '</b> 期 · ' +
+        (c.signal === 'single' ? '单选' : c.signal === 'dual' ? '双选' : '观望') +
+        ((c.picks && c.picks.length) ? ' 押 <b>' + c.picks.join('＋') + '</b>' : '') +
+        ' · 冻结 ' + (String(c.frozenAt || '').slice(11, 19) || '—') +
+        ' · 已出手 ' + (so.n || 0) + ' 次中 ' + (so.hit || 0) + (so.rate != null ? '（' + so.rate + '%）' : '') +
+        ' · <span style="color:#8fa3c0">依据在下面四套面板里点格看</span>';
+    } else if (da) {
+      dc.textContent = '对照 dyn-A：暂无冻结记录（后台每分钟一跑，下一轮自动补）';
+    } else {
+      dc.textContent = '';
+    }
+  }
   const sigTxt = v => v === 'single' ? '单选' : (v === 'dual' ? '双选' : '观望');
   let cmpBar = '';
   const cmp = dyns.cmp;
@@ -1268,9 +1286,10 @@ function renderDyn(dyns) {
     const st = d.stats || {}, c = d.current;
     const rs = (d.recent || []).slice().sort((a, b) => a.qh - b.qh);
     dynRows[k] = rs;
+    const updTxt = d.updatedAt ? String(d.updatedAt).slice(11, 19) : '—';
     const win = rs.filter(e => e.hit === true).length, loss = rs.filter(e => e.hit === false).length;
     const badge = k === 'D' ? '<span class="ver" style="color:#7ee0a3;border-color:#2b5b43">正式动态D</span>' : '';
-    const head = '<div class="dynhd"><b>' + (d.engineName || k) + '</b><span class="ver">' + (d.version || '') + '</span>' + badge + '<span class="adj">已调参 ' + (d.adjustCount || 0) + ' 次 · 账本链 ' + (d.chainOk ? '正常' : '异常') + '</span></div>';
+    const head = '<div class="dynhd"><b>' + (d.engineName || k) + '</b><span class="ver">' + (d.version || '') + '</span>' + badge + '<span class="adj">已调参 ' + (d.adjustCount || 0) + ' 次 · 账本链 ' + (d.chainOk ? '正常' : '异常') + ' · 更新 ' + updTxt + '</span></div>';
     let cur = '<div class="mini" style="line-height:1.9">';
     if (c) cur += '已冻结第 <b>' + c.qh + '</b> 期 · 出手 <b>' + sigTxt(c.signal) + '</b>' +
       ((c.picks && c.picks.length) ? '　押 <b>' + c.picks.join('＋') + '</b>' : '') +
