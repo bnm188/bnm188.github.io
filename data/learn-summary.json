@@ -1,0 +1,49 @@
+{
+ "at": "2026-12-12 22:56:08 (UTC+8)",
+ "series": 20364,
+ "from": 3497394,
+ "to": 3517757,
+ "engines": {
+  "A": {
+   "settled": 119,
+   "acted": 115,
+   "newRecords": 0,
+   "lastQh": 3517756
+  },
+  "B": {
+   "settled": 119,
+   "acted": 0,
+   "newRecords": 0,
+   "lastQh": 3517756
+  },
+  "C": {
+   "settled": 119,
+   "acted": 119,
+   "newRecords": 0,
+   "lastQh": 3517756
+  },
+  "D": {
+   "settled": 119,
+   "acted": 0,
+   "newRecords": 0,
+   "lastQh": 3517756
+  }
+ },
+ "candidates": {
+  "evaluated": 33,
+  "passed": 0,
+  "total": 0,
+  "control": "大双+小单"
+ },
+ "shadow": {
+  "control": "大双+小单",
+  "entries": 20363,
+  "hits": 10891,
+  "rate": 53.48,
+  "newEntries": 1
+ },
+ "market": {
+  "n": 20364,
+  "controlRate": 53.48
+ }
+}
