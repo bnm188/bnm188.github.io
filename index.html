@@ -148,6 +148,18 @@ td.num{text-align:right}
 .lh-虎{background:#2f9bff;color:#fff}
 .lh-合{background:#a56cff;color:#fff}
 .hit{color:var(--green);font-weight:700}
+/* 跟投记录条：绿=对 红=错 灰=待开 */
+.hstrip{margin-top:12px;padding-top:11px;border-top:1px dashed #243149;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.hstrip .hsl{font-size:12.5px;color:#cfd9ea;white-space:nowrap}
+.hstrip .hsl em{font-style:normal;color:#8fa3c0;font-size:11.5px;margin-left:5px}
+.hstrip .hsq{flex:1 1 240px;min-width:0;display:flex;flex-wrap:wrap;gap:4px}
+.hdot{width:14px;height:14px;border-radius:4px;flex:0 0 auto}
+.hdot.ok{background:#17914c;border:1px solid #2fbf72}
+.hdot.bad{background:#a12a30;border:1px solid #e25057}
+.hdot.pd{background:#26313f;border:1px solid #3b4a63}
+.hstrip .hst{font-size:12.5px;color:#cfd9ea;white-space:nowrap}
+.hstrip .hst .ok{color:var(--green);font-weight:700}
+.hstrip .hst .bad{color:#ff6b6b;font-weight:700}
 .miss{color:var(--red);font-weight:700}
 
 /* 折叠 */
@@ -322,6 +334,9 @@ body{overflow-x:hidden}
 }
 @media (max-width:640px){
   body{font-size:15px;line-height:1.7}
+  .hstrip{gap:6px 8px}
+  .hstrip .hsq{gap:3px}
+  .hdot{width:12px;height:12px;border-radius:3px}
   .wrap{padding:10px 10px 36px}
   h1{font-size:17.5px;letter-spacing:.2px}
   .sub{font-size:12.5px;line-height:1.7;color:#93a3bd}
@@ -423,6 +438,7 @@ body{overflow-x:hidden}
     <div class="pcells" id="pcells"><div>—</div><div>—</div></div>
     <div class="pprob" id="pprob"></div>
     <div class="pmeta" id="pmeta"></div>
+    <div class="hstrip" id="hitStrip" hidden></div>
   </div>
 
   <details class="morebox" id="morePanel">
@@ -878,6 +894,8 @@ async function load() {
       (e.hit ? '<span class="hit">中</span>' : '<span class="miss">错</span>') + '</td></tr>';
   }).join('') || '<tr><td colspan="4" class="mini">账本还没结算记录</td></tr>';
 
+  renderHitStrip(rep);
+
   const R30 = rep && rep.recent30;
   if (R30) {
     $('r30head').textContent = '统计范围 第 ' + R30.from + ' ~ 第 ' + R30.to + ' 期，共 ' + R30.n + ' 局真实开奖。偏离 = 这 30 局占比 减 历史常年占比；正常波动线 = ±1.96 倍标准误，超出这条线才算"真偏了"。';
@@ -932,6 +950,29 @@ function labelizeTables() {
   });
 }
 function zCls(z) { return Math.abs(z) >= 1.96 ? 'style="color:#ff9b9b;font-weight:600"' : ''; }
+function renderHitStrip(rep) {
+  const box = $('hitStrip'); if (!box) return;
+  const all = ((rep && rep.ledgerRecent) || []).slice();
+  if (!all.length) { box.hidden = true; return; }
+  all.sort((a, b) => (a.qh || 0) - (b.qh || 0));
+  const N = window.innerWidth < 560 ? 20 : 30;
+  const rs = all.slice(-N);
+  const dots = rs.map(e => {
+    const cls = e.hit === true ? 'ok' : (e.hit === false ? 'bad' : 'pd');
+    const cell = (e.actual && e.actual.cell) ? e.actual.cell : '待开';
+    const t = e.qh + ' 押' + e.label + ' 开' + cell + ' ' + (e.hit === true ? '中' : (e.hit === false ? '错' : '待开'));
+    return '<span class="hdot ' + cls + '" title="' + t + '"></span>';
+  }).join('');
+  const win = rs.filter(e => e.hit === true).length;
+  const loss = rs.filter(e => e.hit === false).length;
+  const done = win + loss;
+  const rate = done ? (win / done * 100) : null;
+  box.innerHTML = '<div class="hsl">跟投记录<em>最近 ' + rs.length + ' 期 · 绿对 红错</em></div>' +
+    '<div class="hsq">' + dots + '</div>' +
+    '<div class="hst">' + (done ? ('<span class="ok">中 ' + win + '</span> / <span class="bad">错 ' + loss + '</span> · 命中 ' + rate.toFixed(1) + '%') : '<span class="mini">还没有结算</span>') + '</div>';
+  box.hidden = false;
+}
+
 function renderShapePanel(shp) {
   if (!shp || !shp.cells) { $('shHead').textContent = '形态数据还没生成（后台下一轮自动补）'; return; }
   $('shHead').textContent = '数据截止 第 ' + shp.qh + ' 期　·　实时序列 ' + shp.recentN + ' 期（' + shp.source + '）　·　更新 ' + shp.updatedAt + '　·　只读展示，不改变生产预测';
