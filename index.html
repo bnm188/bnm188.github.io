@@ -155,7 +155,7 @@ details{margin-top:12px;background:var(--card);border:1px solid var(--line);bord
 summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
 summary::-webkit-details-marker{display:none}
 summary .r{color:var(--dim);font-size:12px}
-summary .arw{transition:transform .2s;color:var(--dim);font-size:12px}
+summary .arw{transition:transform .2s;color:var(--dim);font-size:12px;display:inline-block}
 details[open]>summary .arw{transform:rotate(180deg)}
 .dbody{padding:0 16px 16px}
 /* 总折叠：成绩明细与说明（默认收起，点开里面还是逐项折叠） */
@@ -168,6 +168,15 @@ details[open]>summary .arw{transform:rotate(180deg)}
 #alertBar{display:none}
 #alertBar.on{display:block;background:#3b1313;border:1px solid #8a2f2f;border-left:4px solid #ff5a5a;color:#ffc9c9;padding:11px 13px;border-radius:11px;font-size:13.5px;line-height:1.85;margin:0 0 12px;box-shadow:0 4px 18px rgba(255,60,60,.14)}
 #alertBar .ti{color:#ff9292;font-weight:700}
+/* 折叠条统一：右侧给个"展开/收起"字样，箭头跟着翻 */
+.foldtxt{font-style:normal;font-size:11.5px;color:#8fa3c0;margin-right:7px;letter-spacing:.3px}
+details:not([open])>summary .foldtxt::after{content:"展开"}
+details[open]>summary .foldtxt::after{content:"收起"}
+/* 缺口块改成和另两块一样的卡片样式，只留标题字是黄的 */
+.warnbar.gapbar{background:#0f1726;border-color:#233149}
+.warnbar.gapbar>details>summary>span{color:#ffc861}
+.warnbar.gapbar>details>summary{min-height:32px;align-items:center}
+.warnbar.gapbar>details>summary>.gatail{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 /* 缺口告警：默认只露一行摘要，点开才看明细 */
 .gapbar{padding:9px 12px}
 .gapbar>details{background:transparent;border:0;border-radius:0;margin:0;overflow:visible}
@@ -418,7 +427,7 @@ body{overflow-x:hidden}
   <div id="warnBox"></div>
 
   <details id="shapePanel">
-    <summary><span>形态分析面板 <span class="lab sim">只读</span></span><span class="r">四格频率 · 形态 · 形态×组合 <i class="arw">▾</i></span></summary>
+    <summary><span>形态分析面板 <span class="lab sim">只读</span></span><span class="r">四格频率 · 形态 · 形态×组合 <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
     <div class="dbody">
       <div class="mini" id="shHead" style="margin-bottom:10px"></div>
       <div class="tablewrap"><table><thead><tr><th>四格</th><th class="num">近20</th><th class="num">近50</th><th class="num">近100</th><th class="num">近500</th><th class="num">长期基线</th><th class="num">模型概率</th><th class="num">z(100)</th><th class="num">排</th><th>趋势</th><th>异动</th></tr></thead>
@@ -438,7 +447,7 @@ body{overflow-x:hidden}
   </details>
 
   <details id="shadowPanel">
-    <summary><span>动态模型实战 <span class="lab sim">影子账本</span></span><span class="r">和生产同一批期数，各押各的 <i class="arw">▾</i></span></summary>
+    <summary><span>动态模型实战 <span class="lab sim">影子账本</span></span><span class="r">和生产同一批期数，各押各的 <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
     <div class="dbody">
       <div class="grid3" id="shwGrid"></div>
       <div style="margin-top:10px" id="shwCur"></div>
@@ -729,8 +738,8 @@ async function load() {
   if (gp && gp.totalMissing > 0) {
     const segs = (gp.segments || []).slice().reverse();
     const ls = segs[0] || {};
-    warn += '<div class="warnbar gapbar" style="border-color:rgba(255,196,0,.45);background:rgba(255,196,0,.07)">' +
-      '<details><summary><span>开奖缺口：共 <b>' + gp.count + '</b> 处、<b>' + gp.totalMissing + '</b> 期没有预测记录</span><i class="garw">▾</i></summary>' +
+    warn += '<div class="warnbar gapbar">' +
+      '<details><summary><span>开奖缺口：共 <b>' + gp.count + '</b> 处、<b>' + gp.totalMissing + '</b> 期没有预测记录</span><span class="gatail"><i class="foldtxt"></i><i class="garw">▾</i></span></summary>' +
       '<div class="gapbody">缺口期不计入命中率，不补造预测，已冻结的预测不改。' +
       (ls.from ? '最近一处 ' + ls.from + ' → ' + ls.to + '，缺 ' + ls.count + ' 期，首次记录 ' + ls.detectedAt + '。' : '') +
       '<div style="margin-top:6px">' +
