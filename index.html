@@ -498,7 +498,7 @@ body{overflow-x:hidden}
   </details>
 
   <details id="dPanel">
-    <summary><span>正反转实验 D <span class="lab sim">独立账本</span></span><span class="r">正转/反转 · 单选/双选/观望 <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
+    <summary><span>旧 D 实验 <span class="lab sim">已停跑 · 历史实验记录</span></span><span class="r">旧 D 已于 2026-12-12 停跑，18 期全部观望 · 成绩单独记账，不计入正式 dyn-D <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
     <div class="dbody">
       <div class="mini" id="dCur" style="line-height:1.9">加载中…</div>
       <div class="grid3" id="dGrid" style="margin-top:10px"></div>
@@ -741,7 +741,7 @@ let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache 
 async function load() {
   let rep = null, recent = null, live = null;
   // 开奖、后台成绩、后台运行状态同时拉：谁先回来先用谁，不让慢的那个拖住开奖显示
-  const [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500), jFast('shape.json', 2600), jFast('shadow-ledger.json', 2600), jFast('d-report.json', 2600), jFast('dyn-a-report.json', 2600), jFast('dyn-b-report.json', 2600), jFast('dyn-c-report.json', 2600), jFast('dyn-d-report.json', 2600)]);
+  const [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500), jFast('shape.json', 2600), jFast('shadow-ledger.json', 2600), jFast('d-report.json', 2600), jFast('dyn-a-report.json', 2600), jFast('dyn-b-report.json', 2600), jFast('dyn-c-report.json', 2600), jFast('dyn-d-report.json', 2600), jFast('dyn-compare.json', 2600)]);
   rep = r1.status === 'fulfilled' ? (r1.value || repCache) : repCache;
   if (r1.status === 'fulfilled' && r1.value) repCache = r1.value;
   live = r2.status === 'fulfilled' ? r2.value : null;
@@ -754,7 +754,8 @@ async function load() {
     A: (r8 && r8.status === 'fulfilled') ? (r8.value || null) : null,
     B: (r9 && r9.status === 'fulfilled') ? (r9.value || null) : null,
     C: (r10 && r10.status === 'fulfilled') ? (r10.value || null) : null,
-    D: (r11 && r11.status === 'fulfilled') ? (r11.value || null) : null
+    D: (r11 && r11.status === 'fulfilled') ? (r11.value || null) : null,
+    cmp: (r12 && r12.status === 'fulfilled') ? (r12.value || null) : null
   };
   if (!live) recent = await jFast('draws_recent.json', 2500);
   if (!rep && !live) {
@@ -1248,6 +1249,18 @@ function renderDyn(dyns) {
   }
   const order = ['A', 'B', 'C', 'D'];
   const sigTxt = v => v === 'single' ? '单选' : (v === 'dual' ? '双选' : '观望');
+  let cmpBar = '';
+  const cmp = dyns.cmp;
+  if (cmp) {
+    const one = (k, name) => {
+      const v = cmp[k]; if (!v) return '';
+      return '<span style="color:#8fa3c0">' + name + '</span>：' + (v.settled ? v.settled + ' 出 ' + v.hit + ' 中' + (v.rate != null ? '（' + v.rate + '%）' : '') : '0 出') ;
+    };
+    cmpBar = '<div class="mini" style="margin-bottom:8px;line-height:1.9;padding:8px 10px;border:1px dashed #24314d;border-radius:10px">' +
+      '<b>对比快照 ' + (cmp.date || '') + '</b>（只记样本和成绩，不作有效性结论）<br>' +
+      one('dyn-a', 'dyn-A') + '　' + one('dyn-b', 'dyn-B') + '　' + one('dyn-c', 'dyn-C') + '　' + one('dyn-d', 'dyn-D') +
+      '<br>' + one('old-d', '旧D（已停，历史实验）') + '　' + one('prod-a', '生产A（原状）') + '</div>';
+  }
   const parts = order.map(k => {
     const d = dyns[k];
     if (!d) return '<div class="dynbox" data-set="' + k + '"><div class="dynhd"><b>' + k + '</b><span class="adj">还没出数据（后台每分钟一跑，下一轮自动补）</span></div></div>';
@@ -1255,7 +1268,8 @@ function renderDyn(dyns) {
     const rs = (d.recent || []).slice().sort((a, b) => a.qh - b.qh);
     dynRows[k] = rs;
     const win = rs.filter(e => e.hit === true).length, loss = rs.filter(e => e.hit === false).length;
-    const head = '<div class="dynhd"><b>' + (d.engineName || k) + '</b><span class="ver">' + (d.version || '') + '</span><span class="adj">已调参 ' + (d.adjustCount || 0) + ' 次 · 账本链 ' + (d.chainOk ? '正常' : '异常') + '</span></div>';
+    const badge = k === 'D' ? '<span class="ver" style="color:#7ee0a3;border-color:#2b5b43">正式动态D</span>' : '';
+    const head = '<div class="dynhd"><b>' + (d.engineName || k) + '</b><span class="ver">' + (d.version || '') + '</span>' + badge + '<span class="adj">已调参 ' + (d.adjustCount || 0) + ' 次 · 账本链 ' + (d.chainOk ? '正常' : '异常') + '</span></div>';
     let cur = '<div class="mini" style="line-height:1.9">';
     if (c) cur += '已冻结第 <b>' + c.qh + '</b> 期 · 出手 <b>' + sigTxt(c.signal) + '</b>' +
       ((c.picks && c.picks.length) ? '　押 <b>' + c.picks.join('＋') + '</b>' : '') +
@@ -1275,15 +1289,23 @@ function renderDyn(dyns) {
     const strip = '<div class="hstrip"><details><summary><span class="hsl">出手记录<em>最近 ' + rs.length + ' 期 · 绿对红错 · 点格子看依据</em></span>' +
       '<span class="hst">' + (rs.length ? ('<span class="ok">中 ' + win + '</span> / <span class="bad">错 ' + loss + '</span>') : '<span class="mini">还没出手</span>') +
       '<i class="foldtxt"></i><i class="arw">▾</i></span></summary><div class="hsq">' + dots + '</div></details></div>';
+    const ev = (d.lastAdjust || {}).evidence || {};
+    const evTxt = (ev.evalWindow != null)
+      ? '（当时窗口 ' + ev.evalWindow + ' 次出手，中 ' + ev.wins + ' 丢 ' + ev.losses + (ev.stepLimited ? '，样本偏少按规定小幅调' : (ev.baseline ? '，建立基线' : '')) + '）'
+      : '';
     const la = d.lastAdjust
-      ? '<div class="mini" style="margin-top:6px">最近一次调参：<b>' + d.lastAdjust.version + '</b> · ' + d.lastAdjust.at + ' · ' + d.lastAdjust.reason + ((d.lastAdjust.evidence && d.lastAdjust.evidence.hitRate != null) ? '（当时窗口命中 ' + d.lastAdjust.evidence.hitRate + '%）' : '') + '</div>'
+      ? '<div class="mini" style="margin-top:6px">最近一次调参：<b>' + d.lastAdjust.version + '</b> · ' + d.lastAdjust.at + ' · ' + d.lastAdjust.reason + evTxt + '</div>'
       : '<div class="mini" style="margin-top:6px">还没到调参点（每 50 期结算，按复盘结果调一次参数并记版本）</div>';
-    return '<div class="dynbox" data-set="' + k + '">' + head + cur + stats + strip + la + '</div>';
+    const skipLine = d.lastSkip
+      ? '<div class="mini" style="margin-top:4px;color:#d9a441">上次到 50 期评估点：' + (d.lastSkip.reason || '') + '（按动态调整保护跳过，没动参数）</div>'
+      : '';
+    const dNote = k === 'D' ? '<div class="mini" style="margin-top:4px;color:#8fa3c0">旧 D 已停跑，18 期历史实验单独记账，不计入本套</div>' : '';
+    return '<div class="dynbox" data-set="' + k + '">' + head + cur + stats + strip + la + skipLine + dNote + '</div>';
   }).join('');
-  const s = order.map(k => { const d = dyns[k]; if (!d) return k + ':none'; const c = d.current; return k + ':' + (c ? c.qh + c.signal + c.picks.join('+') : 'none') + ':' + (d.version || '') + ':' + ((d.recent || []).length) + ':' + ((d.stats || {}).total || 0); }).join('|');
+  const s = order.map(k => { const d = dyns[k]; if (!d) return k + ':none'; const c = d.current; return k + ':' + (c ? c.qh + c.signal + c.picks.join('+') : 'none') + ':' + (d.version || '') + ':' + ((d.recent || []).length) + ':' + ((d.stats || {}).total || 0) + ':' + (d.adjustCount || 0); }).join('|') + '|cmp:' + ((dyns.cmp || {}).date || '');
   if (s === dynSig) return;
   dynSig = s;
-  host.innerHTML = parts;
+  host.innerHTML = cmpBar + parts;
 }
 
 let loading = false;
