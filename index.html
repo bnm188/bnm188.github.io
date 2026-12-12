@@ -450,6 +450,7 @@ body{overflow-x:hidden}
       <span><span class="lab sim">数据源：原 A 生产（report.json，非 dyn-A）</span> <span class="lab real">真押 · 已冻结</span></span>
     </div>
     <div class="pcells" id="pcells"><div>—</div><div>—</div></div>
+    <div class="mini" id="srcTag" style="margin-top:6px;color:#8fa3b8">预测来源：ABCD 四套独立计算 → 综合决策引擎 synth-v1 → 本期唯一正式预测</div>
     <div class="pprob" id="pprob"></div>
     <div class="pmeta" id="pmeta"></div>
     <div class="mini" id="dynACross" style="margin-top:9px;padding-top:8px;border-top:1px dashed #24314d"></div>
@@ -700,6 +701,18 @@ async function jFast(name, ms) {
   } catch (e) { /* 这轮没拿到就算了 */ }
   return null;
 }
+// 综合预测：Pages 与 raw 并发，谁新用谁（raw 秒级先到，Pages 兜底）
+async function jSynth(ms) {
+  const t = Date.now() + '-' + Math.random().toString(36).slice(2);
+  const grab = async (url) => {
+    try { const r = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(ms || 2600) }); if (r.ok) return await r.json(); } catch (e) { }
+    return null;
+  };
+  const [a, b] = await Promise.all([grab('./data/synth-report.json?t=' + t), grab(RAW + 'synth-report.json?t=' + t)]);
+  if (!a) return b;
+  if (!b) return a;
+  return (String(b.updatedAt || '') > String(a.updatedAt || '')) ? b : a;
+}
 async function j(name) {
   const t = Date.now() + '-' + Math.random().toString(36).slice(2);   // 每次唯一，专治缓存
   try {
@@ -743,7 +756,7 @@ let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache 
 async function load() {
   let rep = null, recent = null, live = null;
   // 开奖、后台成绩、后台运行状态同时拉：谁先回来先用谁，不让慢的那个拖住开奖显示
-  const [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500), jFast('shape.json', 2600), jFast('shadow-ledger.json', 2600), jFast('d-report.json', 2600), jFast('dyn-a-report.json', 2600), jFast('dyn-b-report.json', 2600), jFast('dyn-c-report.json', 2600), jFast('dyn-d-report.json', 2600), jFast('dyn-compare.json', 2600), jFast('consensus-report.json', 2600)]);
+  const [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500), jFast('shape.json', 2600), jFast('shadow-ledger.json', 2600), jFast('d-report.json', 2600), jFast('dyn-a-report.json', 2600), jFast('dyn-b-report.json', 2600), jFast('dyn-c-report.json', 2600), jFast('dyn-d-report.json', 2600), jFast('dyn-compare.json', 2600), jFast('consensus-report.json', 2600), jSynth(2600)]);
   rep = r1.status === 'fulfilled' ? (r1.value || repCache) : repCache;
   if (r1.status === 'fulfilled' && r1.value) repCache = r1.value;
   live = r2.status === 'fulfilled' ? r2.value : null;
@@ -872,6 +885,32 @@ async function load() {
       isCons: true, watch: c2.length !== 2
     };
   }
+  // —— 综合决策 synth-v1 优先：四套合成后的唯一正式预测 ——
+  const SYNR = (r14 && r14.status === 'fulfilled') ? (r14.value || null) : null;
+  const SYN = SYNR && SYNR.current ? SYNR.current : null;
+  const LATESTQH = live && live[0] ? live[0].qh : (rep && rep.latest ? rep.latest.qh : 0);
+  let synNote = '';
+  if (SYN && SYN.qh) {
+    const c2 = SYN.cells || [];
+    const usable = !SYN.settled && (+SYN.qh) > (+LATESTQH || 0);
+    if (usable) {
+      N = {
+        qh: SYN.qh,
+        cells: c2.length ? c2 : ['观望', '观望'],
+        prob: (SYN.conf || 0) / 100,
+        createdAt: SYN.frozenAt || '',
+        shape: (OLDN && OLDN.shape) || {},
+        basis: null, sample: 0,
+        isSynth: true,
+        watch: (SYN.watch === true) || c2.length === 0,
+        syn: SYN, synReport: SYNR
+      };
+    } else {
+      synNote = SYN.settled
+        ? ('综合第 ' + SYN.qh + ' 期已开奖' + (SYN.hit === true ? '，押中' : (SYN.hit === false ? '，没押中' : '')) + '，下一期正在算')
+        : ('综合引擎正在算第 ' + ((+LATESTQH || 0) + 1) + ' 期，先显示对照基准');
+    }
+  }
   if (N) {
     const latestQh = live && live[0] ? live[0].qh : (rep && rep.latest ? rep.latest.qh : 0);
     const lag = latestQh ? latestQh - N.qh : 0;
@@ -882,11 +921,17 @@ async function load() {
       $('pprob').innerHTML = '<span class="expbadge">已过期 · 不作数</span> 这条是第 ' + N.qh +
         ' 期的预测，现在已开到第 ' + latestQh + ' 期，后台没跟上，别拿它当下一期';
       $('pprob').style.color = '#ffb3b3';
+    } else if (N.isSynth && N.watch) {
+      $('pprob').textContent = '本期观望：' + ((N.syn && N.syn.reason) || '四套证据不足，不硬凑预测');
+      $('pprob').style.color = '';
     } else if (N.watch) {
       $('pprob').textContent = '四套这期都观望，不出手';
       $('pprob').style.color = '';
     } else if (lag === 1 || lag === 0) {
       $('pprob').textContent = '这一期已经开奖，等后台结算成绩';
+      $('pprob').style.color = '';
+    } else if (N.isSynth) {
+      $('pprob').textContent = '综合置信度 ' + pct0(N.prob) + '（ABCD 四套合成，不是单套打分）';
       $('pprob').style.color = '';
     } else {
       $('pprob').textContent = '模型概率估计 ' + pct0(N.prob) + '（模型打分，不是实测命中率）';
@@ -916,9 +961,28 @@ async function load() {
       if (cons && cons.stats) consTxt += ' ｜ 共识累计 ' + (cons.stats.hit || 0) + '/' + (cons.stats.settled || 0) + ' 命中 ' + (cons.stats.rate == null ? '—' : cons.stats.rate + '%');
       if (consLegacy && consLegacy.cells) consTxt += ' ｜ 老引擎同期：' + consLegacy.cells.join('＋') + ' ' + (consLegacy.prob * 100).toFixed(1) + '%';
     }
-    $('pmeta').textContent = '押第 ' + N.qh + ' 期 · 冻结于 ' + (N.createdAt || '—').slice(11, 19) +
+    let synTxt = '';
+    if (N.isSynth && N.syn) {
+      const SY = N.syn, RR = N.synReport || {};
+      const mem = SY.inputs || {};
+      const bits = ['A', 'B', 'C', 'D'].map(k => {
+        const x = mem[k] || {};
+        const w = (SY.weights && SY.weights[k] != null) ? SY.weights[k] : 0;
+        return k + ((x.signal === 'watch' || !x.picks || !x.picks.length) ? '观望(弃权)' : ('押' + x.picks.join('＋') + '·权重' + w.toFixed(2)));
+      });
+      const stTxt = N.watch ? '状态：观望·不出手' : '状态：已冻结·待开奖';
+      synTxt = ' ｜ 四套合成 ' + (SY.version || 'synth-v1') + '：' + bits.join(' / ') +
+        ' ｜ 有效证据 ' + (SY.effectiveWeight == null ? '—' : SY.effectiveWeight.toFixed(2)) +
+        ' ｜ 相关簇 ' + ((SY.clusters || []).join('、') || '—') +
+        ' ｜ ' + stTxt +
+        ' ｜ 综合累计 ' + ((RR.stats && RR.stats.hit) || 0) + '/' + ((RR.stats && RR.stats.settled) || 0) +
+        ((RR.stats && RR.stats.rate != null) ? ' ' + RR.stats.rate + '%' : '') +
+        (SY.legacy && SY.legacy.cells ? ' ｜ 对照基准·老引擎：' + SY.legacy.cells.join('＋') + ' ' + (SY.legacy.prob * 100).toFixed(1) + '%' : '');
+    }
+    $('pmeta').textContent = '押第 ' + N.qh + ' 期 · ' + (N.isSynth ? '综合冻结于 ' : '冻结于 ') + (N.createdAt || '—').slice(11, 19) +
       ' · 数据截止 第 ' + (dv.to || '—') + ' 期 · 上期 ' + (s.lastCell || '—') + ' 连' + (s.streak || '—') + '把 · ' +
-      (s.shapeName || '—') + ' · 相似样本 ' + (N.sample || 0) + ' 期' + basisTxt + consTxt;
+      (s.shapeName || '—') + ' · ' + (N.isSynth ? '四套合成' : ('相似样本 ' + (N.sample || 0) + ' 期')) +
+      basisTxt + consTxt + synTxt + (synNote ? (' ｜ ' + synNote) : '');
   } else {
     $('pcells').className = 'pcells';
     $('pcells').innerHTML = '<div>—</div><div>—</div>';
