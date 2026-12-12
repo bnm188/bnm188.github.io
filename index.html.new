@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PC28 实时预测台</title>
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PC28 实时预测台">
+<meta property="og:description" content="历史 2 万期数据、逐期冻结预测、真账实盘成绩，形态分析与动态模型同台对照。">
+<meta property="og:image" content="https://bnm188.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#0b1220;--card:#131c2e;--card2:#0f1829;--line:#22304a;
+  --txt:#eaf0fb;--dim:#8494b0;--red:#ff4d4f;--blue:#2f9bff;--gold:#ffc861;--green:#2ecc71;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1150px;margin:0 auto;padding:12px 12px 40px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 2px 12px;flex-wrap:wrap}
+h1{font-size:16px;margin:0;font-weight:600;display:flex;align-items:center;gap:8px}
+.brandico{width:30px;height:30px;display:block;flex:0 0 auto;border-radius:8px}
+.sub{color:var(--dim);font-size:12px;margin-top:3px}
+.badge{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);color:var(--dim)}
+.badge.good{border-color:#245c3d;color:#59d68f;background:#0f2718}
+.badge.warn{border-color:#6b4a1c;color:#f0b45a;background:#2a2013}
+
+.top{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+
+/* 倒计时卡 */
+.cd{background:linear-gradient(160deg,#1a1508,#141a26);border-color:#4a3a12}
+.cd .ttl{font-size:13px;color:var(--gold);display:flex;justify-content:space-between}
+.cd .big{font-size:38px;font-weight:800;color:var(--gold);letter-spacing:1px;margin:10px 0 4px;font-variant-numeric:tabular-nums}
+.cd .big small{font-size:14px;font-weight:500;margin-left:2px;opacity:.75}
+.cd .bar{height:6px;border-radius:4px;background:#2a2415;overflow:hidden;margin:12px 0 8px}
+.cd .bar i{display:block;height:100%;background:linear-gradient(90deg,#8a6a1e,#ffc861);width:0;transition:width .4s linear}
+.cd .foot{display:flex;justify-content:space-between;font-size:12px;color:#b79a5a}
+
+/* 最新开奖卡 */
+.last .ttl{font-size:13px;color:var(--dim);display:flex;justify-content:space-between;align-items:center}
+.last .qh{font-size:15px;font-weight:600;color:#cfd9ea}
+.nums{display:flex;align-items:center;gap:8px;margin:14px 0 6px;flex-wrap:wrap}
+.nb{width:46px;height:52px;border-radius:10px;background:#0a1120;border:1px solid #2a3a5a;
+    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800}
+.op{font-size:18px;color:#5a6b88}
+.sumbox{min-width:56px;height:52px;border-radius:10px;background:#0a1120;border:1px solid #2a3a5a;
+    display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;padding:0 10px}
+.tag2{min-width:46px;height:52px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff}
+.tag2.r{background:var(--red)}
+.tag2.b{background:var(--blue)}
+.meta{font-size:12px;color:var(--dim)}
+
+/* 预测卡 */
+.pred{margin-top:12px;padding:16px}
+.pred .ttl{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim)}
+.lab{font-size:11px;padding:2px 8px;border-radius:6px;font-weight:600}
+.lab.real{background:rgba(46,204,113,.15);color:#59d68f;border:1px solid #245c3d}
+.lab.sim{background:rgba(139,152,168,.12);color:#9aa7b6;border:1px solid #3a4552}
+.pcells{display:flex;gap:12px;margin:12px 0 8px}
+.pcells div{flex:1;text-align:center;font-size:34px;font-weight:800;padding:14px 0;border-radius:14px;
+  background:#0a1120;border:1px solid #2a3a5a;
+  font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.02em;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px rgba(0,0,0,.55);-webkit-font-smoothing:antialiased}
+.pcells .o{color:var(--red)}.pcells .e{color:var(--blue)}
+.pprob{font-size:13px;color:var(--gold)}
+.pmeta{font-size:12px;color:var(--dim);margin-top:4px}
+
+/* 表 */
+.listcard{margin-top:12px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:640px}
+th,td{padding:9px 8px;text-align:left;border-bottom:1px solid #1a2536;white-space:nowrap}
+th{color:var(--dim);font-weight:500;font-size:12px}
+td{height:56px}
+td.num{text-align:right}
+.qhc{font-weight:700;font-size:14.5px}
+.tm{font-variant-numeric:tabular-nums;color:#7f8ea8}
+.nm{font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.nm b{color:#fff}
+.mini{font-size:12px;color:var(--dim)}
+.minib{display:inline-block;padding:2px 6px;border-radius:6px;font-size:13px;font-weight:700;line-height:1.5;text-align:center;margin-right:2px}
+.minib.r{background:#ff4d4f;color:#fff}
+.minib.b{background:#2f9bff;color:#fff}
+.minib.lb{background:#3aa0ff;color:#fff}
+/* 形态：彩色文字 */
+.fm{display:inline-block;padding:2px 10px;border-radius:7px;font-size:13px;font-weight:700}
+.fm-杂六{color:#4ade80;background:rgba(74,222,128,.13)}
+.fm-对子{color:#f5b544;background:rgba(245,181,68,.14)}
+.fm-顺子{color:#c085ff;background:rgba(192,133,255,.14)}
+.fm-豹子{color:#ff7b7d;background:rgba(255,123,125,.15)}
+
+/* ===== 历史开奖记录（纯只读展示，不碰任何账本与预测） ===== */
+.histtip{font-size:12px;color:var(--dim);line-height:1.7;padding:4px 0 10px}
+.histtip.err{color:#ffb3b3}
+.histstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:12px}
+.hs{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+.hs .k{font-size:11px;color:var(--dim);line-height:1.5}
+.hs .v{font-size:15px;font-weight:800;color:#eaf0fb;font-variant-numeric:tabular-nums;margin-top:3px}
+.hs .bar{height:5px;border-radius:3px;background:#1b2740;margin-top:7px;overflow:hidden;display:flex}
+.hs .bar i{display:block;height:100%}
+.hs .lg{display:flex;justify-content:space-between;font-size:10.5px;color:#93a3bd;margin-top:5px;font-variant-numeric:tabular-nums}
+.histtbl tbody tr{cursor:pointer}
+.histtbl tbody tr:hover td{background:rgba(47,155,255,.07)}
+.histtbl tbody tr.on td{background:rgba(47,155,255,.14)}
+.hpager{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:12px;font-size:12px;color:#93a3bd}
+.hpager button{background:#16223a;border:1px solid #2a3a5a;color:#cfd9ea;border-radius:7px;padding:5px 10px;font-size:12px;line-height:1.5;cursor:pointer;font-variant-numeric:tabular-nums}
+.hpager button[disabled]{opacity:.35;cursor:default}
+.hpager button.on{background:#1f3a63;border-color:#3d6ba8;color:#fff;font-weight:700}
+.hpager .pg-in{width:58px;background:#0a1120;border:1px solid #2a3a5a;color:#eaf0fb;border-radius:7px;padding:4px 6px;font-size:12px;text-align:center;font-variant-numeric:tabular-nums}
+.hpager .pg-txt{white-space:nowrap;color:#cfd9ea}
+.histdet{margin-top:12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:12px}
+.histdet .hd-t{font-size:12.5px;color:#93a3bd}
+.histdet .hd-nums{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:10px 0 9px}
+.histdet .hdnb{min-width:30px;height:33px;padding:0 8px;border-radius:8px;background:#0a1120;border:1px solid #2a3a5a;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.histdet .hds{background:#101a2c;border-color:#3a4d70;color:#ffe08a}
+.histdet .hd-op{color:#5a6b88;font-size:15px}
+.histdet .hd-tags{font-size:12.5px;color:#cfd9ea;line-height:2}
+.histdet .hd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}
+.hd-cell{background:#0a1120;border:1px solid #22304a;border-radius:9px;padding:7px 9px}
+.hd-cell .k{font-size:10.5px;color:#93a3bd}
+.hd-cell .v{font-size:14.5px;font-weight:800;color:#eaf0fb;font-variant-numeric:tabular-nums;margin-top:2px}
+.histdet .hd-sub{font-size:11.5px;color:#93a3bd;margin-top:10px;line-height:1.9}
+.histdet .hd-sub b{color:#cfd9ea}
+@media (min-width:901px){
+  .histtbl{table-layout:fixed}
+  .histtbl th:nth-child(1),.histtbl td:nth-child(1){width:20%}
+  .histtbl th:nth-child(2),.histtbl td:nth-child(2){width:16%}
+  .histtbl th:nth-child(3),.histtbl td:nth-child(3){width:26%}
+  .histtbl th:nth-child(4),.histtbl td:nth-child(4){width:20%}
+  .histtbl th:nth-child(5),.histtbl td:nth-child(5){width:18%}
+  .histtbl td{height:48px;padding:8px 10px}
+}
+@media (min-width:641px) and (max-width:900px){.histstats{grid-template-columns:repeat(3,1fr)}}
+/* 位置 */
+.pos{display:inline-block;padding:2px 9px;border-radius:6px;font-size:12.5px;font-weight:600}
+.pos-edge{background:rgba(47,155,255,.16);color:#7cc0ff}
+.pos-mid{color:#8f9db4}
+/* 极值 */
+.ext-min{color:#5fb8ff;font-weight:700}
+.ext-max{color:#ff7b7d;font-weight:700}
+/* 龙虎 */
+.lh{display:inline-block;min-width:30px;text-align:center;padding:2px 8px;border-radius:7px;font-size:13px;font-weight:800}
+.lh-龙{background:#ff4d4f;color:#fff}
+.lh-虎{background:#2f9bff;color:#fff}
+.lh-合{background:#a56cff;color:#fff}
+.hit{color:var(--green);font-weight:700}
+/* 跟投记录条：绿=对 红=错 灰=待开，默认展开（用户手动收起后保持收起） */
+.hstrip{margin-top:12px;padding-top:11px;border-top:1px dashed #243149}
+.hstrip details{margin:0;background:transparent;border:0;border-radius:0;overflow:visible}
+.hstrip details>summary{padding:0;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:#cfd9ea}
+.hstrip .hsl{font-size:12.5px;color:#cfd9ea;white-space:nowrap}
+.hstrip .hsl em{font-style:normal;color:#8fa3c0;font-size:11.5px;margin-left:5px}
+.hstrip .hsq{padding-top:9px;display:flex;flex-wrap:wrap;gap:4px}
+.hdot{width:14px;height:14px;border-radius:4px;flex:0 0 auto}
+.hdot.ok{background:#17914c;border:1px solid #2fbf72}
+.hdot.bad{background:#a12a30;border:1px solid #e25057}
+.hdot.pd{background:#26313f;border:1px solid #3b4a63}
+.hdot{cursor:pointer}
+.hdot.sel{outline:2px solid #6ea8ff;outline-offset:1px}
+.hnote{margin-top:9px;padding:9px 11px;border-radius:9px;background:#0d1727;border:1px solid #243149;font-size:12.5px;line-height:1.75;color:#cfd9ea}
+.hnote b{color:#fff}
+.hnote .ok{color:var(--green);font-weight:700}
+.hnote .bad{color:#ff6b6b;font-weight:700}
+/* 四套动态引擎 */
+.dynbox{margin-top:10px;padding:11px 12px 12px;border:1px solid #1e2c44;border-radius:12px;background:#0f1829}
+.dynbox:first-child{margin-top:2px}
+.dynhd{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#eaf0fb;margin-bottom:7px;flex-wrap:wrap}
+.dynhd b{font-size:14px}
+.dynhd .ver{font-size:11.5px;color:#8fa3c0;background:#16223a;border:1px solid #24314d;border-radius:6px;padding:1px 6px}
+.dynhd .adj{font-size:11.5px;color:#7f8fa8}
+.hstrip .hst{font-size:12.5px;color:#cfd9ea;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.hstrip .hst .ok{color:var(--green);font-weight:700}
+.hstrip .hst .bad{color:#ff6b6b;font-weight:700}
+.miss{color:var(--red);font-weight:700}
+
+/* 折叠 */
+details{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+summary::-webkit-details-marker{display:none}
+summary .r{color:var(--dim);font-size:12px}
+summary .arw{transition:transform .2s;color:var(--dim);font-size:12px;display:inline-block}
+details[open]>summary .arw{transform:rotate(180deg)}
+.dbody{padding:0 16px 16px}
+/* 总折叠：成绩明细与说明（默认收起，点开里面还是逐项折叠） */
+.morebox>.dbody{padding:0 12px 13px}
+.morebox>.dbody>details{margin-top:8px;background:var(--card2);border-color:#1e2c44}
+.morebox>.dbody>details>summary{padding:11px 12px;font-size:13.5px}
+
+.warnbar{background:#2a1a1a;border:1px solid #6b2a2a;color:#ffb4b4;padding:10px 12px;border-radius:10px;font-size:13px;margin-top:12px}
+/* 顶部红条：只在后台真出问题时出现（推送失败 / 连续没出预测 / 数据陈旧 / 后台停摆） */
+#alertBar{display:none}
+#alertBar.on{display:block;background:#3b1313;border:1px solid #8a2f2f;border-left:4px solid #ff5a5a;color:#ffc9c9;padding:11px 13px;border-radius:11px;font-size:13.5px;line-height:1.85;margin:0 0 12px;box-shadow:0 4px 18px rgba(255,60,60,.14)}
+#alertBar .ti{color:#ff9292;font-weight:700}
+/* 折叠条统一：右侧给个"展开/收起"字样，箭头跟着翻 */
+.foldtxt{font-style:normal;font-size:11.5px;color:#8fa3c0;margin-right:7px;letter-spacing:.3px}
+details:not([open])>summary .foldtxt::after{content:"展开"}
+details[open]>summary .foldtxt::after{content:"收起"}
+/* 缺口块改成和另两块一样的卡片样式，只留标题字是黄的 */
+.warnbar.gapbar{background:#0f1726;border-color:#233149}
+.warnbar.gapbar>details>summary>span{color:#ffc861}
+.warnbar.gapbar>details>summary{min-height:32px;align-items:center}
+.warnbar.gapbar>details>summary>.gatail{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+#morePanel .dbody .warnbar{margin-top:0}
+/* 缺口告警：默认只露一行摘要，点开才看明细 */
+.gapbar{padding:9px 12px}
+.gapbar>details{background:transparent;border:0;border-radius:0;margin:0;overflow:visible}
+.gapbar>details>summary{padding:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;font-size:13px;line-height:1.7;color:#ffd782;flex-wrap:nowrap}
+.gapbar>details>summary>span{flex:1 1 auto;min-width:0}
+.gapbar>details>summary>span:first-child{flex:1 1 auto}
+.gapbar>details>summary b{color:#fff}
+.gapbar .garw{color:#ffc861;font-size:12px;transition:transform .2s;display:inline-block}
+.gapbar>details[open] .garw{transform:rotate(180deg)}
+.gapbar .gapbody{margin-top:7px;font-size:12.5px;line-height:1.85;color:#e8d9b0}
+.note{font-size:12px;color:var(--dim);background:var(--card2);border:1px dashed var(--line);border-radius:10px;padding:12px;line-height:1.8}
+.simbox{border:1px dashed #3a4552;border-radius:12px;padding:14px;background:#0f1520}
+.simnote{font-size:12.5px;color:#c2a15a;background:#1d1a12;border:1px solid #4a3c1c;border-radius:8px;padding:9px 11px;margin-bottom:10px;line-height:1.7}
+/* 门槛：未验证前整站内容不渲染 */
+#app[hidden]{display:none}
+body{overflow-x:hidden}
+.gate{width:100%;max-width:420px;margin:10vh auto 0;padding:0 14px}
+.gate .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px}
+.gate h2{margin:0 0 6px;font-size:17px}
+.gate .tip{font-size:12.5px;color:var(--dim);line-height:1.7;margin-bottom:12px}
+.gate input{width:100%;padding:12px 10px;border-radius:11px;border:1px solid #2a3a5a;background:#0a1120;color:var(--txt);
+  font-size:19px;letter-spacing:3px;text-align:center;font-variant-numeric:tabular-nums;outline:none}
+.gate input:focus{border-color:#3a6ea8}
+.gate button{width:100%;margin-top:12px;padding:12px;border-radius:11px;border:0;background:#2f6fd0;color:#fff;font-size:15px;font-weight:600;cursor:pointer}
+.gate button:active{background:#255bb0}
+.gate .err{color:#ff8a8a;font-size:12.5px;min-height:18px;margin-top:8px}
+.gate .sec{font-size:11px;color:#6f7c92;line-height:1.65;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.pcells.expired div{opacity:.34;filter:grayscale(.4)}
+.expbadge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:5px;background:#4a1d1d;color:#ff9d9d;border:1px solid #6b2a2a;margin-left:6px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.stat .k{font-size:12px;color:var(--dim)}
+.stat .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;margin:3px 0}
+.stat .n{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.tag{font-size:11px;padding:1px 6px;border-radius:5px;border:1px solid var(--line);color:var(--dim);margin-left:4px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .nums{gap:6px}
+  .nb{width:38px;height:44px;font-size:22px}
+  .sumbox{min-width:46px;height:44px;font-size:20px}
+  .tag2{min-width:38px;height:44px;font-size:19px}
+  .pcells div{font-size:27px;padding:11px 0}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  .cd .big{font-size:31px}
+}
+
+/* ===== 倒计时呼吸灯：剩余 >60 秒 绿呼吸 / ≤60 秒 黄 / ≤30 秒 红闪 ===== */
+.cd{position:relative;overflow:hidden;transition:border-color .8s,background .9s}
+.cd>*{position:relative;z-index:1}
+.cd::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .8s ease;background:radial-gradient(120% 110% at 18% -10%,rgba(74,222,128,.20),transparent 68%)}
+.cd[data-phase="green"]{background:linear-gradient(160deg,#091a11,#0c1a17);border-color:#1f6b45}
+.cd[data-phase="green"]::before{opacity:1;animation:cdBreath 3.4s ease-in-out infinite}
+.cd[data-phase="green"] .big,.cd[data-phase="green"] .ttl{color:#8df5c0}
+.cd[data-phase="green"] .bar{background:#0d2b1f}
+.cd[data-phase="green"] .bar i{background:linear-gradient(90deg,#1f8f57,#5ff0a6)}
+.cd[data-phase="green"] .foot{color:#7cbb9d}
+.cd[data-phase="yellow"]{background:linear-gradient(160deg,#1a1508,#17191f);border-color:#8a6a1e}
+.cd[data-phase="yellow"]::before{opacity:1;background:radial-gradient(120% 110% at 18% -10%,rgba(255,200,97,.24),transparent 66%);animation:cdBreath 2.2s ease-in-out infinite}
+.cd[data-phase="yellow"] .big{color:#ffd782}
+.cd[data-phase="yellow"] .bar{background:#2a2415}
+.cd[data-phase="yellow"] .bar i{background:linear-gradient(90deg,#8a6a1e,#ffc861)}
+.cd[data-phase="red"]{background:linear-gradient(160deg,#1d0909,#191014);border-color:#8f2a2a}
+.cd[data-phase="red"]::before{opacity:.95;background:radial-gradient(120% 110% at 18% -10%,rgba(255,77,79,.30),transparent 68%);animation:cdFlash .9s ease-in-out infinite}
+.cd[data-phase="red"] .big{color:#ff9a9a;animation:cdFlashText .9s ease-in-out infinite}
+.cd[data-phase="red"] .bar{background:#3a1414}
+.cd[data-phase="red"] .bar i{background:linear-gradient(90deg,#a51f1f,#ff6b6b)}
+.cd[data-phase="red"] .foot{color:#d08a8a}
+.cd[data-phase="red"] .ttl{color:#ffb3b3}
+@keyframes cdBreath{0%,100%{opacity:.28}50%{opacity:1}}
+@keyframes cdFlash{0%,100%{opacity:.22}50%{opacity:1}}
+@keyframes cdFlashText{0%,100%{opacity:1}50%{opacity:.42}}
+@media (prefers-reduced-motion:reduce){
+  .cd::before,.cd[data-phase="red"] .big{animation:none}
+}
+/* ===== 等待开奖：倒计时归零、新期还没写入时的状态 ===== */
+.cd .spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(90,170,255,.30);border-top-color:#4da3ff;border-radius:50%;animation:cdSpin .85s linear infinite;margin-right:8px;vertical-align:-2px}
+@keyframes cdSpin{to{transform:rotate(360deg)}}
+.cd[data-phase="wait"]{background:linear-gradient(160deg,#0a1424,#101828);border-color:#24507f}
+.cd[data-phase="wait"]::before{opacity:.5;background:radial-gradient(120% 110% at 18% -10%,rgba(77,163,255,.18),transparent 66%)}
+.cd[data-phase="wait"] .ttl{color:#e8f1ff}
+.cd[data-phase="wait"] .big{display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;color:#eef4ff;letter-spacing:.5px;margin:22px 0 20px;min-height:44px}
+.cd[data-phase="wait"] .bar{background:#14243a}
+.cd[data-phase="wait"] .bar i{background:linear-gradient(90deg,#1e5fa8,#4da3ff)}
+.cd[data-phase="wait"] .foot{color:#9fb3cc}
+
+/* ===== 手机/平板排版优化：只动显示，不碰任何数据与判断 ===== */
+@media (max-width:900px){
+  /* 平板与手机：表格改记录卡，避免横向滚动 */
+  .tablewrap{overflow-x:visible}
+  table{min-width:0;width:100%;font-size:13.5px;border-collapse:separate}
+  thead{display:none}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 12px 9px;margin-bottom:9px}
+  tbody tr:last-child{margin-bottom:0}
+  tbody td{display:block;padding:5px 0;height:auto;border:0;white-space:normal;text-align:left;font-variant-numeric:tabular-nums;min-width:0}
+  tbody td[data-label]::before{content:attr(data-label);display:block;color:#93a3bd;font-size:11px;line-height:1.6;font-weight:400}
+  tbody td.num{text-align:left}
+  tbody td:first-child{grid-column:1 / -1;font-size:15.5px;font-weight:800;color:#e8effa;padding:2px 0 7px}
+  tbody td:first-child[data-label]::before{display:none}
+  tbody tr:has(td[colspan]){background:transparent;border:0;padding:6px 2px}
+  tbody tr:has(td[colspan]) td{display:block;text-align:left}
+  /* 开奖结果：紧凑网格表，一行一条，只留期号/时间/号码/组合/形态 */
+  .drawtbl{table-layout:fixed;width:100%;font-size:12.5px;border-collapse:collapse;background:transparent}
+  .drawtbl thead{display:table-header-group}
+  .drawtbl thead th{display:table-cell;padding:7px 3px;font-size:11.5px;color:#9fb0c9;font-weight:600;border-bottom:1px solid rgba(255,255,255,.14);text-align:left;line-height:1.4}
+  .drawtbl tbody tr{display:table-row;background:transparent;border:0;padding:0;margin:0;border-radius:0}
+  .drawtbl tbody tr:last-child td{border-bottom:0}
+  .drawtbl tbody td{display:table-cell;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.10);white-space:nowrap;vertical-align:middle;text-align:left;font-size:12.5px}
+  .drawtbl tbody td:nth-child(3){padding-right:7px}
+  .drawtbl tbody td:nth-child(4){padding-left:5px}
+  .drawtbl tbody td[data-label]::before{display:none}
+  .drawtbl tbody td:first-child{padding:10px 3px;font-size:13px;font-weight:800;color:#eef4ff;line-height:1.4}
+  .drawtbl th:nth-child(1),.drawtbl td:nth-child(1){width:23%}
+  .drawtbl th:nth-child(2),.drawtbl td:nth-child(2){width:21%}
+  .drawtbl th:nth-child(3),.drawtbl td:nth-child(3){width:26%;letter-spacing:-.2px}
+  .drawtbl th:nth-child(4),.drawtbl td:nth-child(4){width:17%}
+  .drawtbl th:nth-child(5),.drawtbl td:nth-child(5){width:13%}
+  .drawtbl th:nth-child(6),.drawtbl td:nth-child(6),
+  .drawtbl th:nth-child(7),.drawtbl td:nth-child(7),
+  .drawtbl th:nth-child(8),.drawtbl td:nth-child(8){display:none}
+  .drawtbl .minib{min-width:22px;padding:2px 5px;font-size:12px;border-radius:6px;margin-right:5px;text-align:center}
+  .drawtbl .fm{font-size:12px;padding:2px 6px;border-radius:6px}
+  .drawtbl .nm{letter-spacing:-.1px;font-size:12.5px}
+  .drawtbl .nm b{font-size:13px}
+  .drawtbl .tm{font-size:12.5px;color:#cfdaec}
+  .drawtbl tbody td{height:auto}
+  .drawtbl th:nth-child(1),.drawtbl td:nth-child(1),
+  .drawtbl th:nth-child(2),.drawtbl td:nth-child(2),
+  .drawtbl th:nth-child(3),.drawtbl td:nth-child(3),
+  .drawtbl th:nth-child(4),.drawtbl td:nth-child(4){border-right:1px solid rgba(255,255,255,.13)}
+  .drawtbl .tm{color:#cfdaec}
+  /* 折叠卡片标题：标题一行、说明一行，避免徽标被挤到第二行 */
+  summary{flex-wrap:wrap;row-gap:3px;padding:12px 13px;font-size:14.5px;line-height:1.5;column-gap:9px}
+  summary>span:first-child{flex:1 1 100%;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  summary .lab{flex:0 0 auto;white-space:nowrap}
+  summary .r{flex:1 1 100%;max-width:100%;text-align:left;font-size:11.5px;line-height:1.5;display:flex;align-items:center;gap:6px}
+}
+@media (min-width:641px) and (max-width:900px){
+  /* 平板：卡片内三列，信息不空散 */
+  tbody tr{grid-template-columns:1fr 1fr 1fr;column-gap:16px}
+  tbody td:first-child{padding-bottom:8px}
+}
+@media (max-width:640px){
+  body{font-size:15px;line-height:1.7}
+  .hstrip details>.hsq{gap:3px}
+  .hdot{width:12px;height:12px;border-radius:3px}
+  .wrap{padding:10px 10px 36px}
+  h1{font-size:17.5px;letter-spacing:.2px}
+  .sub{font-size:12.5px;line-height:1.7;color:#93a3bd}
+  .head{padding-bottom:10px}
+  .badge{font-size:12px}
+  .card{padding:14px;border-radius:14px}
+  .cd .ttl,.pred .ttl,.last .ttl{font-size:13px}
+  .cd .big{font-size:33px}
+  .cd .foot{font-size:12px;line-height:1.6}
+  .last .qh{font-size:15.5px}
+  .nums{gap:5px;margin:12px 0 4px}
+  .nb{width:36px;height:44px;font-size:21px}
+  .sumbox{min-width:44px;height:44px;font-size:20px}
+  .tag2{min-width:36px;height:44px;font-size:19px}
+  .op{font-size:16px}
+  .meta{font-size:12.5px;line-height:1.65}
+  .pred{margin-top:10px}
+  .pcells{gap:10px;margin:10px 0 8px}
+  /* 历史记录：手机上统计两列、页码只留箭头，避免挤成一片 */
+  .histstats{grid-template-columns:repeat(2,1fr);gap:7px}
+  .hs{padding:8px 10px}
+  .hs .v{font-size:14px}
+  .hd-grid{grid-template-columns:repeat(2,1fr)!important}
+  .hpager{gap:5px}
+  .hpager .pg-num{display:none}
+  .hpager .pg-end{display:none}
+  .hpager .pg-hide{display:none}
+  .hpager .pg-in{width:46px}
+  .histdet{padding:10px}
+  .pcells div{font-size:26px;padding:12px 0}
+  .pprob{font-size:13.5px;line-height:1.65}
+  .pmeta{font-size:12.5px;line-height:1.85;letter-spacing:.1px}
+  details{margin-top:10px;border-radius:13px}
+  .dbody{padding:0 12px 14px}
+  .grid3{grid-template-columns:1fr 1fr;gap:8px}
+  .stat{padding:10px}
+  .stat .k{font-size:12px}
+  .stat .v{font-size:19px}
+  .stat .n{font-size:11.5px;line-height:1.55}
+  .mini{font-size:12.5px;line-height:1.75;color:#93a3bd}
+  .note{font-size:12.5px;line-height:1.85}
+  .warnbar{font-size:13px;line-height:1.75;padding:11px 12px}
+  .simnote{font-size:12.5px;line-height:1.75}
+  .gate .tip{font-size:13px}
+  .gate .sec{font-size:11.5px}
+
+}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="gate">
+    <div class="box">
+      <h2>PC28 实时预测台</h2>
+      <div class="tip">这个台子只给内部人看。输入访问密码后显示内容。</div>
+      <input id="pw" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="请输入密码">
+      <button id="pwBtn">进入</button>
+      <div class="err" id="pwErr"></div>
+      <div class="sec">
+        说明：这是网页端的简单门帘，密码不落在页面源码里（只存校验值），但仍属静态网页保护，挡不住懂技术的人翻源码或直接调接口，不能当真正的身份认证，也不能放银行卡、账号密码这类敏感资料。真要安全得用服务端登录。
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap" id="app" hidden>
+
+  <div id="alertBar"></div>
+
+  <div class="head">
+    <div>
+      <h1><img src="brand.png" class="brandico" alt="" width="30" height="30">PC28 实时预测台</h1>
+      <div class="sub" id="stamp">加载中…</div>
+    </div>
+    <div><span class="badge" id="qbadge">数据检查中</span></div>
+  </div>
+
+  <div class="top">
+    <div class="card cd" id="cdCard">
+      <div class="ttl"><span id="cdTtl">距 下 期 开 奖</span><span id="cdQh">—</span></div>
+      <div class="big" id="cdTime">--<small>分</small>--<small>秒</small></div>
+      <div class="bar"><i id="cdBar"></i></div>
+      <div class="foot"><span id="cdLast">上次开奖 —</span><span id="cdState">正常运行</span></div>
+    </div>
+
+    <div class="card last">
+      <div class="ttl"><span>最 新 开 奖</span><span class="qh" id="lastQh">—</span></div>
+      <div class="nums" id="lastNums"></div>
+      <div class="meta" id="lastMeta">—</div>
+    </div>
+  </div>
+
+  <div class="card pred">
+    <div class="ttl">
+      <span>下 一 期 正 式 预 测</span>
+      <span><span class="lab sim">数据源：原 A 生产（report.json，非 dyn-A）</span> <span class="lab real">真押 · 已冻结</span></span>
+    </div>
+    <div class="pcells" id="pcells"><div>—</div><div>—</div></div>
+    <div class="pprob" id="pprob"></div>
+    <div class="pmeta" id="pmeta"></div>
+    <div class="mini" id="dynACross" style="margin-top:9px;padding-top:8px;border-top:1px dashed #24314d"></div>
+    <div class="hstrip" id="hitStrip" hidden></div>
+  </div>
+
+  <details class="morebox" id="dynPanel">
+  <summary><span>四套动态引擎 <span class="lab real">每期重判 · 自动复盘</span></span><span class="r">A 集成 · B 阶段 · C 形态组合 · D 正反转 <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
+  <div class="dbody" id="dynBody"><div class="mini">加载中…</div></div>
+  </details>
+
+  <details class="morebox" id="morePanel">
+  <summary><span>更多数据面板 <span class="lab">4 项</span></span><span class="r">开奖缺口 · 形态分析 · 动态模型 · 正反转 D <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
+  <div class="dbody">
+
+  <div id="warnBox"></div>
+
+  <details id="shapePanel">
+    <summary><span>形态分析面板 <span class="lab sim">只读</span></span><span class="r">四格频率 · 形态 · 形态×组合 <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="mini" id="shHead" style="margin-bottom:10px"></div>
+      <div class="tablewrap"><table><thead><tr><th>四格</th><th class="num">近20</th><th class="num">近50</th><th class="num">近100</th><th class="num">近500</th><th class="num">长期基线</th><th class="num">模型概率</th><th class="num">z(100)</th><th class="num">排</th><th>趋势</th><th>异动</th></tr></thead>
+        <tbody id="shCells"></tbody></table></div>
+      <div class="mini" style="margin:14px 0 6px">形态分布</div>
+      <div class="tablewrap"><table><thead><tr><th>形态</th><th class="num">近20</th><th class="num">近50</th><th class="num">近100</th><th class="num">近500</th><th class="num">长期基线</th></tr></thead>
+        <tbody id="shForms"></tbody></table></div>
+      <div class="mini" id="shFormNote" style="margin-top:8px"></div>
+      <div class="mini" style="margin:14px 0 6px">形态 × 四格（左边全历史 / 右边近500期）</div>
+      <div class="tablewrap"><table><thead><tr><th>形态</th><th class="num">全历史样本</th><th class="num">大单</th><th class="num">大双</th><th class="num">小单</th><th class="num">小双</th><th class="num">近500样本</th><th class="num">大单</th><th class="num">大双</th><th class="num">小单</th><th class="num">小双</th></tr></thead>
+        <tbody id="shJoint"></tbody></table></div>
+      <div class="mini" style="margin:14px 0 6px">形态转换后 10 期的四格分布（全 2 万期统计）</div>
+      <div class="tablewrap"><table><thead><tr><th>转换</th><th class="num">次数</th><th class="num">后10期 大单</th><th class="num">大双</th><th class="num">小单</th><th class="num">小双</th></tr></thead>
+        <tbody id="shTrans"></tbody></table></div>
+      <div class="mini" id="shNote" style="margin-top:10px"></div>
+    </div>
+  </details>
+
+  <details id="shadowPanel">
+    <summary><span>动态模型实战 <span class="lab sim">影子账本</span></span><span class="r">和生产同一批期数，各押各的 <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="grid3" id="shwGrid"></div>
+      <div style="margin-top:10px" id="shwCur"></div>
+      <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>期号</th><th>动态模型</th><th>生产模型</th><th>实际开奖</th><th>动态</th><th>生产</th><th class="num">切换</th></tr></thead>
+        <tbody id="shwBody"></tbody></table></div>
+      <div class="mini" id="shwNote" style="margin-top:8px"></div>
+    </div>
+  </details>
+
+  <details id="dPanel">
+    <summary><span>旧 D 实验 <span class="lab sim">已停跑 · 历史实验记录</span></span><span class="r">旧 D 已于 2026-12-12 停跑，18 期全部观望 · 成绩单独记账，不计入正式 dyn-D <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="mini" style="color:#d9a441;line-height:1.9;margin-bottom:8px">旧 D 已于 2026-12-12 15:49 停跑（定时任务已注释），代码、18 期账本和日志全部保留。下面显示的是停跑前最后状态，成绩单独记账，不与正式 dyn-D 混合统计。</div>
+      <div class="mini" id="dCur" style="line-height:1.9">加载中…</div>
+      <div class="grid3" id="dGrid" style="margin-top:10px"></div>
+      <div class="mini" id="dStreak" style="margin-top:10px"></div>
+      <div class="hstrip" id="dStrip">
+        <details><summary><span class="hsl">D 出手记录<em>绿对 红错 · 点格子看当时怎么判的</em></span><span class="hst"><span class="mini">加载中…</span><i class="foldtxt"></i><i class="arw">▾</i></span></summary><div class="hsq"></div></details>
+      </div>
+      <div class="tablewrap" style="margin-top:10px"><table><thead><tr><th>期号</th><th>判定</th><th>出手</th><th>押</th><th>实开</th><th>结果</th></tr></thead><tbody id="dBody"></tbody></table></div>
+      <div class="mini" id="dNote" style="margin-top:8px"></div>
+    </div>
+  </details>
+
+  </div>
+  </details>
+
+  <div class="card listcard">
+
+    <div class="ttl" style="display:flex;justify-content:space-between;font-size:13px;color:var(--dim);margin-bottom:6px">
+      <span>开 奖 结 果</span><span class="mini">最近 30 期 · 自动刷新</span>
+    </div>
+    <div class="tablewrap">
+      <table class="drawtbl">
+        <thead><tr><th>期号</th><th>时间</th><th>号码</th><th>组合</th><th>形态</th><th>位置</th><th>极值</th><th>龙虎</th></tr></thead>
+        <tbody id="drawBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 以下全部收起 -->
+  <details id="histCard">
+    <summary><span>历史开奖记录 <span class="lab sim">只读</span></span><span class="r">点开看全部历史，可翻页，点某期看数据 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="histtip" id="histTip">展开后开始加载历史开奖（只读文件，不动账本、不动预测）</div>
+      <div class="histstats" id="histStats" hidden></div>
+      <div class="tablewrap">
+        <table class="drawtbl histtbl">
+          <thead><tr><th>期号</th><th>时间</th><th>号码</th><th>组合</th><th>形态</th></tr></thead>
+          <tbody id="histBody"></tbody>
+        </table>
+      </div>
+      <div class="hpager" id="histPager" hidden></div>
+      <div class="histdet" id="histDet" hidden></div>
+    </div>
+  </details>
+
+  <details class="morebox" id="moreBox">
+    <summary><span>成绩明细与说明 <span class="lab">8 项</span></span><span class="r">默认收起，点开逐项看 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+
+  <details>
+    <summary><span>正式实盘成绩 <span class="lab real">真账</span></span><span class="r">只算已开奖 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="grid3" id="winGrid"></div>
+      <div style="margin-top:10px" id="streakBox"></div>
+      <div class="note" id="emptyNote" style="display:none">
+        正式账本还没有结算记录，实盘成绩会随每期开奖自动累积。
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>六种双格组合 · 实盘选择 <span class="lab real">真账</span></span><span class="r">各组合选过几次、中几次 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="tablewrap"><table><thead><tr><th>组合</th><th class="num">选过</th><th class="num">中</th><th class="num">命中率</th><th class="num">95% 区间</th></tr></thead>
+      <tbody id="pairBody"></tbody></table></div>
+      <div class="mini" style="margin-top:8px" id="pairNote"></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>模型竞技场 <span class="lab real">真账</span></span><span class="r">9 个模型各押各的，同一批期数 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="tablewrap"><table><thead><tr><th>模型</th><th class="num">期数</th><th class="num">中</th><th class="num">累计命中率</th><th class="num">近20期</th></tr></thead>
+      <tbody id="modelBody"></tbody></table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>按形态分组成绩 <span class="lab real">真账</span></span><span class="r">重复/反转/换边… <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="tablewrap"><table><thead><tr><th>形态</th><th class="num">期数</th><th class="num">中</th><th class="num">命中率</th><th>样本</th></tr></thead>
+      <tbody id="shapeBody"></tbody></table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>最近 30 局 vs 历史常年 <span class="lab real">真账</span></span><span class="r">短期有没有真规律，算给你看 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="mini" id="r30head" style="margin-bottom:10px"></div>
+      <div class="tablewrap"><table><thead><tr><th>格子</th><th class="num">近30次数</th><th class="num">近30占比</th><th class="num">历史常年</th><th class="num">偏离</th><th class="num">正常波动线</th><th>算不算异常</th></tr></thead>
+      <tbody id="r30cells"></tbody></table></div>
+      <div class="mini" style="margin:14px 0 6px">形态分布对比</div>
+      <div class="tablewrap"><table><thead><tr><th>形态</th><th class="num">近30次数</th><th class="num">近30占比</th><th class="num">历史常年</th><th class="num">偏离</th></tr></thead>
+      <tbody id="r30forms"></tbody></table></div>
+      <div class="mini" style="margin:14px 0 6px">前后两期怎么变的（重复 / 换边 / 反转）</div>
+      <div class="tablewrap"><table><thead><tr><th>变化方式</th><th class="num">近30次数</th><th class="num">近30占比</th><th class="num">历史常年</th><th class="num">偏离</th></tr></thead>
+      <tbody id="r30pat"></tbody></table></div>
+      <div class="mini" style="margin-top:10px" id="r30note"></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>逐期预测账本 <span class="lab real">真账</span></span><span class="r">最近 30 期，可逐条对开奖 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="tablewrap"><table><thead><tr><th>期号</th><th>预测</th><th>实际开奖</th><th>判定</th></tr></thead>
+      <tbody id="ledgerBody"></tbody></table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>历史回放 <span class="lab sim">模拟</span></span><span class="r">不是实盘，别当战绩 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="simbox">
+        <div class="simnote">这张表不是真账。它把历史按期重算，算的是“一直这么打，过去会中多少”。分数好看跟以后能中多少没关系。</div>
+        <div class="tablewrap"><table><thead><tr><th>策略</th><th class="num">回放期数</th><th class="num">中</th><th class="num">命中率</th><th class="num">近300期</th></tr></thead>
+        <tbody id="btBody"></tbody></table></div>
+        <div class="mini" style="margin-top:8px" id="btNote"></div>
+      </div>
+    </div>
+  </details>
+
+  <details>
+    <summary><span>这套怎么算的</span><span class="r">看真人话说明 <i class="arw">▾</i></span></summary>
+    <div class="dbody">
+      <div class="note">
+        1. 六种双格组合，每期只出一组正式预测，开奖前冻结，开奖后自动结算，账本只增不改。<br>
+        2. 每个百分比都带分子分母，没开奖的不算分母。<br>
+        3. “模型概率”是模型算的估计值，不是实测命中率。<br>
+        4. 数据优先 jnd28，失败自动换备用源；号码、和值、大小单双全部重算复核，对不上就不出新预测。<br>
+        5. 绿标「真账」= 实盘；灰标「模拟」= 回放，两者永远分开摆。
+      </div>
+    </div>
+  </details>
+
+    </div>
+  </details>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const pct = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(1) + '%';
+const pct0 = v => (v === null || v === undefined) ? '—' : (v * 100).toFixed(0) + '%';
+const RAW = 'https://raw.githubusercontent.com/bnm188/bnm188.github.io/main/data/';  // 备用源
+
+// ===== 访问门槛 =====
+// 只存校验值，源码里没有明文密码；但它只是"门帘"，不是真认证（见页面底部说明）
+const GATE_SALT = 'pc28-gate-v1|';
+const GATE_HASH = 'bc4cc0c6903adf34051f339e88efbcfc800b1fca2fd5d8a7a676016ce934f69e';
+const GATE_KEY = 'pc28gate_v1';
+async function sha256hex(s) {
+  try {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2, '0')).join('');
+  } catch (e) { return null; }
+}
+let started = false;
+function startApp() {
+  if (started) return;
+  started = true;
+  const g = $('gate'); if (g) g.remove();
+  const app = $('app'); if (app) app.hidden = false;
+  initAlert();
+  safeLoad();
+  (async function loop() { await safeLoad(); setTimeout(loop, 3500); })();   // 上一轮跑完再等 3.5 秒，不叠请求
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) safeLoad(); });
+}
+async function tryEnter() {
+  const v = ($('pw') ? $('pw').value : '').trim();
+  if (!v) { $('pwErr').textContent = '请输入密码'; return; }
+  const h = await sha256hex(GATE_SALT + v);
+  if (!h) { $('pwErr').textContent = '当前环境不支持校验（需 https），请换浏览器或改用 https 打开'; return; }
+  if (h === GATE_HASH) {
+    try { localStorage.setItem(GATE_KEY, GATE_HASH); } catch (e) { }
+    startApp();
+  } else {
+    $('pwErr').textContent = '密码不对，再试一次';
+    if ($('pw')) { $('pw').value = ''; $('pw').focus(); }
+  }
+}
+function initGate() {
+  let ok = false;
+  try { ok = localStorage.getItem(GATE_KEY) === GATE_HASH; } catch (e) { }
+  if (ok) { startApp(); return; }
+  if ($('pwBtn')) $('pwBtn').addEventListener('click', tryEnter);
+  if ($('pw')) {
+    $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') tryEnter(); });
+    setTimeout(() => $('pw').focus(), 300);
+  }
+}   // 末尾统一调用，保证后面的 safeLoad/loading 已初始化
+// 快取：只读 Pages，短超时、不回退 raw（raw 有 5 分钟缓存，救不了实时）
+async function jFast(name, ms) {
+  const t = Date.now() + '-' + Math.random().toString(36).slice(2);
+  try {
+    const r = await fetch('./data/' + name + '?t=' + t, { cache: 'no-store', signal: AbortSignal.timeout(ms || 3500) });
+    if (r.ok) return await r.json();
+  } catch (e) { /* 这轮没拿到就算了 */ }
+  return null;
+}
+async function j(name) {
+  const t = Date.now() + '-' + Math.random().toString(36).slice(2);   // 每次唯一，专治缓存
+  try {
+    const r = await fetch('./data/' + name + '?t=' + t, { cache: 'no-store', signal: AbortSignal.timeout(9000) });
+    if (r.ok) return await r.json();
+  } catch (e) { /* 换备用源 */ }
+  const r2 = await fetch(RAW + name + '?t=' + t, { cache: 'no-store', signal: AbortSignal.timeout(9000) });
+  if (!r2.ok) throw new Error(name);
+  return r2.json();
+}
+
+function chipCls(t) { return (t === '大' || t === '双') ? 'r' : 'b'; }
+
+// 直接问开奖源要数据（秒级，不等我们后台跑完）
+async function fetchLive() {
+  const r = await fetch('https://jnd28.pw/api/kj?limit=60&t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(5000) });
+  if (!r.ok) throw new Error('live');
+  const j = await r.json();
+  const arr = (j.data || j || []).slice();
+  const rows = arr.map(x => {
+    const nums = String(x.pc28 || '').split('+').map(Number);
+    const sum = nums.reduce((a, b) => a + b, 0);
+    const big = sum >= 14, odd = sum % 2 === 1;
+    return {
+      qh: Number(x.qh), time: (x.date || '') + ' ' + (x.time || ''),
+      nums, sum, cell: (big ? '大' : '小') + (odd ? '单' : '双'),
+      form: x.xt || '', pos: x.bz || '', lh: x.lh || '',
+      span: Math.max(...nums) - Math.min(...nums),
+      extreme: sum <= 5 ? '极小' : (sum >= 22 ? '极大' : '')
+    };
+  }).filter(x => x.nums.length === 3 && !x.nums.some(n => isNaN(n)));
+  rows.sort((a, b) => b.qh - a.qh);
+  if (!rows.length) throw new Error('live empty');
+  return rows;
+}
+
+let NEXT_DRAW = null, LAST_DRAW = null, CYCLE = 150000, tickStarted = false; // 2.5 分钟一期
+let CUR_LIST = [];   // 当前开奖列表（只用于历史面板把最新几期接上去，不写任何数据）
+
+let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache = null, warnCache = '';
+async function load() {
+  let rep = null, recent = null, live = null;
+  // 开奖、后台成绩、后台运行状态同时拉：谁先回来先用谁，不让慢的那个拖住开奖显示
+  const [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500), jFast('shape.json', 2600), jFast('shadow-ledger.json', 2600), jFast('d-report.json', 2600), jFast('dyn-a-report.json', 2600), jFast('dyn-b-report.json', 2600), jFast('dyn-c-report.json', 2600), jFast('dyn-d-report.json', 2600), jFast('dyn-compare.json', 2600)]);
+  rep = r1.status === 'fulfilled' ? (r1.value || repCache) : repCache;
+  if (r1.status === 'fulfilled' && r1.value) repCache = r1.value;
+  live = r2.status === 'fulfilled' ? r2.value : null;
+  const stt = r3.status === 'fulfilled' ? r3.value : null;
+  const gp = (r4 && r4.status === 'fulfilled') ? (r4.value || null) : null;
+  const shp = (r5 && r5.status === 'fulfilled') ? (r5.value || null) : null;
+  const shw = (r6 && r6.status === 'fulfilled') ? (r6.value || null) : null;
+  const drep = (r7 && r7.status === 'fulfilled') ? (r7.value || null) : null;
+  const dyns = {
+    A: (r8 && r8.status === 'fulfilled') ? (r8.value || null) : null,
+    B: (r9 && r9.status === 'fulfilled') ? (r9.value || null) : null,
+    C: (r10 && r10.status === 'fulfilled') ? (r10.value || null) : null,
+    D: (r11 && r11.status === 'fulfilled') ? (r11.value || null) : null,
+    cmp: (r12 && r12.status === 'fulfilled') ? (r12.value || null) : null
+  };
+  if (!live) recent = await jFast('draws_recent.json', 2500);
+  if (!rep && !live) {
+    failStreak++;
+    $('stamp').textContent = '这轮没抓到数据（第 ' + failStreak + ' 次），30 秒后自动重试';
+    return;
+  }
+  failStreak = 0;
+  // 回放数据不阻塞首屏：后台悄悄拉，拉到再补表
+  if (!btCache && !btLoading) {
+    btLoading = true;
+    j('backtest.json').then(v => { btCache = v; btLoading = false; }).catch(() => { btLoading = false; });
+  }
+
+  liveOK = !!live;
+  const dv = (rep && rep.dataVersion) || {};
+  $('stamp').textContent = '开奖数据 ' + (live ? '直连源站·秒级' : '走后台') +
+    (rep ? '　报告生成 ' + rep.generatedAt : '') +
+    '　· 数据截止 第 ' + (dv.to || (rep.latest && rep.latest.qh) || '—') + ' 期（' + (dv.count || '—') + ' 期）' +
+    (dv.sha256 ? '　· 指纹 ' + dv.sha256.slice(0, 8) : '') +
+    '　· 约 4 秒一轮自动刷新';
+
+  // 过期提示优先：后台本轮没成功 → 明确说"显示的是旧数据"，不说成最新
+  let warn = '';
+  if (stt && stt.stale) {
+    warn = '<div class="warnbar">数据过期：' + (stt.reason || '后台本轮未成功') +
+      '　·　最后一次成功 ' + (stt.lastOkAt || '—') + '（第 ' + (stt.lastOkQh || '—') + ' 期）' +
+      '　·　本轮检查时间 ' + (stt.checkedAt || '—') +
+      '<br>下面显示的是上一份有效数据，<b>没有生成新预测</b>；开奖表可能已直连到最新，但成绩与预测要等后台跑通。</div>';
+  }
+  if (rep) {
+    const q = rep.dataQuality || {};
+    if (stt && stt.stale) {
+      $('qbadge').textContent = '后台未更新 · 数据过期';
+      $('qbadge').className = 'badge warn';
+    } else {
+      $('qbadge').textContent = q.usable ? ('数据正常 · ' + q.total + ' 期') : '数据异常';
+      $('qbadge').className = 'badge ' + (q.usable ? 'good' : 'warn');
+    }
+    if (rep.ledgerIntegrity && rep.ledgerIntegrity.chainOk === false) $('qbadge').textContent += ' · 账本链异常';
+    if (!warn && !q.usable) {
+      warn = '<div class="warnbar">数据校验没过，已暂停出新预测：' + ((q.issues || []).join('；')) + '</div>';
+    }
+  }
+  if (gp && gp.totalMissing > 0) {
+    const segs = (gp.segments || []).slice().reverse();
+    const ls = segs[0] || {};
+    warn += '<div class="warnbar gapbar">' +
+      '<details><summary><span>开奖缺口：共 <b>' + gp.count + '</b> 处、<b>' + gp.totalMissing + '</b> 期没有预测记录</span><span class="gatail"><i class="foldtxt"></i><i class="garw">▾</i></span></summary>' +
+      '<div class="gapbody">缺口期不计入命中率，不补造预测，已冻结的预测不改。' +
+      (ls.from ? '最近一处 ' + ls.from + ' → ' + ls.to + '，缺 ' + ls.count + ' 期，首次记录 ' + ls.detectedAt + '。' : '') +
+      '<div style="margin-top:6px">' +
+      segs.map(x => '· ' + x.from + ' → ' + x.to + '　缺 ' + x.count + ' 期　' + (x.source === 'runtime' ? '断网/停机检测' : '账本缺口') + '　首次记录 ' + x.detectedAt +
+        (x.count <= 10 ? '<br><span style="opacity:.7">缺失期号：' + x.missing.join('、') + '</span>' : '<br><span style="opacity:.7">缺失区间：' + x.missing[0] + ' ~ ' + x.missing[x.missing.length - 1] + '</span>')).join('<br>') +
+      '</div></div></details></div>';
+  }
+  // 内容没变就不重写，免得每 3.5 秒把用户展开的缺口明细又收回去
+  if (warn !== warnCache) { warnCache = warn; $('warnBox').innerHTML = warn; }
+
+  const L = live ? live[0] : rep.latest;
+  const list = live || ((recent && recent.list) || []);
+  CUR_LIST = list;
+  $('lastQh').textContent = '第 ' + L.qh + ' 期　' + L.time.slice(-8);
+  const sum = L.nums.reduce((a, b) => a + b, 0);
+  $('lastNums').innerHTML =
+    L.nums.map(n => '<div class="nb">' + n + '</div>').join('<span class="op">+</span>') +
+    '<span class="op">=</span><div class="sumbox">' + L.sum + '</div>' +
+    '<div class="tag2 ' + chipCls(L.cell[0]) + '">' + L.cell[0] + '</div>' +
+    '<div class="tag2 ' + chipCls(L.cell[1]) + '">' + L.cell[1] + '</div>';
+  $('lastMeta').textContent = '形态 ' + L.form + '　跨度 ' + L.span + '　组合 ' + L.cell;
+
+  // 倒计时：间隔按最近几期真实间隔自动算（源站有时 2.5 分钟、有时 3.5 分钟）
+  const times = list.slice(0, 6).map(d => new Date(String(d.time).replace(/-/g, '/')).getTime());
+  const gaps = times.slice(1).map((t2, i) => times[i] - t2).filter(g => g > 30000 && g < 900000).sort((a, b) => a - b);
+  if (gaps.length) CYCLE = gaps[Math.floor(gaps.length / 2)];
+  const t = new Date(String(L.time).replace(/-/g, '/'));
+  LAST_DRAW = t.getTime();
+  NEXT_DRAW = LAST_DRAW + CYCLE;
+  $('cdQh').textContent = '第 ' + (L.qh + 1) + ' 期';
+  $('cdLast').textContent = '上次开奖 ' + L.time.slice(-8);
+  if (!tickStarted) { tickStarted = true; tick(); }
+
+  // 预测
+  const N = rep ? rep.next : null;
+  if (N) {
+    const latestQh = live && live[0] ? live[0].qh : (rep && rep.latest ? rep.latest.qh : 0);
+    const lag = latestQh ? latestQh - N.qh : 0;
+    const expired = lag >= 2;
+    $('pcells').className = 'pcells' + (expired ? ' expired' : '');
+    $('pcells').innerHTML = N.cells.map(c => '<div class="' + (c[1] === '单' ? 'o' : 'e') + '">' + c + '</div>').join('');
+    if (expired) {
+      $('pprob').innerHTML = '<span class="expbadge">已过期 · 不作数</span> 这条是第 ' + N.qh +
+        ' 期的预测，现在已开到第 ' + latestQh + ' 期，后台没跟上，别拿它当下一期';
+      $('pprob').style.color = '#ffb3b3';
+    } else if (lag === 1 || lag === 0) {
+      $('pprob').textContent = '这一期已经开奖，等后台结算成绩';
+      $('pprob').style.color = '';
+    } else {
+      $('pprob').textContent = '模型概率估计 ' + pct0(N.prob) + '（模型打分，不是实测命中率）';
+      $('pprob').style.color = '';
+    }
+    const s = N.shape || {};
+    let basisTxt = '';
+    const b = N.basis;
+    if (b && b.cold) {
+      const z = Math.abs(b.cold.z || 0).toFixed(2);
+      if (b.kickedCold) {
+        basisTxt = ' ｜ 依据：最近 ' + b.cold.W + ' 局「' + b.kickedCold + '」只出 ' + b.cold.n + ' 次（偏 -' + z +
+          ' 个标准差，冷过头了），踢掉它，在剩下三格里挑概率最高的两格';
+      } else if (b.cold.cell) {
+        basisTxt = ' ｜ 依据：最近 ' + b.cold.W + ' 局最冷的是「' + b.cold.cell + '」（偏 -' + z +
+          ' 个标准差，没超 ±1.96 线），按概率押最高的两格';
+      } else {
+        basisTxt = ' ｜ 依据：最近 ' + b.cold.W + ' 局四格都在正常波动范围内，按概率押最高的两格';
+      }
+    }
+    $('pmeta').textContent = '押第 ' + N.qh + ' 期 · 冻结于 ' + (N.createdAt || '—').slice(11, 19) +
+      ' · 数据截止 第 ' + (dv.to || '—') + ' 期 · 上期 ' + (s.lastCell || '—') + ' 连' + (s.streak || '—') + '把 · ' +
+      (s.shapeName || '—') + ' · 相似样本 ' + (N.sample || 0) + ' 期' + basisTxt;
+  } else {
+    $('pcells').className = 'pcells';
+    $('pcells').innerHTML = '<div>—</div><div>—</div>';
+    $('pprob').textContent = '暂无新预测（数据校验未通过或后台未成功时不出）';
+  }
+
+  // 开奖表
+  const formCls = f => 'fm fm-' + (f || '杂六');
+  const posCls = p => p && p !== '中' && p !== '' && p !== '—' ? 'pos pos-edge' : 'pos pos-mid';
+  const extCls = e => e === '极大' ? 'ext-max' : (e === '极小' ? 'ext-min' : 'mini');
+  const lhCls = l => l ? ('lh lh-' + l) : 'mini';
+  $('drawBody').innerHTML = list.slice(0, 30).map(d =>
+    '<tr><td class="qhc">' + d.qh + '</td><td class="mini tm">' + String(d.time).slice(-8) + '</td><td class="nm">' +
+    d.nums.join(' + ') + ' = <b>' + d.sum + '</b></td><td>' +
+    '<span class="minib ' + chipCls(d.cell[0]) + '">' + d.cell[0] + '</span>' +
+    '<span class="minib ' + chipCls(d.cell[1]) + '">' + d.cell[1] + '</span></td>' +
+    '<td><span class="' + formCls(d.form) + '">' + (d.form || '—') + '</span></td>' +
+    '<td>' + (d.pos ? '<span class="' + posCls(d.pos) + '">' + d.pos + '</span>' : '<span class="mini">—</span>') + '</td>' +
+    '<td>' + (d.extreme ? '<span class="' + extCls(d.extreme) + '">' + d.extreme + '</span>' : '<span class="mini">—</span>') + '</td>' +
+    '<td>' + (d.lh ? '<span class="' + lhCls(d.lh) + '">' + d.lh + '</span>' : '<span class="mini">—</span>') + '</td></tr>'
+  ).join('');
+
+  // 展开区数据（成绩相关，需要后台数据）
+  const w = rep ? (rep.windows || {}) : {};
+  const order = [['w20', '近 20 期'], ['w50', '近 50 期'], ['w100', '近 100 期'], ['w300', '近 300 期'], ['w500', '近 500 期'], ['all', '累计']];
+  $('winGrid').innerHTML = order.map(([k, label]) => {
+    const b = w[k] || { n: 0, hit: 0, rate: null };
+    return '<div class="stat"><div class="k">' + label + '</div><div class="v">' + pct(b.rate) +
+      '</div><div class="n">' + b.hit + '/' + b.n + '　区间 ' + (b.ci ? pct0(b.ci[0]) + '~' + pct0(b.ci[1]) : '—') + '</div></div>';
+  }).join('');
+
+  const st = (rep && rep.streaks) || {};
+  $('streakBox').innerHTML =
+    '<div class="mini" style="line-height:2">当前连中 <b class="hit">' + (st.currentType === 'win' ? st.current : 0) + '</b> · 连挂 <b class="miss">' +
+    (st.currentType === 'loss' ? st.current : 0) + '</b>　|　历史最大连中 <b class="hit">' + (st.maxWin || 0) +
+    '</b>　最大连挂 <b class="miss">' + (st.maxLoss || 0) + '</b>　|　已结算 ' + ((rep && rep.settled) || 0) + ' 笔</div>';
+  if (!(rep && rep.settled)) $('emptyNote').style.display = 'block';
+
+  $('pairBody').innerHTML = ((rep && rep.pairs) || []).map(p =>
+    '<tr><td>' + p.label + '</td><td class="num">' + p.picked + '</td><td class="num">' + p.hit +
+    '</td><td class="num">' + pct(p.rate) + '</td><td class="num">' + (p.ci && p.picked ? pct0(p.ci[0]) + '~' + pct0(p.ci[1]) : '—') + '</td></tr>').join('');
+  $('pairNote').textContent = '长期底子：大双 ' + ((rep && rep.distPct) ? rep.distPct.大双 : '—') + '% · 小单 ' + ((rep && rep.distPct) ? rep.distPct.小单 : '—') +
+    '% · 小双 ' + ((rep && rep.distPct) ? rep.distPct.小双 : '—') + '% · 大单 ' + ((rep && rep.distPct) ? rep.distPct.大单 : '—') + '%';
+
+  $('modelBody').innerHTML = ((rep && rep.models) || []).map(m =>
+    '<tr><td>' + m.name + (m.n < 30 ? ' <span class="tag">样本少</span>' : '') + '</td><td class="num">' + m.n + '</td><td class="num">' + m.hit +
+    '</td><td class="num">' + pct(m.rate) + '</td><td class="num">' + pct(m.last20) + '</td></tr>').join('');
+
+  $('shapeBody').innerHTML = ((rep && rep.shapes) || []).map(s =>
+    '<tr><td>' + s.name + '</td><td class="num">' + s.n + '</td><td class="num">' + s.hit +
+    '</td><td class="num">' + pct(s.rate) + '</td><td>' + (s.small ? '<span class="tag">样本少</span>' : '够') + '</td></tr>').join('')
+    || '<tr><td colspan="5" class="mini">还没有结算数据</td></tr>';
+
+  $('ledgerBody').innerHTML = ((rep && rep.ledgerRecent) || []).map(e => {
+    const a = e.actual || {};
+    return '<tr><td>' + e.qh + '</td><td>' + e.label + '</td><td>' +
+      (a.nums ? a.nums.join('+') + '=' + a.sum + ' ' + a.cell : '—') + '</td><td>' +
+      (e.hit ? '<span class="hit">中</span>' : '<span class="miss">错</span>') + '</td></tr>';
+  }).join('') || '<tr><td colspan="4" class="mini">账本还没结算记录</td></tr>';
+
+  renderHitStrip(rep);
+
+  const R30 = rep && rep.recent30;
+  if (R30) {
+    $('r30head').textContent = '统计范围 第 ' + R30.from + ' ~ 第 ' + R30.to + ' 期，共 ' + R30.n + ' 局真实开奖。偏离 = 这 30 局占比 减 历史常年占比；正常波动线 = ±1.96 倍标准误，超出这条线才算"真偏了"。';
+    const sign = v => (v >= 0 ? '+' : '') + (v * 100).toFixed(1);
+    $('r30cells').innerHTML = R30.cells.map(c =>
+      '<tr><td>' + c.cell + '</td><td class="num">' + c.n + '</td><td class="num">' + (c.rate * 100).toFixed(1) + '%</td>' +
+      '<td class="num">' + (c.prior * 100).toFixed(1) + '%</td><td class="num">' + sign(c.dev) + ' 个点</td>' +
+      '<td class="num">±' + (c.band * 100).toFixed(1) + '</td>' +
+      '<td>' + (c.sig ? '<span style="color:#ff6b6b">超出，真偏了</span>' : '正常范围内') + '</td></tr>').join('');
+    $('r30forms').innerHTML = R30.forms.map(f =>
+      '<tr><td>' + f.name + '</td><td class="num">' + f.n + '</td><td class="num">' + (f.rate * 100).toFixed(1) + '%</td>' +
+      '<td class="num">' + (f.prior * 100).toFixed(1) + '%</td><td class="num">' + sign(f.dev) + ' 个点</td></tr>').join('');
+    $('r30pat').innerHTML = R30.patterns.map(p =>
+      '<tr><td>' + p.name + '</td><td class="num">' + p.n + '</td><td class="num">' + (p.rate * 100).toFixed(1) + '%</td>' +
+      '<td class="num">' + (p.prior * 100).toFixed(1) + '%</td><td class="num">' + sign(p.dev) + ' 个点</td></tr>').join('');
+    $('r30note').textContent = '这 30 局里偏得最多的是「' + R30.hot + '」（' + sign(R30.hotDev) + ' 个点）。' +
+      (R30.anySig ? '至少有一格超出正常波动线，说明这阵子确实偏了；但偏了也不等于下一期就往那儿走。' : '所有格子和形态都在正常波动范围内，说明看着"有规律"的短期变化，本质还是随机抖动。') +
+      '另外说句实话：我拿"最近 15/30/50 局的偏热"塞进选格试过，回放 18000 期反而掉到 50.4%–51.9%（不如不看短窗），所以这套对比只用来给你看形势，不直接拿去押。';
+  }
+
+  if (btCache && btCache.summary) {
+    const rows = [['cold', '踢冷门（现在正式用的）'], ['adaptive', '形态自适应（备选）'], ['ensemble', '动态双格综合'], ['multiwindow', '多窗口融合'], ['reversal', '两组反转'],
+      ['streak', '连续重复'], ['cross', '四组交叉'], ['numform', '数字形态'], ['transition', '形态转换'],
+      ['hist', '历史统计'], ['fix_大双_小单', '死押 大双＋小单（对照）']];
+    $('btBody').innerHTML = rows.filter(([k]) => btCache.summary[k]).map(([k, name]) => {
+      const s = btCache.summary[k];
+      return '<tr><td>' + name + '</td><td class="num">' + s.n + '</td><td class="num">' + s.hit +
+        '</td><td class="num">' + pct(s.rate) + '</td><td class="num">' + pct(s.w300) + '</td></tr>';
+    }).join('');
+    $('btNote').textContent = '回放区间 ' + btCache.testedPeriods[0] + ' ~ ' + btCache.testedPeriods[1] + '，共 ' + btCache.testedCount + ' 期，每期只用它之前的数据。';
+  } else {
+    $('btBody').innerHTML = '<tr><td colspan="5" class="mini">还没跑回放</td></tr>';
+  }
+  renderShapePanel(shp);
+  renderShadowPanel(shw);
+  renderDPanel(drep);
+  renderDyn(dyns);
+  labelizeTables();
+}
+
+function pctS(v) { return v == null ? '—' : (v * 100).toFixed(1) + '%'; }
+// 手机端记录卡：把表头文字写进每个单元格做标签（只加属性，不改任何数据）
+function labelizeTables() {
+  document.querySelectorAll('.tablewrap table').forEach(tb => {
+    const heads = Array.from(tb.querySelectorAll('thead th')).map(th => th.textContent.trim());
+    if (!heads.length) return;
+    tb.querySelectorAll('tbody tr').forEach(tr => {
+      const tds = Array.from(tr.children);
+      if (tds.length === 1 && tds[0].colSpan > 1) return;
+      tds.forEach((td, i) => {
+        if (heads[i] && !td.hasAttribute('data-label')) td.setAttribute('data-label', heads[i]);
+      });
+    });
+  });
+}
+function zCls(z) { return Math.abs(z) >= 1.96 ? 'style="color:#ff9b9b;font-weight:600"' : ''; }
+let hitSig = '', hitRows = [];
+function renderHitStrip(rep) {
+  const box = $('hitStrip'); if (!box) return;
+  if (!box._bound) {
+    box._bound = true;
+    // 点某个绿/红格子，展开这一期到底怎么押的
+    box.addEventListener('click', function (e) {
+      const el = e.target;
+      const d = (el && el.closest) ? el.closest('.hdot') : null;
+      if (!d) return;
+      e.stopPropagation();
+      const row = hitRows[+d.getAttribute('data-i')];
+      if (!row) return;
+      const wasSel = d.classList.contains('sel');
+      box.querySelectorAll('.hdot.sel').forEach(x => x.classList.remove('sel'));
+      const old = box.querySelector('.hnote');
+      if (old) old.remove();
+      if (wasSel) return;
+      d.classList.add('sel');
+      const a = row.actual || {};
+      const nums = (a.nums && a.nums.length === 3) ? (a.nums.join('+') + '=' + a.sum) : (a.sum !== undefined && a.sum !== null ? String(a.sum) : '—');
+      const res = row.hit === true ? '<span class="ok">中</span>' : (row.hit === false ? '<span class="bad">错</span>' : '<span class="mini">待开</span>');
+      const pr = (row.prob !== undefined && row.prob !== null) ? ('　模型当时给 ' + (row.prob * 100).toFixed(1) + '%') : '';
+      const note = document.createElement('div');
+      note.className = 'hnote';
+      note.innerHTML = '第 <b>' + row.qh + '</b> 期　押 <b>' + row.label + '</b>　实开 <b>' + nums + ' ' + (a.cell || '') + '</b>　' + res + pr +
+        '　<span class="mini">（再点这个格子可关掉）</span>';
+      const dd = box.querySelector('details');
+      if (dd) dd.appendChild(note); else box.appendChild(note);
+    });
+  }
+  const all = ((rep && rep.ledgerRecent) || []).slice();
+  if (!all.length) { box.hidden = true; return; }
+  all.sort((a, b) => (a.qh || 0) - (b.qh || 0));
+  const N = window.innerWidth < 560 ? 20 : 30;
+  const rs = all.slice(-N);
+  const win = rs.filter(e => e.hit === true).length;
+  const loss = rs.filter(e => e.hit === false).length;
+  const done = win + loss;
+  const rate = done ? (win / done * 100) : null;
+  const sig = rs.map(e => e.qh + ':' + (e.hit === true ? 1 : (e.hit === false ? 0 : -1))).join(',') + '#' + N;
+  if (sig === hitSig && !box.hidden) return;   // 数据没变就不重绘，保住展开和选中状态
+  const oldD = box.querySelector('details');
+  const wasOpen = oldD ? !!oldD.open : true;   // 首次渲染默认展开，之后跟随用户手动状态
+  hitSig = sig;
+  hitRows = rs;
+  const dots = rs.map((e, i) => {
+    const cls = e.hit === true ? 'ok' : (e.hit === false ? 'bad' : 'pd');
+    const cell = (e.actual && e.actual.cell) ? e.actual.cell : '待开';
+    const t = e.qh + ' 押' + e.label + ' 开' + cell + ' ' + (e.hit === true ? '中' : (e.hit === false ? '错' : '待开'));
+    return '<span class="hdot ' + cls + '" data-i="' + i + '" title="' + t + '"></span>';
+  }).join('');
+  box.innerHTML = '<details' + (wasOpen ? ' open' : '') + '><summary>' +
+    '<span class="hsl">跟投记录<em>最近 ' + rs.length + ' 期 · 绿对 红错 · 点格子看打法</em></span>' +
+    '<span class="hst">' + (done ? ('<span class="ok">中 ' + win + '</span> / <span class="bad">错 ' + loss + '</span> · 命中 ' + rate.toFixed(1) + '%') : '<span class="mini">还没有结算</span>') +
+    '<i class="foldtxt"></i><i class="arw">▾</i></span></summary>' +
+    '<div class="hsq">' + dots + '</div></details>';
+  box.hidden = false;
+}
+
+function renderShapePanel(shp) {
+  if (!shp || !shp.cells) { $('shHead').textContent = '形态数据还没生成（后台下一轮自动补）'; return; }
+  $('shHead').textContent = '数据截止 第 ' + shp.qh + ' 期　·　实时序列 ' + shp.recentN + ' 期（' + shp.source + '）　·　更新 ' + shp.updatedAt + '　·　只读展示，不改变生产预测';
+  $('shCells').innerHTML = shp.cells.map(c =>
+    '<tr><td>' + c.cell + '</td><td class="num">' + pctS(c.f20) + '</td><td class="num">' + pctS(c.f50) + '</td>' +
+    '<td class="num">' + pctS(c.f100) + '</td><td class="num">' + pctS(c.f500) + '</td><td class="num">' + pctS(c.base) + '</td>' +
+    '<td class="num">' + pctS(c.modelProb) + '</td><td class="num" ' + zCls(c.z100) + '>' + (c.z100 > 0 ? '+' : '') + c.z100 + '</td>' +
+    '<td class="num">' + c.rank + '</td><td>' + c.trend + '</td><td>' + (c.anomaly === '正常' ? '正常' : '<span style="color:#ff9b9b">' + c.anomaly + '</span>') + '</td></tr>'
+  ).join('');
+  const F = shp.forms || {};
+  const dist = F.dist || {};
+  $('shForms').innerHTML = ['杂六', '对子', '顺子', '豹子'].map(f =>
+    '<tr><td>' + f + '</td><td class="num">' + pctS((dist[20] || {})[f]) + '</td><td class="num">' + pctS((dist[50] || {})[f]) + '</td>' +
+    '<td class="num">' + pctS((dist[100] || {})[f]) + '</td><td class="num">' + pctS((dist[500] || {})[f]) + '</td><td class="num">' + pctS((F.base || {})[f]) + '</td></tr>'
+  ).join('');
+  const sw = F.lastSwitch;
+  $('shFormNote').textContent = '当前形态：' + F.current + '（已连 ' + F.streak + ' 期）' +
+    (sw ? '　最近一次转换：' + sw.from + ' → ' + sw.to + '（第 ' + sw.qh + ' 期，' + String(sw.runNo) + ' 期前）' : '') +
+    '　近500期偏离：' + (F.z500 > 0 ? '+' : '') + F.z500 + ' 个标准差（' + (F.anomaly || '—') + '）';
+  const J = shp.joint || {};
+  $('shJoint').innerHTML = ['杂六', '对子', '顺子'].map(f => {
+    const j = J[f] || {};
+    const a = j.cells || {}, b = j.recent || {};
+    return '<tr><td>' + f + '</td><td class="num">' + (j.n || 0) + '</td><td class="num">' + pctS(a.大单) + '</td><td class="num">' + pctS(a.大双) + '</td><td class="num">' + pctS(a.小单) + '</td><td class="num">' + pctS(a.小双) + '</td>' +
+      '<td class="num">' + (j.recentN || 0) + '</td><td class="num">' + pctS(b.大单) + '</td><td class="num">' + pctS(b.大双) + '</td><td class="num">' + pctS(b.小单) + '</td><td class="num">' + pctS(b.小双) + '</td></tr>';
+  }).join('');
+  $('shTrans').innerHTML = (shp.transitions || []).map(t =>
+    '<tr><td>' + t.from + ' → ' + t.to + '</td><td class="num">' + t.n + '</td>' +
+    '<td class="num">' + pctS((t.after10 || {}).大单) + '</td><td class="num">' + pctS((t.after10 || {}).大双) + '</td><td class="num">' + pctS((t.after10 || {}).小单) + '</td><td class="num">' + pctS((t.after10 || {}).小双) + '</td></tr>'
+  ).join('');
+  $('shNote').textContent = '说明：四格和形态是分开算的，联合表才是两者交叉；"z" 超过 ±1.96 才算真偏离，没超就是正常抖动。这个面板只给你看形势，不参与押注。';
+  labelizeTables();
+}
+
+function renderShadowPanel(shw) {
+  if (!shw || !shw.entries) { $('shwGrid').innerHTML = '<div class="mini">影子账本还没生成（后台下一轮自动补）</div>'; return; }
+  const s = shw.summary || {};
+  $('shwGrid').innerHTML =
+    '<div class="stat"><div class="k">动态模型（影子）</div><div class="v">' + pct(s.rate) + '</div><div class="n">' + (s.hit || 0) + '/' + (s.n || 0) + '</div></div>' +
+    '<div class="stat"><div class="k">生产模型（同期）</div><div class="v">' + pct(s.prodRate) + '</div><div class="n">' + (s.prodHit || 0) + '/' + (s.prodN || 0) + '</div></div>' +
+    '<div class="stat"><div class="k">切换 / 观望</div><div class="v">' + (s.switches || 0) + ' / ' + (s.waits || 0) + '</div><div class="n">最近10期 ' + ((s.last10 || {}).hit || 0) + ' vs ' + ((s.last10 || {}).prodHit || 0) + '</div></div>';
+  const ent = shw.entries.slice().sort((a, b) => b.qh - a.qh);
+  const cur = ent.find(e => !e.settled);
+  if (cur) {
+    $('shwCur').innerHTML = '<div class="mini" style="line-height:1.9">动态模型已冻结第 <b>' + cur.qh + '</b> 期：<b>' + cur.label + '</b>（' + (cur.prob != null ? pct0(cur.prob) : '—') + '）' +
+      '　|　生产模型：<b>' + (cur.prodLabel || '—') + '</b>' +
+      '　|　形态 ' + cur.form + '（' + (cur.formState || '—') + '）' +
+      '　|　' + (cur.reason || '') + '　·　冻结于 ' + cur.frozenAt + '</div>';
+  } else {
+    $('shwCur').innerHTML = '<div class="mini">暂时没有待开奖的冻结记录</div>';
+  }
+  $('shwBody').innerHTML = ent.slice(0, 20).map(e =>
+    '<tr><td>' + e.qh + '</td><td>' + e.label + '</td><td>' + (e.prodLabel || '—') + '</td>' +
+    '<td>' + (e.actual || '待开') + '</td>' +
+    '<td>' + (e.settled ? (e.hit ? '<span class="hit">中</span>' : '<span class="miss">错</span>') : '<span class="mini">待结</span>') + '</td>' +
+    '<td>' + (e.settled ? (e.prodHit ? '<span class="hit">中</span>' : '<span class="miss">错</span>') : '<span class="mini">待结</span>') + '</td>' +
+    '<td class="num">' + (e.switchedFrom ? '切' : (e.waiting ? '观望' : '保')) + '</td></tr>'
+  ).join('') || '<tr><td colspan="7" class="mini">还没有记录</td></tr>';
+  $('shwNote').textContent = '这是影子账本：动态模型用和生产同一期的真实开奖数据提前冻结预测，开奖后自动结算，和生产账本完全分开、互不影响。策略参数：连续 ' + (shw.policy ? shw.policy.K : 6) + ' 期确认才切、切换后冷静 ' + (shw.policy ? shw.policy.COOL : 12) + ' 期、没依据最多观望 ' + (shw.policy ? shw.policy.WAIT_MAX : 2) + ' 期。';
+  labelizeTables();
+}
+
+let dSig = '', dRows = [];
+function renderDPanel(d) {
+  const box = $('dStrip'); if (!box) return;
+  const sig = v => v === 'single' ? '单选' : (v === 'dual' ? '双选' : '观望');
+  if (!box._bound) {
+    box._bound = true;
+    box.addEventListener('click', function (e) {
+      const el = e.target;
+      const dot = (el && el.closest) ? el.closest('.hdot') : null;
+      if (!dot) return;
+      e.stopPropagation();
+      const row = dRows[+dot.getAttribute('data-i')];
+      if (!row) return;
+      const wasSel = dot.classList.contains('sel');
+      box.querySelectorAll('.hdot.sel').forEach(x => x.classList.remove('sel'));
+      const old = box.querySelector('.hnote'); if (old) old.remove();
+      if (wasSel) return;
+      dot.classList.add('sel');
+      const dd = box.querySelector('details');
+      if (dd && !dd.open) dd.open = true;   // 点格子时把条拉开展示判定依据
+      const b = row.basis || {}, a = row.actual || {};
+      const res = row.hit === true ? '<span class="ok">中</span>' : (row.hit === false ? '<span class="bad">错</span>' : '<span class="mini">待开</span>');
+      const note = document.createElement('div');
+      note.className = 'hnote';
+      note.innerHTML = '第 <b>' + row.qh + '</b> 期　判定 <b>' + row.state + '</b>　出手 <b>' + sig(row.signal) + '</b>' +
+        ((row.picks && row.picks.length) ? '　押 <b>' + row.picks.join(' ＋ ') + '</b>' : '') +
+        '　实开 <b>' + (a.cell || '—') + '</b>　' + res +
+        '<br><span class="mini">窗口 ' + (b.window || '—') + ' 期：反转 ' + (b.revN || 0) + ' 次→继续反转 ' + (b.revRate != null ? b.revRate : '—') +
+        '%（阈值 ' + (b.revThr != null ? b.revThr : '—') + '%，' + (b.revSig ? '显著' : '不显著') + '）；正转 ' + (b.sameN || 0) + ' 次→继续正转 ' +
+        (b.sameRate != null ? b.sameRate : '—') + '%（阈值 ' + (b.sameThr != null ? b.sameThr : '—') + '%，' + (b.sameSig ? '显著' : '不显著') +
+        '）　再点这个格子可关掉</span>';
+      const dd2 = box.querySelector('details');
+      if (dd2) dd2.appendChild(note); else box.appendChild(note);
+    });
+  }
+  if (!d) {
+    $('dCur').innerHTML = '<div class="mini">D 还没出数据（后台独立任务每分钟一跑，下一轮自动补）</div>';
+    $('dGrid').innerHTML = '';
+    $('dStreak').textContent = '';
+    $('dBody').innerHTML = '<tr><td colspan="6" class="mini">还没有记录</td></tr>';
+    $('dNote').textContent = '';
+    return;
+  }
+  const c = d.current, st = d.stats || {};
+  if (c) {
+    const b = c.basis || {};
+    $('dCur').innerHTML = '已冻结第 <b>' + c.qh + '</b> 期　出手 <b>' + sig(c.signal) + '</b>' +
+      ((c.picks && c.picks.length) ? '　押 <b>' + c.picks.join(' ＋ ') + '</b>' : '') +
+      '　|　' + c.state + (c.signal === 'single' && c.conf ? '（概率 ' + c.conf + '%）' : '') +
+      '<br><span class="mini">窗口 ' + (b.window || '—') + ' 期：反转 ' + (b.revN || 0) + ' 次，继续反转 ' + (b.revRate != null ? b.revRate : '—') +
+      '%（阈值 ' + (b.revThr != null ? b.revThr : '—') + '%，' + (b.revSig ? '显著' : '不显著') + '）；正转 ' + (b.sameN || 0) + ' 次，继续正转 ' +
+      (b.sameRate != null ? b.sameRate : '—') + '%（阈值 ' + (b.sameThr != null ? b.sameThr : '—') + '%，' + (b.sameSig ? '显著' : '不显著') + '）</span>' +
+      '<br><span class="mini">冻结于 ' + (c.frozenAt || '—') + '　数据截止第 ' + (c.baseQh || '—') + ' 期　账本链 ' +
+      (d.chainOk ? '正常' : '<span style="color:#ff6b6b">异常</span>') + '</span>';
+  } else {
+    $('dCur').innerHTML = '<div class="mini">暂时没有待开奖的冻结记录</div>';
+  }
+  const rr = v => (v == null ? '—' : v + '%');
+  $('dGrid').innerHTML =
+    '<div class="stat"><div class="k">单选（显著才押）</div><div class="v">' + rr(st.single && st.single.rate) + '</div><div class="n">' + (st.single ? st.single.hit : 0) + '/' + (st.single ? st.single.n : 0) + '</div></div>' +
+    '<div class="stat"><div class="k">双选（两路都显著）</div><div class="v">' + rr(st.dual && st.dual.rate) + '</div><div class="n">' + (st.dual ? st.dual.hit : 0) + '/' + (st.dual ? st.dual.n : 0) + '</div></div>' +
+    '<div class="stat"><div class="k">观望</div><div class="v">' + (st.watch ? st.watch.n : 0) + '</div><div class="n">合计 ' + (st.total || 0) + ' 期</div></div>';
+  const sk = st.streak || {};
+  $('dStreak').innerHTML = '当前 ' + (sk.currentType === 'win' ? '<span class="ok">连中 ' + sk.current + '</span>' : (sk.currentType === 'loss' ? '<span class="bad">连挂 ' + sk.current + '</span>' : '无')) +
+    '　|　最大连中 <span class="ok">' + (sk.maxWin || 0) + '</span>　最大连挂 <span class="bad">' + (sk.maxLoss || 0) + '</span>　|　已结算 ' + (st.settled || 0) + ' 期';
+
+  const rs = (d.recent || []).slice().sort((a, b) => a.qh - b.qh);
+  dRows = rs;
+  const dots = rs.map((e, i) => {
+    const cls = e.hit === true ? 'ok' : (e.hit === false ? 'bad' : 'pd');
+    const cell = (e.actual && e.actual.cell) ? e.actual.cell : '待开';
+    return '<span class="hdot ' + cls + '" data-i="' + i + '" title="' + e.qh + ' ' + sig(e.signal) + ' 开' + cell + ' ' + (e.hit === true ? '中' : (e.hit === false ? '错' : '待开')) + '"></span>';
+  }).join('');
+  const gWin = rs.filter(e => e.hit === true).length, gLoss = rs.filter(e => e.hit === false).length;
+  const sgn = rs.map(e => e.qh + ':' + (e.hit === true ? 1 : (e.hit === false ? 0 : -1))).join(',') + '#' + rs.length;
+  if (sgn !== dSig) {
+    dSig = sgn;
+    const det = box.querySelector('details');
+    const wasOpen = !!(det && det.open);
+    box.innerHTML = '<details' + (wasOpen ? ' open' : '') + '><summary><span class="hsl">D 出手记录<em>最近 ' + rs.length + ' 期 · 绿对 红错 · 点格子看当时怎么判的</em></span>' +
+      '<span class="hst">' + (rs.length ? ('<span class="ok">中 ' + gWin + '</span> / <span class="bad">错 ' + gLoss + '</span>') : '<span class="mini">还没出手</span>') +
+      '<i class="foldtxt"></i><i class="arw">▾</i></span></summary><div class="hsq">' + dots + '</div></details>';
+  }
+  $('dBody').innerHTML = rs.slice(-15).reverse().map(e => {
+    const a = e.actual || {};
+    return '<tr><td>' + e.qh + '</td><td>' + e.state + '</td><td>' + sig(e.signal) + '</td><td>' +
+      ((e.picks && e.picks.length) ? e.picks.join('＋') : '—') + '</td><td>' + (a.cell || '—') + '</td><td>' +
+      (e.hit === true ? '<span class="hit">中</span>' : '<span class="miss">错</span>') + '</td></tr>';
+  }).join('') || '<tr><td colspan="6" class="mini">还没有出手记录（全在不显著区间，D 一直观望）</td></tr>';
+  $('dNote').textContent = 'D 是独立实验：只看"交叉对来回倒（反转）"和"同一形态连着出（正转）"两件事，窗口 200 期，比例必须超过 25%+1.96 倍标准误才算数，不超就观望。账本、日志、定时任务全和生产 A 分开，互不影响，也不自动下注。';
+  labelizeTables();
+}
+
+let dynSig = '', dynRows = {};
+function renderDyn(dyns) {
+  const host = $('dynBody'); if (!host) return;
+  if (!host._bound) {
+    host._bound = true;
+    host.addEventListener('click', function (e) {
+      const dot = (e.target && e.target.closest) ? e.target.closest('.hdot') : null;
+      if (!dot) return;
+      e.stopPropagation();
+      const set = dot.getAttribute('data-set'), i = +dot.getAttribute('data-i');
+      const row = (dynRows[set] || [])[i];
+      if (!row) return;
+      const box = dot.closest('.dynbox'); if (!box) return;
+      const wasSel = dot.classList.contains('sel');
+      box.querySelectorAll('.hdot.sel').forEach(x => x.classList.remove('sel'));
+      const old = box.querySelector('.hnote'); if (old) old.remove();
+      if (wasSel) return;
+      dot.classList.add('sel');
+      const det = box.querySelector('details'); if (det && !det.open) det.open = true;
+      const b = row.basis || {}, a = row.actual || {};
+      const res = row.hit === true ? '<span class="ok">中</span>' : (row.hit === false ? '<span class="bad">错</span>' : '<span class="mini">待开</span>');
+      let why = '';
+      const o4 = b.cells || ['大单', '大双', '小单', '小双'];
+      const f4 = a4 => (a4 || []).map((v, i) => o4[i] + ' ' + v + '%').join(' · ');
+      if (set === 'A') why = '模型加权后四格：' + f4(b.dist) + '；挑前两格 ' + (b.top || []).join('＋');
+      else if (set === 'B') why = '阶段 ' + (b.stage || '') + '；正转继续 ' + (b.sameRate != null ? b.sameRate : '—') + '%（门槛 ' + (b.gates ? b.gates.same : b.sameThr) + '%）；反转继续 ' + (b.cxRate != null ? b.cxRate : '—') + '%（门槛 ' + (b.gates ? b.gates.cross : b.cxThr) + '%）';
+      else if (set === 'C') why = '上期形态 ' + (b.form || '—') + '；历史上此形态后：' + f4(b.histDist) + '；近 200 期此形态后：' + f4(b.recentDist) + '；历史权重 α=' + (b.alpha != null ? b.alpha : '—');
+      else if (set === 'D') why = '反转继续 ' + (b.revRate != null ? b.revRate : '—') + '%（阈值 ' + (b.revThr != null ? b.revThr : '—') + '%）；正转继续 ' + (b.sameRate != null ? b.sameRate : '—') + '%（阈值 ' + (b.sameThr != null ? b.sameThr : '—') + '%）';
+      if (row.note) why += '　结论：' + row.note;
+      const note = document.createElement('div');
+      note.className = 'hnote';
+      note.innerHTML = '第 <b>' + row.qh + '</b> 期 · <b>' + (row.version || '') + '</b>　判定 <b>' + row.state + '</b>　出手 <b>' +
+        (row.signal === 'single' ? '单选' : row.signal === 'dual' ? '双选' : '观望') + '</b>' +
+        ((row.picks && row.picks.length) ? '　押 <b>' + row.picks.join(' ＋ ') + '</b>' : '') +
+        '　实开 <b>' + (a.cell || '—') + '</b>　' + res +
+        '<br><span class="mini">' + why + '　（再点这个格子可关掉）</span>';
+      if (det) det.appendChild(note); else box.appendChild(note);
+    });
+  }
+  const order = ['A', 'B', 'C', 'D'];
+  const dc = $('dynACross');
+  if (dc) {
+    const da = dyns.A;
+    if (da && da.current) {
+      const c = da.current, so = (da.stats || {}).overall || {};
+      dc.innerHTML = '<b style="color:#8fa3c0">对照 dyn-A（独立账本，与上面原 A 是两套，互不覆盖）：</b>第 <b>' + c.qh + '</b> 期 · ' +
+        (c.signal === 'single' ? '单选' : c.signal === 'dual' ? '双选' : '观望') +
+        ((c.picks && c.picks.length) ? ' 押 <b>' + c.picks.join('＋') + '</b>' : '') +
+        ' · 冻结 ' + (String(c.frozenAt || '').slice(11, 19) || '—') +
+        ' · 已出手 ' + (so.n || 0) + ' 次中 ' + (so.hit || 0) + (so.rate != null ? '（' + so.rate + '%）' : '') +
+        ' · <span style="color:#8fa3c0">依据在下面四套面板里点格看</span>';
+    } else if (da) {
+      dc.textContent = '对照 dyn-A：暂无冻结记录（后台每分钟一跑，下一轮自动补）';
+    } else {
+      dc.textContent = '';
+    }
+  }
+  const sigTxt = v => v === 'single' ? '单选' : (v === 'dual' ? '双选' : '观望');
+  let cmpBar = '';
+  const cmp = dyns.cmp;
+  if (cmp) {
+    const one = (k, name) => {
+      const v = cmp[k]; if (!v) return '';
+      return '<span style="color:#8fa3c0">' + name + '</span>：' + (v.settled ? v.settled + ' 出 ' + v.hit + ' 中' + (v.rate != null ? '（' + v.rate + '%）' : '') : '0 出') ;
+    };
+    cmpBar = '<div class="mini" style="margin-bottom:8px;line-height:1.9;padding:8px 10px;border:1px dashed #24314d;border-radius:10px">' +
+      '<b>对比快照 ' + (cmp.date || '') + '</b>（只记样本和成绩，不作有效性结论）<br>' +
+      one('dyn-a', 'dyn-A') + '　' + one('dyn-b', 'dyn-B') + '　' + one('dyn-c', 'dyn-C') + '　' + one('dyn-d', 'dyn-D') +
+      '<br>' + one('old-d', '旧D（已停，历史实验）') + '　' + one('prod-a', '生产A（原状）') + '</div>';
+  }
+  const parts = order.map(k => {
+    const d = dyns[k];
+    if (!d) return '<div class="dynbox" data-set="' + k + '"><div class="dynhd"><b>' + k + '</b><span class="adj">还没出数据（后台每分钟一跑，下一轮自动补）</span></div></div>';
+    const st = d.stats || {}, c = d.current;
+    const rs = (d.recent || []).slice().sort((a, b) => a.qh - b.qh);
+    dynRows[k] = rs;
+    const updTxt = d.updatedAt ? String(d.updatedAt).slice(11, 19) : '—';
+    const win = rs.filter(e => e.hit === true).length, loss = rs.filter(e => e.hit === false).length;
+    const badge = k === 'D' ? '<span class="ver" style="color:#7ee0a3;border-color:#2b5b43">正式动态D</span>' : '';
+    const head = '<div class="dynhd"><b>' + (d.engineName || k) + '</b><span class="ver">' + (d.version || '') + '</span>' + badge + '<span class="adj">已调参 ' + (d.adjustCount || 0) + ' 次 · 账本链 ' + (d.chainOk ? '正常' : '异常') + ' · 更新 ' + updTxt + '</span></div>';
+    let cur = '<div class="mini" style="line-height:1.9">';
+    if (c) cur += '已冻结第 <b>' + c.qh + '</b> 期 · 出手 <b>' + sigTxt(c.signal) + '</b>' +
+      ((c.picks && c.picks.length) ? '　押 <b>' + c.picks.join('＋') + '</b>' : '') +
+      (c.state ? '<br><span style="color:#8fa3c0">开奖前最后一次走势：' + c.state + '</span>' : '') +
+      ((c.note || '') ? '<br><span style="color:#8fa3c0">判断依据：' + c.note + '</span>' : '');
+    else cur += '暂无待开奖的冻结记录';
+    cur += '</div>';
+    const stats = '<div class="grid3" style="margin-top:8px">' +
+      '<div class="stat"><div class="k">出手命中</div><div class="v">' + (st.overall && st.overall.rate != null ? st.overall.rate + '%' : '—') + '</div><div class="n">' + (st.overall ? st.overall.hit : 0) + '/' + (st.overall ? st.overall.n : 0) + '</div></div>' +
+      '<div class="stat"><div class="k">单选 / 双选</div><div class="v">' + (st.single ? st.single.n : 0) + ' / ' + (st.dual ? st.dual.n : 0) + '</div><div class="n">中 ' + (st.single ? st.single.hit : 0) + ' / ' + (st.dual ? st.dual.hit : 0) + '　观望 ' + (st.watch ? st.watch.n : 0) + '</div></div>' +
+      '<div class="stat"><div class="k">当前连中 / 连挂</div><div class="v">' + ((st.streak && st.streak.currentType === 'win') ? st.streak.current : (st.streak && st.streak.currentType === 'loss' ? st.streak.current : 0)) + '</div><div class="n">最大 ' + (st.streak ? st.streak.maxWin : 0) + ' / ' + (st.streak ? st.streak.maxLoss : 0) + '</div></div>' +
+      '</div>';
+    const dots = rs.map((e, i) => {
+      const cls = e.hit === true ? 'ok' : (e.hit === false ? 'bad' : 'pd');
+      return '<span class="hdot ' + cls + '" data-set="' + k + '" data-i="' + i + '" title="' + e.qh + ' ' + sigTxt(e.signal) + ' 开' + ((e.actual || {}).cell || '待') + '"></span>';
+    }).join('');
+    const strip = '<div class="hstrip"><details><summary><span class="hsl">出手记录<em>最近 ' + rs.length + ' 期 · 绿对红错 · 点格子看依据</em></span>' +
+      '<span class="hst">' + (rs.length ? ('<span class="ok">中 ' + win + '</span> / <span class="bad">错 ' + loss + '</span>') : '<span class="mini">还没出手</span>') +
+      '<i class="foldtxt"></i><i class="arw">▾</i></span></summary><div class="hsq">' + dots + '</div></details></div>';
+    const ev = (d.lastAdjust || {}).evidence || {};
+    const evTxt = (ev.evalWindow != null)
+      ? '（当时窗口 ' + ev.evalWindow + ' 次出手，中 ' + ev.wins + ' 丢 ' + ev.losses + (ev.stepLimited ? '，样本偏少按规定小幅调' : (ev.baseline ? '，建立基线' : '')) + '）'
+      : '';
+    const la = d.lastAdjust
+      ? '<div class="mini" style="margin-top:6px">最近一次调参：<b>' + d.lastAdjust.version + '</b> · ' + d.lastAdjust.at + ' · ' + d.lastAdjust.reason + evTxt + '</div>'
+      : '<div class="mini" style="margin-top:6px">还没到调参点（每 50 期结算，按复盘结果调一次参数并记版本）</div>';
+    const skipLine = d.lastSkip
+      ? '<div class="mini" style="margin-top:4px;color:#d9a441">上次到 50 期评估点：' + (d.lastSkip.reason || '') + '（按动态调整保护跳过，没动参数）</div>'
+      : '';
+    const dNote = k === 'D' ? '<div class="mini" style="margin-top:4px;color:#8fa3c0">旧 D 已停跑，18 期历史实验单独记账，不计入本套</div>' : '';
+    return '<div class="dynbox" data-set="' + k + '">' + head + cur + stats + strip + la + skipLine + dNote + '</div>';
+  }).join('');
+  const s = order.map(k => { const d = dyns[k]; if (!d) return k + ':none'; const c = d.current; return k + ':' + (c ? c.qh + c.signal + c.picks.join('+') : 'none') + ':' + (d.version || '') + ':' + ((d.recent || []).length) + ':' + ((d.stats || {}).total || 0) + ':' + (d.adjustCount || 0); }).join('|') + '|cmp:' + ((dyns.cmp || {}).date || '');
+  if (s === dynSig) return;
+  dynSig = s;
+  host.innerHTML = cmpBar + parts;
+}
+
+let loading = false;
+async function safeLoad() { if (loading) return; loading = true; try { await load(); } catch (e) { } finally { loading = false; } }
+/* ---------- 顶部红条：后台出问题才显示 ---------- */
+const ALERT_T = (s) => {
+  if (!s) return NaN;
+  const str = String(s).replace(' (UTC+8)', '+08:00').replace(' ', 'T');
+  let t = Date.parse(str);
+  if (isNaN(t)) t = Date.parse(String(s));
+  return t;
+};
+const ALERT_MINS = (t) => (isFinite(t) ? Math.round((Date.now() - t) / 60000) : null);
+let alertTimer = null;
+async function alertFetch(url) {
+  try {
+    const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) { return null; }
+}
+async function initAlert() {
+  const bar = document.getElementById('alertBar');
+  if (!bar) return;
+  const paint = async () => {
+    const a = (await alertFetch('./data/alert.json')) || {};
+    const st = (await alertFetch('./data/status.json')) || {};
+    const lines = [];
+
+    // 1) 推送失败：后台在算，但线上页面拿不到新数据
+    if (a.pushFail && a.pushFail.active) {
+      lines.push('<span class="ti">⚠ 数据没推上 GitHub</span>：' + (a.pushFail.at || '时间未知') +
+        ' 起推送失败（实际试了 ' + (a.pushFail.tries || 0) + ' 次，返回码 ' + (a.pushFail.rc || 0) +
+        '）。后台预测照常在算，只是线上页面会停在旧数据。');
+    }
+    // 2) 连续多轮有新开奖却没生成预测
+    if (a.noNew && a.noNew.active) {
+      const rangeTxt = a.noNew.from ? ('期号 ' + a.noNew.from + ' → ' + a.noNew.to) : '';
+      lines.push('<span class="ti">⚠ 连续 ' + (a.noNew.count || 0) + ' 轮没出新预测</span>' +
+        (rangeTxt ? ('（' + rangeTxt + '）') : '') + '：' + (a.noNew.reason || '原因未记录') + '。');
+    }
+    // 3) 后台数据陈旧（alert 里的判断 + status 时间兜底）
+    const stAgo = ALERT_MINS(ALERT_T(st.lastOkAt || st.checkedAt || st.at || st.updatedAt));
+    const alertStale = a.stale && a.stale.active ? (a.stale.minutes || null) : null;
+    if (alertStale !== null || (stAgo !== null && stAgo > 12)) {
+      const mins = alertStale !== null ? alertStale : stAgo;
+      lines.push('<span class="ti">⚠ 后台数据 ' + mins + ' 分钟没更新</span>：可能断网、采集源挂了或程序停了。');
+    }
+    // 4) 连运行记录都不写了：整台机器可能已经停摆
+    const aAgo = ALERT_MINS(ALERT_T(a.updatedAt));
+    if (aAgo !== null && aAgo > 20) {
+      lines.push('<span class="ti">⚠ 后台 ' + aAgo + ' 分钟没写运行记录</span>：路由器上的定时任务可能已经停了。');
+    }
+
+    if (lines.length) {
+      bar.innerHTML = lines.join('<br>');
+      bar.classList.add('on');
+    } else {
+      bar.innerHTML = '';
+      bar.classList.remove('on');
+    }
+  };
+  await paint();
+  if (alertTimer) clearInterval(alertTimer);
+  alertTimer = setInterval(paint, 30000);
+}
+
+// 启动统一由 startApp() 触发（验过密码才跑），这里不再自动执行
+initGate();
+
+function cdPhase(ms) {
+  const c = $('cdCard');
+  if (!c) return;
+  const p = typeof ms === 'string' ? ms : (ms <= 0 ? 'flat' : (ms <= 30000 ? 'red' : (ms <= 60000 ? 'yellow' : 'green')));
+  if (c.dataset.phase !== p) c.dataset.phase = p;
+}
+
+function tick() {
+  if (!NEXT_DRAW) return;
+  const left = NEXT_DRAW - Date.now();
+  const overdue = Date.now() - LAST_DRAW;
+  if (overdue > 4.5 * 60000) {
+    cdPhase(-1);
+    $('cdTtl').textContent = '距 下 期 开 奖';
+    // 长时间没出新期：维护或停盘
+    $('cdTime').innerHTML = '<span style="font-size:26px">维护中 · 等开奖</span>';
+    $('cdBar').style.width = '100%';
+    $('cdState').textContent = '距上次开奖 ' + Math.floor(overdue / 60000) + ' 分钟';
+    $('cdLast').textContent = '上次开奖 ' + new Date(LAST_DRAW).toTimeString().slice(0, 8) + ' · 停盘中';
+  } else if (left <= 0) {
+    cdPhase('wait');
+    $('cdTtl').innerHTML = '<span class="spin"></span>正在开奖中';
+    $('cdTime').innerHTML = '等待开奖结果…';
+    $('cdBar').style.width = '100%';
+    $('cdLast').textContent = '新期写入后自动更新';
+    $('cdState').textContent = '';
+  } else {
+    cdPhase(left);
+    $('cdTtl').textContent = '距 下 期 开 奖';
+    $('cdLast').textContent = '上次开奖 ' + new Date(LAST_DRAW).toTimeString().slice(0, 8);
+    const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
+    $('cdTime').innerHTML = String(m).padStart(2, '0') + '<small>分</small>' + String(s).padStart(2, '0') + '<small>秒</small>';
+    $('cdBar').style.width = Math.min(100, (1 - left / CYCLE) * 100) + '%';
+    $('cdState').textContent = '正常运行';
+  }
+  setTimeout(tick, 1000);
+}
+
+// ===== 历史开奖记录：纯只读展示（只读 data/history.csv，不写任何数据、不参与预测） =====
+let HIST = null, HIST_LOADING = false, HIST_PAGE = 1, HIST_PER = 20, HIST_SEL = -1, HIST_AGG = null;
+
+async function loadHist() {
+  if (HIST) return HIST;
+  if (HIST_LOADING) return null;
+  HIST_LOADING = true;
+  try {
+    const r = await fetch('./data/history.csv?t=' + Date.now(), { cache: 'no-store', signal: AbortSignal.timeout(25000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const lines = (await r.text()).split(/\r?\n/);
+    const rows = [];
+    for (let i = 1; i < lines.length; i++) {
+      const ln = lines[i];
+      if (!ln) continue;
+      const p = ln.split(',');
+      if (p.length < 9) continue;
+      const qh = parseInt(p[0], 10);
+      const nums = p[3].split('+').map(Number);
+      if (!qh || nums.length !== 3 || nums.some(isNaN)) continue;
+      rows.push({ qh, date: p[1], time: p[2], nums, sum: parseInt(p[4], 10) || nums.reduce((a, b) => a + b, 0), cell: p[5], form: p[6], span: parseInt(p[7], 10), pos: p[8] || '', lh: p[9] || '' });
+    }
+    rows.sort((a, b) => b.qh - a.qh);
+    if (!rows.length) throw new Error('空文件');
+    HIST = rows;
+    HIST_AGG = aggHist(rows);
+    return rows;
+  } finally { HIST_LOADING = false; }
+}
+
+// 把实时源里比历史文件更新的期（一般是最新几十期）接到最前面，只存在于内存里
+function mergeLive() {
+  if (!HIST || !CUR_LIST || !CUR_LIST.length) return;
+  const top = HIST[0].qh;
+  const add = CUR_LIST.filter(d => d.qh > top).map(d => ({
+    qh: d.qh, date: String(d.time).slice(0, 10), time: String(d.time).slice(-8), nums: d.nums,
+    sum: d.sum, cell: d.cell, form: d.form, span: d.span, pos: d.pos || '', lh: d.lh || ''
+  }));
+  if (!add.length) return;
+  add.sort((a, b) => b.qh - a.qh);
+  HIST = add.concat(HIST);
+  HIST_AGG = aggHist(HIST);
+}
+
+function aggHist(rows) {
+  const n = rows.length;
+  let big = 0, dan = 0;
+  const cells = { 大单: 0, 大双: 0, 小单: 0, 小双: 0 }, forms = {};
+  for (const d of rows) {
+    if (d.cell[0] === '大') big++;
+    if (d.cell[1] === '单') dan++;
+    if (cells[d.cell] !== undefined) cells[d.cell]++;
+    forms[d.form] = (forms[d.form] || 0) + 1;
+  }
+  return { n, big, dan, cells, forms };
+}
+
+function pc1(x, n) { return n ? (x / n * 100).toFixed(1) : '0.0'; }
+
+function renderHistStats() {
+  const a = HIST_AGG; if (!a) return;
+  const n = a.n, bigP = a.big / n * 100, danP = a.dan / n * 100;
+  const C = a.cells;
+  const topForm = Object.keys(a.forms).sort((x, y) => a.forms[y] - a.forms[x])[0] || '—';
+  $('histStats').hidden = false;
+  $('histStats').innerHTML =
+    '<div class="hs"><div class="k">历史总期数（只读）</div><div class="v">' + n.toLocaleString('en-US') + ' 期</div><div class="lg"><span>' + HIST[n - 1].qh + '</span><span>→</span><span>' + HIST[0].qh + '</span></div></div>' +
+    '<div class="hs"><div class="k">大 / 小</div><div class="v">' + bigP.toFixed(1) + '% <span style="font-size:11px;color:#93a3bd">/</span> ' + (100 - bigP).toFixed(1) + '%</div>' +
+      '<div class="bar"><i style="width:' + bigP + '%;background:#ff4d4f"></i><i style="width:' + (100 - bigP) + '%;background:#2f9bff"></i></div></div>' +
+    '<div class="hs"><div class="k">单 / 双</div><div class="v">' + danP.toFixed(1) + '% <span style="font-size:11px;color:#93a3bd">/</span> ' + (100 - danP).toFixed(1) + '%</div>' +
+      '<div class="bar"><i style="width:' + danP + '%;background:#ff4d4f"></i><i style="width:' + (100 - danP) + '%;background:#2f9bff"></i></div></div>' +
+    '<div class="hs"><div class="k">四格各占多少</div><div class="v" style="font-size:12.5px;line-height:1.7">' + ['大单', '大双', '小单', '小双'].map(k => k + ' ' + pc1(C[k], n) + '%').join('　') + '</div></div>' +
+    '<div class="hs"><div class="k">出现最多的形态</div><div class="v">' + topForm + '</div><div class="lg"><span>杂六 ' + pc1(a.forms['杂六'] || 0, n) + '%</span><span>对子 ' + pc1(a.forms['对子'] || 0, n) + '%</span><span>顺子 ' + pc1(a.forms['顺子'] || 0, n) + '%</span></div></div>';
+}
+
+function renderHist(page) {
+  if (!HIST) return;
+  const total = Math.max(1, Math.ceil(HIST.length / HIST_PER));
+  HIST_PAGE = Math.max(1, Math.min(page, total));
+  const rows = HIST.slice((HIST_PAGE - 1) * HIST_PER, HIST_PAGE * HIST_PER);
+  $('histBody').innerHTML = rows.map((d, k) => {
+    const i = (HIST_PAGE - 1) * HIST_PER + k;
+    return '<tr data-i="' + i + '"' + (i === HIST_SEL ? ' class="on"' : '') + '>' +
+      '<td class="qhc">' + d.qh + '</td>' +
+      '<td class="tm">' + d.time + '</td>' +
+      '<td class="nm">' + d.nums.join(' + ') + ' = <b>' + d.sum + '</b></td>' +
+      '<td><span class="minib ' + chipCls(d.cell[0]) + '">' + d.cell[0] + '</span><span class="minib ' + chipCls(d.cell[1]) + '">' + d.cell[1] + '</span></td>' +
+      '<td><span class="fm fm-' + d.form + '">' + d.form + '</span></td></tr>';
+  }).join('');
+  renderHistPager(total);
+}
+
+function renderHistPager(total) {
+  const p = HIST_PAGE, win = [];
+  for (let i = Math.max(1, p - 2); i <= Math.min(total, p + 2); i++) win.push(i);
+  $('histPager').hidden = false;
+  $('histPager').innerHTML =
+    '<button class="pg-end" data-p="1"' + (p === 1 ? ' disabled' : '') + '>首页</button>' +
+    '<button data-p="' + (p - 1) + '"' + (p === 1 ? ' disabled' : '') + '>上一页</button>' +
+    win.map(i => '<button class="pg-num' + (i === p ? ' on' : '') + '" data-p="' + i + '">' + i + '</button>').join('') +
+    '<button data-p="' + (p + 1) + '"' + (p === total ? ' disabled' : '') + '>下一页</button>' +
+    '<button class="pg-end" data-p="' + total + '"' + (p === total ? ' disabled' : '') + '>末页</button>' +
+    '<span class="pg-txt"><span class="pg-hide">第 </span>' + p + ' / ' + total + '<span class="pg-hide"> 页</span></span>' +
+    '<input class="pg-in" id="histJump" inputmode="numeric" placeholder="页码">';
+}
+
+function renderHistDetail(i) {
+  const d = HIST && HIST[i]; if (!d) return;
+  HIST_SEL = i;
+  $('histBody').querySelectorAll('tr[data-i]').forEach(tr => tr.classList.toggle('on', +tr.dataset.i === i));
+  const seg = HIST.slice(i, Math.min(i + 100, HIST.length));   // 这一期 + 往前 100 期（倒序数组里越往后越早）
+  const n = seg.length, c = { 大单: 0, 大双: 0, 小单: 0, 小双: 0 }, f = {};
+  let b = 0, o = 0;
+  for (const x of seg) {
+    if (c[x.cell] !== undefined) c[x.cell]++;
+    f[x.form] = (f[x.form] || 0) + 1;
+    if (x.cell[0] === '大') b++;
+    if (x.cell[1] === '单') o++;
+  }
+  const fTop = Object.keys(f).sort((x, y) => f[y] - f[x]).map(k => k + ' ' + f[k] + '/' + n).join('　');
+  const el = $('histDet');
+  el.hidden = false;
+  el.innerHTML =
+    '<div class="hd-t">第 ' + d.qh + ' 期　·　' + d.date + ' ' + d.time + '</div>' +
+    '<div class="hd-nums">' + d.nums.map(x => '<span class="hdnb">' + x + '</span>').join('<span class="hd-op">+</span>') +
+      '<span class="hd-op">=</span><span class="hdnb hds">' + d.sum + '</span>' +
+      '<span class="minib ' + chipCls(d.cell[0]) + '">' + d.cell[0] + '</span><span class="minib ' + chipCls(d.cell[1]) + '">' + d.cell[1] + '</span></div>' +
+    '<div class="hd-tags">形态 <b>' + d.form + '</b>　位置 ' + (d.pos || '—') + '　龙虎 ' + (d.lh || '—') + '　跨度 ' + d.span + '</div>' +
+    '<div class="hd-grid">' +
+      '<div class="hd-cell"><div class="k">和值</div><div class="v">' + d.sum + '</div></div>' +
+      '<div class="hd-cell"><div class="k">大小</div><div class="v">' + d.cell[0] + '</div></div>' +
+      '<div class="hd-cell"><div class="k">单双</div><div class="v">' + d.cell[1] + '</div></div>' +
+      '<div class="hd-cell"><div class="k">跨度</div><div class="v">' + d.span + '</div></div>' +
+    '</div>' +
+    '<div class="hd-sub">这一期往前 <b>' + n + '</b> 期的实际分布（只数发生过的事，不做预测）：<br>' +
+      '大 <b>' + b + '</b> / 小 <b>' + (n - b) + '</b>　·　单 <b>' + o + '</b> / 双 <b>' + (n - o) + '</b><br>' +
+      ['大单', '大双', '小单', '小双'].map(k => k + ' <b>' + c[k] + '</b>').join('　') + '<br>' +
+      '形态：' + fTop + '</div>';
+}
+
+function initHist() {
+  const card = $('histCard'), pg = $('histPager'), body = $('histBody');
+  if (!card || !pg || !body) return;
+  card.addEventListener('toggle', async () => {
+    if (!card.open) return;
+    if (HIST) { mergeLive(); renderHistStats(); renderHist(HIST_PAGE); return; }
+    const tip = $('histTip');
+    tip.classList.remove('err');
+    tip.hidden = false;
+    tip.textContent = '正在加载历史开奖…（只读文件，约 1.4 MB）';
+    try {
+      await loadHist();
+      mergeLive();
+      tip.hidden = true;
+      renderHistStats();
+      renderHist(1);
+    } catch (e) {
+      tip.classList.add('err');
+      tip.textContent = '这次没拉下来（多半是网络抖了）：' + e.message + '。收起再展开就能重试。';
+    }
+  });
+  pg.addEventListener('click', e => {
+    const b = e.target.closest('button[data-p]');
+    if (!b || b.disabled) return;
+    const p = parseInt(b.dataset.p, 10);
+    if (!p) return;
+    HIST_SEL = -1;
+    $('histDet').hidden = true;
+    renderHist(p);
+  });
+  pg.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || !e.target.matches('#histJump')) return;
+    const v = parseInt(e.target.value, 10);
+    if (!v) return;
+    HIST_SEL = -1;
+    $('histDet').hidden = true;
+    renderHist(v);
+  });
+  body.addEventListener('click', e => {
+    const tr = e.target.closest('tr[data-i]');
+    if (!tr) return;
+    renderHistDetail(parseInt(tr.dataset.i, 10));
+  });
+}
+initHist();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

@@ -148,7 +148,7 @@ td.num{text-align:right}
 .lh-虎{background:#2f9bff;color:#fff}
 .lh-合{background:#a56cff;color:#fff}
 .hit{color:var(--green);font-weight:700}
-/* 跟投记录条：绿=对 红=错 灰=待开，默认收起 */
+/* 跟投记录条：绿=对 红=错 灰=待开，默认展开（用户手动收起后保持收起） */
 .hstrip{margin-top:12px;padding-top:11px;border-top:1px dashed #243149}
 .hstrip details{margin:0;background:transparent;border:0;border-radius:0;overflow:visible}
 .hstrip details>summary{padding:0;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:#cfd9ea}
@@ -1038,7 +1038,7 @@ function renderHitStrip(rep) {
   const sig = rs.map(e => e.qh + ':' + (e.hit === true ? 1 : (e.hit === false ? 0 : -1))).join(',') + '#' + N;
   if (sig === hitSig && !box.hidden) return;   // 数据没变就不重绘，保住展开和选中状态
   const oldD = box.querySelector('details');
-  const wasOpen = !!(oldD && oldD.open);
+  const wasOpen = oldD ? !!oldD.open : true;   // 首次渲染默认展开，之后跟随用户手动状态
   hitSig = sig;
   hitRows = rs;
   const dots = rs.map((e, i) => {

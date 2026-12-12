@@ -9,5 +9,10 @@
  "source": "jnd28",
  "dataToQh": 3517684,
  "count": 20000,
- "sha256": "130c0bce59494ab8b4b73f0449d3e172474f4e7cc43c38ee97674ee620178694"
+ "sha256": "130c0bce59494ab8b4b73f0449d3e172474f4e7cc43c38ee97674ee620178694",
+ "pushOk": true,
+ "pushFailAt": null,
+ "pushTries": 0,
+ "noNewRounds": 0,
+ "alertUpdatedAt": "2026-12-12 18:11:03 (UTC+8)"
 }
