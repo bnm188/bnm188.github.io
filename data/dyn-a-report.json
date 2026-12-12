@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12 18:54:01 (UTC+8)",
+ "updatedAt": "2026-12-12 18:57:01 (UTC+8)",
  "engine": "A",
  "engineName": "A 动态集成",
  "desc": "8 个模型加权，权重按实盘表现自动调",
@@ -14,23 +14,26 @@
  },
  "lastSkip": null,
  "current": {
-  "qh": 3517697,
-  "state": "反转 大双→小单",
-  "signal": "watch",
-  "picks": [],
-  "conf": 0,
+  "qh": 3517698,
+  "state": "正转 连2",
+  "signal": "dual",
+  "picks": [
+   "小单",
+   "大双"
+  ],
+  "conf": 52.3,
   "basis": {
    "dist": [
     24.2,
     25.7,
-    26.1,
-    24
+    26.6,
+    23.5
    ],
    "top": [
     "小单",
     "大双"
    ],
-   "topProb": 26.1,
+   "topProb": 26.6,
    "weights": {},
    "cells": [
     "大单",
@@ -38,15 +41,15 @@
     "小单",
     "小双"
    ],
-   "note": "前两格优势不够（0.517）"
+   "note": "前两格合计 0.523 超过 0.52"
   },
-  "note": "前两格优势不够（0.517）",
-  "frozenAt": "2026-12-12 18:51:01 (UTC+8)",
-  "baseQh": 3517696,
+  "note": "前两格合计 0.523 超过 0.52",
+  "frozenAt": "2026-12-12 18:55:01 (UTC+8)",
+  "baseQh": 3517697,
   "version": "A-dyn-v1"
  },
  "stats": {
-  "total": 60,
+  "total": 61,
   "settled": 56,
   "single": {
    "n": 0,
@@ -60,7 +63,7 @@
   },
   "watch": {
    "n": 4,
-   "open": 1
+   "open": 0
   },
   "overall": {
    "n": 56,
