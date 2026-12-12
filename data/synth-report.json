@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-12 23:37:21 (UTC+8)",
+ "updatedAt": "2026-12-12 23:38:21 (UTC+8)",
  "version": "synth-v1",
  "mode": "live",
  "targetQh": 3517769,
  "partial": false,
- "latestQh": 3517768,
+ "latestQh": 3517769,
  "current": {
   "qh": 3517769,
   "watch": false,
@@ -18,9 +18,17 @@
   "reason": "综合双格：前两格合计 52.6%",
   "frozenAt": "2026-12-12 23:36:21 (UTC+8)",
   "generatedAt": "2026-12-12 23:36:21 (UTC+8)",
-  "settled": false,
-  "hit": null,
-  "actual": null,
+  "settled": true,
+  "hit": true,
+  "actual": {
+   "cell": "小单",
+   "nums": [
+    6,
+    5,
+    0
+   ],
+   "sum": 11
+  },
   "inputs": {
    "A": {
     "qh": 3517769,
@@ -81,9 +89,9 @@
  },
  "stats": {
   "entries": 26,
-  "settled": 25,
-  "hit": 11,
-  "rate": 44,
+  "settled": 26,
+  "hit": 12,
+  "rate": 46.2,
   "watches": 0,
   "chainOk": true
  },
@@ -421,8 +429,8 @@
     "小单"
    ],
    "prob": 52.6,
-   "hit": null,
-   "actual": null,
+   "hit": true,
+   "actual": "小单",
    "frozenAt": "2026-12-12 23:36:21 (UTC+8)",
    "version": "synth-v1"
   }
