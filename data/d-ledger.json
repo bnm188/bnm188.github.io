@@ -1,10 +1,10 @@
 {
  "meta": {
   "version": "d1-cross-reverse",
-  "updatedAt": "2026-12-12 15:14:01 (UTC+8)",
-  "updatedAtMs": 1797059641340,
+  "updatedAt": "2026-12-12 15:18:01 (UTC+8)",
+  "updatedAtMs": 1797059881336,
   "chainOk": true,
-  "entries": 8
+  "entries": 9
  },
  "entries": [
   {
@@ -263,10 +263,43 @@
     "sameThr": 36.3,
     "sameSig": false
    },
-   "settled": false,
+   "settled": true,
    "hit": null,
    "prevHash": "d76a5690f56f3a557b1a5224ae0a7b4a243ff2a48db06c0c2d3e534fccc3a1b4",
-   "entryHash": "da444ad71d2e09bbe17e431ea5f76635a9770aea3064de20388e68ed6cbea0c6"
+   "entryHash": "da444ad71d2e09bbe17e431ea5f76635a9770aea3064de20388e68ed6cbea0c6",
+   "actual": {
+    "cell": "大双"
+   },
+   "settledAt": "2026-12-12 15:18:01 (UTC+8)"
+  },
+  {
+   "qh": 3517636,
+   "createdAt": "2026-12-12 15:18:01 (UTC+8)",
+   "baseQh": 3517635,
+   "baseCount": 20240,
+   "state": "反转 小单→大双(不显著)",
+   "signal": "watch",
+   "picks": [],
+   "conf": 0,
+   "basis": {
+    "window": 200,
+    "rel": "cross",
+    "streak": 1,
+    "lastCell": "大双",
+    "prevCell": "小单",
+    "revN": 41,
+    "revRate": 19.5,
+    "revThr": 38.3,
+    "revSig": false,
+    "sameN": 56,
+    "sameRate": 32.1,
+    "sameThr": 36.3,
+    "sameSig": false
+   },
+   "settled": false,
+   "hit": null,
+   "prevHash": "da444ad71d2e09bbe17e431ea5f76635a9770aea3064de20388e68ed6cbea0c6",
+   "entryHash": "59404759960f620a6df74d62b24fe64667d502fbcedbb2da5102d779ad72dc1b"
   }
  ]
 }
