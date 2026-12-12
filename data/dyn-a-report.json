@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12 22:01:01 (UTC+8)",
+ "updatedAt": "2026-12-12 22:04:02 (UTC+8)",
  "engine": "A",
  "engineName": "A 动态集成",
  "desc": "8 个模型加权，权重按实盘表现自动调",
@@ -14,26 +14,26 @@
  },
  "lastSkip": null,
  "current": {
-  "qh": 3517741,
-  "state": "正转 连2",
+  "qh": 3517742,
+  "state": "反转 大双→小单",
   "signal": "dual",
   "picks": [
    "大双",
    "小单"
   ],
-  "conf": 54.1,
+  "conf": 54,
   "basis": {
    "dist": [
-    24,
-    27.2,
-    26.8,
-    22
+    23.9,
+    27.5,
+    26.4,
+    22.2
    ],
    "top": [
     "大双",
     "小单"
    ],
-   "topProb": 27.2,
+   "topProb": 27.5,
    "weights": {},
    "cells": [
     "大单",
@@ -41,81 +41,43 @@
     "小单",
     "小双"
    ],
-   "note": "前两格合计 0.541 超过 0.52"
+   "note": "前两格合计 0.540 超过 0.52"
   },
-  "note": "前两格合计 0.541 超过 0.52",
-  "frozenAt": "2026-12-12 21:58:02 (UTC+8)",
-  "baseQh": 3517740,
+  "note": "前两格合计 0.540 超过 0.52",
+  "frozenAt": "2026-12-12 22:02:02 (UTC+8)",
+  "baseQh": 3517741,
   "version": "A-dyn-v1"
  },
  "stats": {
-  "total": 104,
-  "settled": 99,
+  "total": 105,
+  "settled": 100,
   "single": {
    "n": 0,
    "hit": 0,
    "rate": null
   },
   "dual": {
-   "n": 99,
-   "hit": 50,
-   "rate": 50.5
+   "n": 100,
+   "hit": 51,
+   "rate": 51
   },
   "watch": {
    "n": 4,
    "open": 0
   },
   "overall": {
-   "n": 99,
-   "hit": 50,
-   "rate": 50.5
+   "n": 100,
+   "hit": 51,
+   "rate": 51
   },
   "streak": {
    "currentType": "win",
-   "current": 2,
+   "current": 3,
    "maxWin": 7,
    "maxLoss": 4
   }
  },
  "recent": [
-  {
-   "qh": 3517711,
-   "state": "切换 大双→小双",
-   "signal": "dual",
-   "picks": [
-    "小单",
-    "大双"
-   ],
-   "actual": {
-    "cell": "大单",
-    "form": "杂六",
-    "sum": 15
-   },
-   "hit": false,
-   "conf": 52.9,
-   "basis": {
-    "dist": [
-     23.8,
-     25.9,
-     27,
-     23.3
-    ],
-    "top": [
-     "小单",
-     "大双"
-    ],
-    "topProb": 27,
-    "weights": {},
-    "cells": [
-     "大单",
-     "大双",
-     "小单",
-     "小双"
-    ],
-    "note": "前两格合计 0.529 超过 0.52"
-   },
-   "note": "前两格合计 0.529 超过 0.52"
-  },
   {
    "qh": 3517712,
    "state": "反转 小双→大单",
@@ -1207,6 +1169,44 @@
      "小单"
     ],
     "topProb": 27.4,
+    "weights": {},
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "note": "前两格合计 0.541 超过 0.52"
+   },
+   "note": "前两格合计 0.541 超过 0.52"
+  },
+  {
+   "qh": 3517741,
+   "state": "正转 连2",
+   "signal": "dual",
+   "picks": [
+    "大双",
+    "小单"
+   ],
+   "actual": {
+    "cell": "小单",
+    "form": "杂六",
+    "sum": 13
+   },
+   "hit": true,
+   "conf": 54.1,
+   "basis": {
+    "dist": [
+     24,
+     27.2,
+     26.8,
+     22
+    ],
+    "top": [
+     "大双",
+     "小单"
+    ],
+    "topProb": 27.2,
     "weights": {},
     "cells": [
      "大单",
