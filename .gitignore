@@ -1,0 +1,20 @@
+# 公开仓库（GitHub Pages 展示层）只放网页与展示用 JSON。
+# 核心源码、完整账本、内部日志、巡检快照全部在私有仓库 bnm188/pc28-core。
+# 2026-12-12 拆分
+
+data/ledger.json
+data/d-ledger.json
+data/dyn-a-ledger.json
+data/dyn-b-ledger.json
+data/dyn-c-ledger.json
+data/dyn-d-ledger.json
+data/dyn-shadow.json
+data/run-events.json
+data/quality.json
+data/audit.log
+data/anomalies.json
+data/history_manifest.json
+data/dyn-inspect-*.json
+engine/
+tests/
+.github/workflows/
