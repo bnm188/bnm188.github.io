@@ -164,6 +164,10 @@ details[open]>summary .arw{transform:rotate(180deg)}
 .morebox>.dbody>details>summary{padding:11px 12px;font-size:13.5px}
 
 .warnbar{background:#2a1a1a;border:1px solid #6b2a2a;color:#ffb4b4;padding:10px 12px;border-radius:10px;font-size:13px;margin-top:12px}
+/* 顶部红条：只在后台真出问题时出现（推送失败 / 连续没出预测 / 数据陈旧 / 后台停摆） */
+#alertBar{display:none}
+#alertBar.on{display:block;background:#3b1313;border:1px solid #8a2f2f;border-left:4px solid #ff5a5a;color:#ffc9c9;padding:11px 13px;border-radius:11px;font-size:13.5px;line-height:1.85;margin:0 0 12px;box-shadow:0 4px 18px rgba(255,60,60,.14)}
+#alertBar .ti{color:#ff9292;font-weight:700}
 /* 缺口告警：默认只露一行摘要，点开才看明细 */
 .gapbar{padding:9px 12px}
 .gapbar>details{background:transparent;border:0;border-radius:0;margin:0;overflow:visible}
@@ -375,6 +379,8 @@ body{overflow-x:hidden}
 </div>
 
 <div class="wrap" id="app" hidden>
+
+  <div id="alertBar"></div>
 
   <div class="head">
     <div>
@@ -589,6 +595,7 @@ function startApp() {
   started = true;
   const g = $('gate'); if (g) g.remove();
   const app = $('app'); if (app) app.hidden = false;
+  initAlert();
   safeLoad();
   (async function loop() { await safeLoad(); setTimeout(loop, 3500); })();   // 上一轮跑完再等 3.5 秒，不叠请求
   document.addEventListener('visibilitychange', () => { if (!document.hidden) safeLoad(); });
@@ -972,6 +979,69 @@ function renderShadowPanel(shw) {
 
 let loading = false;
 async function safeLoad() { if (loading) return; loading = true; try { await load(); } catch (e) { } finally { loading = false; } }
+/* ---------- 顶部红条：后台出问题才显示 ---------- */
+const ALERT_T = (s) => {
+  if (!s) return NaN;
+  const str = String(s).replace(' (UTC+8)', '+08:00').replace(' ', 'T');
+  let t = Date.parse(str);
+  if (isNaN(t)) t = Date.parse(String(s));
+  return t;
+};
+const ALERT_MINS = (t) => (isFinite(t) ? Math.round((Date.now() - t) / 60000) : null);
+let alertTimer = null;
+async function alertFetch(url) {
+  try {
+    const r = await fetch(url + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return null;
+    return await r.json();
+  } catch (e) { return null; }
+}
+async function initAlert() {
+  const bar = document.getElementById('alertBar');
+  if (!bar) return;
+  const paint = async () => {
+    const a = (await alertFetch('./data/alert.json')) || {};
+    const st = (await alertFetch('./data/status.json')) || {};
+    const lines = [];
+
+    // 1) 推送失败：后台在算，但线上页面拿不到新数据
+    if (a.pushFail && a.pushFail.active) {
+      lines.push('<span class="ti">⚠ 数据没推上 GitHub</span>：' + (a.pushFail.at || '时间未知') +
+        ' 起推送失败（实际试了 ' + (a.pushFail.tries || 0) + ' 次，返回码 ' + (a.pushFail.rc || 0) +
+        '）。后台预测照常在算，只是线上页面会停在旧数据。');
+    }
+    // 2) 连续多轮有新开奖却没生成预测
+    if (a.noNew && a.noNew.active) {
+      const rangeTxt = a.noNew.from ? ('期号 ' + a.noNew.from + ' → ' + a.noNew.to) : '';
+      lines.push('<span class="ti">⚠ 连续 ' + (a.noNew.count || 0) + ' 轮没出新预测</span>' +
+        (rangeTxt ? ('（' + rangeTxt + '）') : '') + '：' + (a.noNew.reason || '原因未记录') + '。');
+    }
+    // 3) 后台数据陈旧（alert 里的判断 + status 时间兜底）
+    const stAgo = ALERT_MINS(ALERT_T(st.lastOkAt || st.checkedAt || st.at || st.updatedAt));
+    const alertStale = a.stale && a.stale.active ? (a.stale.minutes || null) : null;
+    if (alertStale !== null || (stAgo !== null && stAgo > 12)) {
+      const mins = alertStale !== null ? alertStale : stAgo;
+      lines.push('<span class="ti">⚠ 后台数据 ' + mins + ' 分钟没更新</span>：可能断网、采集源挂了或程序停了。');
+    }
+    // 4) 连运行记录都不写了：整台机器可能已经停摆
+    const aAgo = ALERT_MINS(ALERT_T(a.updatedAt));
+    if (aAgo !== null && aAgo > 20) {
+      lines.push('<span class="ti">⚠ 后台 ' + aAgo + ' 分钟没写运行记录</span>：路由器上的定时任务可能已经停了。');
+    }
+
+    if (lines.length) {
+      bar.innerHTML = lines.join('<br>');
+      bar.classList.add('on');
+    } else {
+      bar.innerHTML = '';
+      bar.classList.remove('on');
+    }
+  };
+  await paint();
+  if (alertTimer) clearInterval(alertTimer);
+  alertTimer = setInterval(paint, 30000);
+}
+
 // 启动统一由 startApp() 触发（验过密码才跑），这里不再自动执行
 initGate();
 
