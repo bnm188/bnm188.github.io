@@ -1,52 +1,44 @@
 {
- "updatedAt": "2026-12-12 23:35:21 (UTC+8)",
+ "updatedAt": "2026-12-12 23:36:21 (UTC+8)",
  "version": "synth-v1",
  "mode": "live",
- "targetQh": 3517768,
+ "targetQh": 3517769,
  "partial": false,
  "latestQh": 3517768,
  "current": {
-  "qh": 3517768,
+  "qh": 3517769,
   "watch": false,
   "kind": "dual",
   "cells": [
    "大双",
    "小单"
   ],
-  "prob": 51.9,
-  "conf": 51.9,
-  "reason": "综合双格：前两格合计 51.9%",
-  "frozenAt": "2026-12-12 23:32:21 (UTC+8)",
-  "generatedAt": "2026-12-12 23:32:21 (UTC+8)",
-  "settled": true,
-  "hit": true,
-  "actual": {
-   "cell": "小单",
-   "nums": [
-    5,
-    2,
-    0
-   ],
-   "sum": 7
-  },
+  "prob": 52.6,
+  "conf": 52.6,
+  "reason": "综合双格：前两格合计 52.6%",
+  "frozenAt": "2026-12-12 23:36:21 (UTC+8)",
+  "generatedAt": "2026-12-12 23:36:21 (UTC+8)",
+  "settled": false,
+  "hit": null,
+  "actual": null,
   "inputs": {
    "A": {
-    "qh": 3517768,
+    "qh": 3517769,
     "signal": "dual",
     "picks": [
-     "小单",
-     "大双"
+     "大双",
+     "小单"
     ],
-    "conf": 54.5
+    "conf": 53.6
    },
    "B": {
-    "qh": 3517768,
+    "qh": 3517769,
     "signal": "watch",
     "picks": [],
     "conf": 0
    },
    "C": {
-    "qh": 3517768,
+    "qh": 3517769,
     "signal": "dual",
     "picks": [
      "小单",
@@ -55,16 +47,16 @@
     "conf": 54.9
    },
    "D": {
-    "qh": 3517768,
+    "qh": 3517769,
     "signal": "watch",
     "picks": [],
     "conf": 0
    }
   },
   "weights": {
-   "A": 0.566,
+   "A": 0.564,
    "B": 0,
-   "C": 0.571,
+   "C": 0.579,
    "D": 0
   },
   "clusters": [
@@ -73,22 +65,22 @@
   ],
   "scores": {
    "大单": 0,
-   "大双": 26,
-   "小单": 26,
+   "大双": 26.3,
+   "小单": 26.3,
    "小双": 0
   },
-  "effectiveWeight": 1.136,
+  "effectiveWeight": 1.142,
   "legacy": {
-   "qh": 3517768,
+   "qh": 3517769,
    "cells": [
     "大双",
     "小单"
    ],
-   "prob": 0.561
+   "prob": 0.531
   }
  },
  "stats": {
-  "entries": 25,
+  "entries": 26,
   "settled": 25,
   "hit": 11,
   "rate": 44,
@@ -419,6 +411,19 @@
    "hit": true,
    "actual": "小单",
    "frozenAt": "2026-12-12 23:32:21 (UTC+8)",
+   "version": "synth-v1"
+  },
+  {
+   "qh": 3517769,
+   "watch": false,
+   "cells": [
+    "大双",
+    "小单"
+   ],
+   "prob": 52.6,
+   "hit": null,
+   "actual": null,
+   "frozenAt": "2026-12-12 23:36:21 (UTC+8)",
    "version": "synth-v1"
   }
  ]
