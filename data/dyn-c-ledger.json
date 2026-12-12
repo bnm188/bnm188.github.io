@@ -2,8 +2,8 @@
  "meta": {
   "engine": "C",
   "version": "C-dyn-v1",
-  "updatedAt": "2026-12-12 17:37:01 (UTC+8)",
-  "entries": 38,
+  "updatedAt": "2026-12-12 17:40:01 (UTC+8)",
+  "entries": 39,
   "chainOk": true,
   "adjusted": null
  },
@@ -3166,10 +3166,94 @@
     ]
    },
    "note": "混合后前两格合计 0.539 超过 0.52",
+   "settled": true,
+   "hit": true,
+   "prevHash": "6f3f48c52daec753fef82d7e138d96e57a73bf6d4f5eca6a661724a52c391234",
+   "entryHash": "59e66116b9697cbfb5d614ed2d65a1007d1017151dd4f4421aa0b256a7173605",
+   "actual": {
+    "cell": "大双",
+    "form": "对子",
+    "sum": 20
+   },
+   "settledAt": "2026-12-12 17:38:01 (UTC+8)",
+   "review": {
+    "hit": true,
+    "watched": false,
+    "actual": "大双",
+    "predicted": "小单＋大双",
+    "missed": 0,
+    "subHits": {
+     "hist": 1,
+     "recent": 1
+    }
+   }
+  },
+  {
+   "qh": 3517676,
+   "createdAt": "2026-12-12 17:38:01 (UTC+8)",
+   "baseQh": 3517675,
+   "baseCount": 20280,
+   "version": "C-dyn-v1",
+   "state": "形态 对子 · 近期样本 63",
+   "signal": "dual",
+   "picks": [
+    "小单",
+    "大双"
+   ],
+   "conf": 55,
+   "basis": {
+    "form": "对子",
+    "alpha": 0.5,
+    "recN": 63,
+    "mix": [
+     21.5,
+     26.4,
+     28.6,
+     23.4
+    ],
+    "histTop": [
+     "小单",
+     "大双"
+    ],
+    "recentTop": [
+     "小单",
+     "大双"
+    ],
+    "note": "混合后前两格合计 0.550 超过 0.52",
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "histDist": [
+     22.9,
+     25.9,
+     26.9,
+     24.3
+    ],
+    "recentDist": [
+     20.2,
+     26.9,
+     30.3,
+     22.6
+    ]
+   },
+   "subs": {
+    "hist": [
+     "小单",
+     "大双"
+    ],
+    "recent": [
+     "小单",
+     "大双"
+    ]
+   },
+   "note": "混合后前两格合计 0.550 超过 0.52",
    "settled": false,
    "hit": null,
-   "prevHash": "6f3f48c52daec753fef82d7e138d96e57a73bf6d4f5eca6a661724a52c391234",
-   "entryHash": "59e66116b9697cbfb5d614ed2d65a1007d1017151dd4f4421aa0b256a7173605"
+   "prevHash": "59e66116b9697cbfb5d614ed2d65a1007d1017151dd4f4421aa0b256a7173605",
+   "entryHash": "ee96b3669b4369e2b797d2dc5563d098158b24a7d4de31bebc86019eb17717ed"
   }
  ]
 }
