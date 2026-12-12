@@ -2,7 +2,7 @@
  "version": "learn-v1",
  "candidates": [],
  "history": [],
- "updatedAt": "2026-12-13 00:58:08 (UTC+8)",
+ "updatedAt": "2026-12-13 01:02:08 (UTC+8)",
  "stats": {
   "evaluatedBuckets": 33,
   "passed": 0,
@@ -34,30 +34,30 @@
    "bucket": "form=对子|band=S9",
    "pair": "小单+小双",
    "trainN": 547,
-   "testN": 213,
+   "testN": 214,
    "trainRate": 52.8,
-   "testRate": 49.3,
-   "controlTestRate": 49.3
+   "testRate": 49.1,
+   "controlTestRate": 49.5
   },
   {
    "family": "band",
    "bucket": "band=S9",
    "pair": "小单+小双",
-   "trainN": 1917,
+   "trainN": 1918,
    "testN": 791,
    "trainRate": 51.6,
    "testRate": 48.2,
-   "controlTestRate": 54.2
+   "controlTestRate": 54.4
   },
   {
    "family": "formBand",
    "bucket": "form=杂六|band=S9",
    "pair": "小单+小双",
-   "trainN": 1285,
-   "testN": 525,
+   "trainN": 1286,
+   "testN": 524,
    "trainRate": 51.4,
-   "testRate": 48,
-   "controlTestRate": 56
+   "testRate": 48.1,
+   "controlTestRate": 56.1
   },
   {
    "family": "cellForm",
