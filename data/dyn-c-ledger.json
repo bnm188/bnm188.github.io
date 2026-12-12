@@ -2,8 +2,8 @@
  "meta": {
   "engine": "C",
   "version": "C-dyn-v1",
-  "updatedAt": "2026-12-12 18:05:02 (UTC+8)",
-  "entries": 46,
+  "updatedAt": "2026-12-12 18:08:01 (UTC+8)",
+  "entries": 47,
   "chainOk": true,
   "adjusted": null
  },
@@ -3838,10 +3838,94 @@
     ]
    },
    "note": "混合后前两格合计 0.537 超过 0.52",
+   "settled": true,
+   "hit": true,
+   "prevHash": "56706c3755f33d49df1daa92bab55ed4d301b2b1baf480dc8b8027866607ef5e",
+   "entryHash": "983e0ccf4284c74809efe01ceb3b669792e9a7cdfaab31a2efbba65a30dad85c",
+   "actual": {
+    "cell": "小单",
+    "form": "杂六",
+    "sum": 5
+   },
+   "settledAt": "2026-12-12 18:06:01 (UTC+8)",
+   "review": {
+    "hit": true,
+    "watched": false,
+    "actual": "小单",
+    "predicted": "小单＋大双",
+    "missed": 0,
+    "subHits": {
+     "hist": 1,
+     "recent": 1
+    }
+   }
+  },
+  {
+   "qh": 3517684,
+   "createdAt": "2026-12-12 18:06:01 (UTC+8)",
+   "baseQh": 3517683,
+   "baseCount": 20288,
+   "version": "C-dyn-v1",
+   "state": "形态 杂六 · 近期样本 120",
+   "signal": "dual",
+   "picks": [
+    "小单",
+    "大双"
+   ],
+   "conf": 53.9,
+   "basis": {
+    "form": "杂六",
+    "alpha": 0.5,
+    "recN": 120,
+    "mix": [
+     23.6,
+     26.6,
+     27.3,
+     22.6
+    ],
+    "histTop": [
+     "大双",
+     "小单"
+    ],
+    "recentTop": [
+     "小单",
+     "大双"
+    ],
+    "note": "混合后前两格合计 0.539 超过 0.52",
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "histDist": [
+     23.2,
+     27.1,
+     26.6,
+     23.1
+    ],
+    "recentDist": [
+     24,
+     26,
+     28,
+     22
+    ]
+   },
+   "subs": {
+    "hist": [
+     "大双",
+     "小单"
+    ],
+    "recent": [
+     "小单",
+     "大双"
+    ]
+   },
+   "note": "混合后前两格合计 0.539 超过 0.52",
    "settled": false,
    "hit": null,
-   "prevHash": "56706c3755f33d49df1daa92bab55ed4d301b2b1baf480dc8b8027866607ef5e",
-   "entryHash": "983e0ccf4284c74809efe01ceb3b669792e9a7cdfaab31a2efbba65a30dad85c"
+   "prevHash": "983e0ccf4284c74809efe01ceb3b669792e9a7cdfaab31a2efbba65a30dad85c",
+   "entryHash": "ba42fc7e85489dcd0050be72becbdb090fb59fed7822a5b9107f1e0ef4e7c964"
   }
  ]
 }
