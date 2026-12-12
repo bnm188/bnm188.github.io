@@ -165,6 +165,13 @@ td.num{text-align:right}
 .hnote b{color:#fff}
 .hnote .ok{color:var(--green);font-weight:700}
 .hnote .bad{color:#ff6b6b;font-weight:700}
+/* 四套动态引擎 */
+.dynbox{margin-top:10px;padding:11px 12px 12px;border:1px solid #1e2c44;border-radius:12px;background:#0f1829}
+.dynbox:first-child{margin-top:2px}
+.dynhd{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#eaf0fb;margin-bottom:7px;flex-wrap:wrap}
+.dynhd b{font-size:14px}
+.dynhd .ver{font-size:11.5px;color:#8fa3c0;background:#16223a;border:1px solid #24314d;border-radius:6px;padding:1px 6px}
+.dynhd .adj{font-size:11.5px;color:#7f8fa8}
 .hstrip .hst{font-size:12.5px;color:#cfd9ea;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .hstrip .hst .ok{color:var(--green);font-weight:700}
 .hstrip .hst .bad{color:#ff6b6b;font-weight:700}
@@ -448,6 +455,11 @@ body{overflow-x:hidden}
     <div class="hstrip" id="hitStrip" hidden></div>
   </div>
 
+  <details class="morebox" id="dynPanel" open>
+  <summary><span>四套动态引擎 <span class="lab real">每期重判 · 自动复盘</span></span><span class="r">A 集成 · B 阶段 · C 形态组合 · D 正反转 <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
+  <div class="dbody" id="dynBody"><div class="mini">加载中…</div></div>
+  </details>
+
   <details class="morebox" id="morePanel">
   <summary><span>更多数据面板 <span class="lab">4 项</span></span><span class="r">开奖缺口 · 形态分析 · 动态模型 · 正反转 D <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
   <div class="dbody">
@@ -729,7 +741,7 @@ let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache 
 async function load() {
   let rep = null, recent = null, live = null;
   // 开奖、后台成绩、后台运行状态同时拉：谁先回来先用谁，不让慢的那个拖住开奖显示
-  const [r1, r2, r3, r4, r5, r6, r7] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500), jFast('shape.json', 2600), jFast('shadow-ledger.json', 2600), jFast('d-report.json', 2600)]);
+  const [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500), jFast('shape.json', 2600), jFast('shadow-ledger.json', 2600), jFast('d-report.json', 2600), jFast('dyn-a-report.json', 2600), jFast('dyn-b-report.json', 2600), jFast('dyn-c-report.json', 2600), jFast('dyn-d-report.json', 2600)]);
   rep = r1.status === 'fulfilled' ? (r1.value || repCache) : repCache;
   if (r1.status === 'fulfilled' && r1.value) repCache = r1.value;
   live = r2.status === 'fulfilled' ? r2.value : null;
@@ -738,6 +750,12 @@ async function load() {
   const shp = (r5 && r5.status === 'fulfilled') ? (r5.value || null) : null;
   const shw = (r6 && r6.status === 'fulfilled') ? (r6.value || null) : null;
   const drep = (r7 && r7.status === 'fulfilled') ? (r7.value || null) : null;
+  const dyns = {
+    A: (r8 && r8.status === 'fulfilled') ? (r8.value || null) : null,
+    B: (r9 && r9.status === 'fulfilled') ? (r9.value || null) : null,
+    C: (r10 && r10.status === 'fulfilled') ? (r10.value || null) : null,
+    D: (r11 && r11.status === 'fulfilled') ? (r11.value || null) : null
+  };
   if (!live) recent = await jFast('draws_recent.json', 2500);
   if (!rep && !live) {
     failStreak++;
@@ -954,6 +972,7 @@ async function load() {
   renderShapePanel(shp);
   renderShadowPanel(shw);
   renderDPanel(drep);
+  renderDyn(dyns);
   labelizeTables();
 }
 
@@ -1186,6 +1205,82 @@ function renderDPanel(d) {
   }).join('') || '<tr><td colspan="6" class="mini">还没有出手记录（全在不显著区间，D 一直观望）</td></tr>';
   $('dNote').textContent = 'D 是独立实验：只看"交叉对来回倒（反转）"和"同一形态连着出（正转）"两件事，窗口 200 期，比例必须超过 25%+1.96 倍标准误才算数，不超就观望。账本、日志、定时任务全和生产 A 分开，互不影响，也不自动下注。';
   labelizeTables();
+}
+
+let dynSig = '', dynRows = {};
+function renderDyn(dyns) {
+  const host = $('dynBody'); if (!host) return;
+  if (!host._bound) {
+    host._bound = true;
+    host.addEventListener('click', function (e) {
+      const dot = (e.target && e.target.closest) ? e.target.closest('.hdot') : null;
+      if (!dot) return;
+      e.stopPropagation();
+      const set = dot.getAttribute('data-set'), i = +dot.getAttribute('data-i');
+      const row = (dynRows[set] || [])[i];
+      if (!row) return;
+      const box = dot.closest('.dynbox'); if (!box) return;
+      const wasSel = dot.classList.contains('sel');
+      box.querySelectorAll('.hdot.sel').forEach(x => x.classList.remove('sel'));
+      const old = box.querySelector('.hnote'); if (old) old.remove();
+      if (wasSel) return;
+      dot.classList.add('sel');
+      const det = box.querySelector('details'); if (det && !det.open) det.open = true;
+      const b = row.basis || {}, a = row.actual || {};
+      const res = row.hit === true ? '<span class="ok">中</span>' : (row.hit === false ? '<span class="bad">错</span>' : '<span class="mini">待开</span>');
+      let why = '';
+      if (set === 'A') why = '模型加权后四格（%）' + JSON.stringify(b.dist || []) + '，前两格 ' + JSON.stringify(b.top || []);
+      else if (set === 'B') why = '阶段 ' + (b.stage || '') + '；正转继续 ' + (b.sameRate != null ? b.sameRate : '—') + '%（门槛 ' + (b.gates ? b.gates.same : b.sameThr) + '%）；反转继续 ' + (b.cxRate != null ? b.cxRate : '—') + '%（门槛 ' + (b.gates ? b.gates.cross : b.cxThr) + '%）';
+      else if (set === 'C') why = '形态 ' + (b.form || '—') + '；历史 ' + JSON.stringify(b.histDist || []) + ' 近期 ' + JSON.stringify(b.recentDist || []) + '，历史权重 α=' + (b.alpha != null ? b.alpha : '—');
+      else if (set === 'D') why = '反转继续 ' + (b.revRate != null ? b.revRate : '—') + '%（阈值 ' + (b.revThr != null ? b.revThr : '—') + '%）；正转继续 ' + (b.sameRate != null ? b.sameRate : '—') + '%（阈值 ' + (b.sameThr != null ? b.sameThr : '—') + '%）';
+      if (row.note) why += '　结论：' + row.note;
+      const note = document.createElement('div');
+      note.className = 'hnote';
+      note.innerHTML = '第 <b>' + row.qh + '</b> 期 · <b>' + (row.version || '') + '</b>　判定 <b>' + row.state + '</b>　出手 <b>' +
+        (row.signal === 'single' ? '单选' : row.signal === 'dual' ? '双选' : '观望') + '</b>' +
+        ((row.picks && row.picks.length) ? '　押 <b>' + row.picks.join(' ＋ ') + '</b>' : '') +
+        '　实开 <b>' + (a.cell || '—') + '</b>　' + res +
+        '<br><span class="mini">' + why + '　（再点这个格子可关掉）</span>';
+      if (det) det.appendChild(note); else box.appendChild(note);
+    });
+  }
+  const order = ['A', 'B', 'C', 'D'];
+  const sigTxt = v => v === 'single' ? '单选' : (v === 'dual' ? '双选' : '观望');
+  const parts = order.map(k => {
+    const d = dyns[k];
+    if (!d) return '<div class="dynbox" data-set="' + k + '"><div class="dynhd"><b>' + k + '</b><span class="adj">还没出数据（后台每分钟一跑，下一轮自动补）</span></div></div>';
+    const st = d.stats || {}, c = d.current;
+    const rs = (d.recent || []).slice().sort((a, b) => a.qh - b.qh);
+    dynRows[k] = rs;
+    const win = rs.filter(e => e.hit === true).length, loss = rs.filter(e => e.hit === false).length;
+    const head = '<div class="dynhd"><b>' + (d.engineName || k) + '</b><span class="ver">' + (d.version || '') + '</span><span class="adj">已调参 ' + (d.adjustCount || 0) + ' 次 · 账本链 ' + (d.chainOk ? '正常' : '异常') + '</span></div>';
+    let cur = '<div class="mini" style="line-height:1.9">';
+    if (c) cur += '已冻结第 <b>' + c.qh + '</b> 期 · 出手 <b>' + sigTxt(c.signal) + '</b>' +
+      ((c.picks && c.picks.length) ? '　押 <b>' + c.picks.join('＋') + '</b>' : '') + ' · ' + c.state +
+      '<br><span style="color:#8fa3c0">' + (c.note || '') + '</span>';
+    else cur += '暂无待开奖的冻结记录';
+    cur += '</div>';
+    const stats = '<div class="grid3" style="margin-top:8px">' +
+      '<div class="stat"><div class="k">出手命中</div><div class="v">' + (st.overall && st.overall.rate != null ? st.overall.rate + '%' : '—') + '</div><div class="n">' + (st.overall ? st.overall.hit : 0) + '/' + (st.overall ? st.overall.n : 0) + '</div></div>' +
+      '<div class="stat"><div class="k">单选 / 双选</div><div class="v">' + (st.single ? st.single.n : 0) + ' / ' + (st.dual ? st.dual.n : 0) + '</div><div class="n">中 ' + (st.single ? st.single.hit : 0) + ' / ' + (st.dual ? st.dual.hit : 0) + '　观望 ' + (st.watch ? st.watch.n : 0) + '</div></div>' +
+      '<div class="stat"><div class="k">当前连中 / 连挂</div><div class="v">' + ((st.streak && st.streak.currentType === 'win') ? st.streak.current : (st.streak && st.streak.currentType === 'loss' ? st.streak.current : 0)) + '</div><div class="n">最大 ' + (st.streak ? st.streak.maxWin : 0) + ' / ' + (st.streak ? st.streak.maxLoss : 0) + '</div></div>' +
+      '</div>';
+    const dots = rs.map((e, i) => {
+      const cls = e.hit === true ? 'ok' : (e.hit === false ? 'bad' : 'pd');
+      return '<span class="hdot ' + cls + '" data-set="' + k + '" data-i="' + i + '" title="' + e.qh + ' ' + sigTxt(e.signal) + ' 开' + ((e.actual || {}).cell || '待') + '"></span>';
+    }).join('');
+    const strip = '<div class="hstrip"><details><summary><span class="hsl">出手记录<em>最近 ' + rs.length + ' 期 · 绿对红错 · 点格子看依据</em></span>' +
+      '<span class="hst">' + (rs.length ? ('<span class="ok">中 ' + win + '</span> / <span class="bad">错 ' + loss + '</span>') : '<span class="mini">还没出手</span>') +
+      '<i class="foldtxt"></i><i class="arw">▾</i></span></summary><div class="hsq">' + dots + '</div></details></div>';
+    const la = d.lastAdjust
+      ? '<div class="mini" style="margin-top:6px">最近一次调参：<b>' + d.lastAdjust.version + '</b> · ' + d.lastAdjust.at + ' · ' + d.lastAdjust.reason + (d.lastAdjust.evidence ? '（当时窗口命中 ' + d.lastAdjust.evidence.hitRate + '%）' : '') + '</div>'
+      : '<div class="mini" style="margin-top:6px">还没到调参点（每 50 期结算，按复盘结果调一次参数并记版本）</div>';
+    return '<div class="dynbox" data-set="' + k + '">' + head + cur + stats + strip + la + '</div>';
+  }).join('');
+  const s = order.map(k => { const d = dyns[k]; if (!d) return k + ':none'; const c = d.current; return k + ':' + (c ? c.qh + c.signal + c.picks.join('+') : 'none') + ':' + (d.version || '') + ':' + ((d.recent || []).length) + ':' + ((d.stats || {}).total || 0); }).join('|');
+  if (s === dynSig) return;
+  dynSig = s;
+  host.innerHTML = parts;
 }
 
 let loading = false;
