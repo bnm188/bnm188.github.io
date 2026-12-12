@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12 16:37:01 (UTC+8)",
+ "updatedAt": "2026-12-12 16:40:01 (UTC+8)",
  "engine": "A",
  "engineName": "A 动态集成",
  "desc": "8 个模型加权，权重按实盘表现自动调",
@@ -8,32 +8,32 @@
  "adjustCount": 0,
  "lastAdjust": {
   "version": "A-dyn-v1",
-  "at": "2026-12-12 16:37:01 (UTC+8)",
+  "at": "2026-12-12 16:40:01 (UTC+8)",
   "reason": "初始版本：默认参数起步，之后每 50 期结算按复盘调一次",
   "evidence": {}
  },
  "lastSkip": null,
  "current": {
-  "qh": 3517658,
-  "state": "切换 大双→小双",
+  "qh": 3517659,
+  "state": "切换 小双→小单",
   "signal": "dual",
   "picks": [
    "大双",
    "小单"
   ],
-  "conf": 54.1,
+  "conf": 53.6,
   "basis": {
    "dist": [
-    22.5,
-    27.4,
+    22.9,
+    27,
     26.6,
-    23.4
+    23.5
    ],
    "top": [
     "大双",
     "小单"
    ],
-   "topProb": 27.4,
+   "topProb": 27,
    "weights": {},
    "cells": [
     "大单",
@@ -41,37 +41,37 @@
     "小单",
     "小双"
    ],
-   "note": "前两格合计 0.541 超过 0.52"
+   "note": "前两格合计 0.536 超过 0.52"
   },
-  "note": "前两格合计 0.541 超过 0.52",
-  "frozenAt": "2026-12-12 16:35:01 (UTC+8)",
-  "baseQh": 3517657,
+  "note": "前两格合计 0.536 超过 0.52",
+  "frozenAt": "2026-12-12 16:38:01 (UTC+8)",
+  "baseQh": 3517658,
   "version": "A-dyn-v1"
  },
  "stats": {
-  "total": 21,
-  "settled": 20,
+  "total": 22,
+  "settled": 21,
   "single": {
    "n": 0,
    "hit": 0,
    "rate": null
   },
   "dual": {
-   "n": 20,
-   "hit": 8,
-   "rate": 40
+   "n": 21,
+   "hit": 9,
+   "rate": 42.9
   },
   "watch": {
    "n": 0,
    "open": 0
   },
   "overall": {
-   "n": 20,
-   "hit": 8,
-   "rate": 40
+   "n": 21,
+   "hit": 9,
+   "rate": 42.9
   },
   "streak": {
-   "currentType": "loss",
+   "currentType": "win",
    "current": 1,
    "maxWin": 2,
    "maxLoss": 4
@@ -815,6 +815,44 @@
      "小单"
     ],
     "topProb": 27.6,
+    "weights": {},
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "note": "前两格合计 0.541 超过 0.52"
+   },
+   "note": "前两格合计 0.541 超过 0.52"
+  },
+  {
+   "qh": 3517658,
+   "state": "切换 大双→小双",
+   "signal": "dual",
+   "picks": [
+    "大双",
+    "小单"
+   ],
+   "actual": {
+    "cell": "小单",
+    "form": "对子",
+    "sum": 7
+   },
+   "hit": true,
+   "conf": 54.1,
+   "basis": {
+    "dist": [
+     22.5,
+     27.4,
+     26.6,
+     23.4
+    ],
+    "top": [
+     "大双",
+     "小单"
+    ],
+    "topProb": 27.4,
     "weights": {},
     "cells": [
      "大单",
