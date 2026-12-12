@@ -18,7 +18,7 @@
   "pendLab": null,
   "coolUntil": 3517602,
   "waitRun": 2,
-  "updatedAt": "2026-12-12 21:54:09 (UTC+8)"
+  "updatedAt": "2026-12-12 21:57:09 (UTC+8)"
  },
  "entries": [
   {
@@ -28514,16 +28514,113 @@
      "score": -0.515
     }
    ],
+   "holdAfter": "大双＋小单",
+   "settled": true,
+   "actual": "大双",
+   "hit": true,
+   "prodHit": true,
+   "settledAt": "2026-12-12 21:57:09 (UTC+8)"
+  },
+  {
+   "qh": 3517741,
+   "frozenAt": "2026-12-12 21:57:09 (UTC+8)",
+   "modelVersion": "dynamic-v1",
+   "form": "对子",
+   "formState": "正常",
+   "cells": [
+    "大双",
+    "小单"
+   ],
+   "label": "大双＋小单",
+   "prob": 0.522,
+   "cellProbs": {
+    "大单": 0.238,
+    "大双": 0.251,
+    "小单": 0.271,
+    "小双": 0.24
+   },
+   "prodCells": [
+    "大双",
+    "小单"
+   ],
+   "prodLabel": "大双＋小单",
+   "prodProb": 0.522,
+   "kept": true,
+   "switchedFrom": null,
+   "reason": "原组合走弱但挑战者未连续确认，暂不切",
+   "waiting": false,
+   "scores": [
+    {
+     "label": "大单＋大双",
+     "i": 0,
+     "j": 1,
+     "z": 0.42,
+     "trend": 0.08,
+     "modelP": 0.489,
+     "base": 0.499,
+     "score": 0.55
+    },
+    {
+     "label": "大单＋小双",
+     "i": 0,
+     "j": 3,
+     "z": 0.698,
+     "trend": -0.1,
+     "modelP": 0.478,
+     "base": 0.4652,
+     "score": 0.536
+    },
+    {
+     "label": "大单＋小单",
+     "i": 0,
+     "j": 2,
+     "z": 0.072,
+     "trend": 0,
+     "modelP": 0.509,
+     "base": 0.4964,
+     "score": 0.11
+    },
+    {
+     "label": "大双＋小双",
+     "i": 1,
+     "j": 3,
+     "z": -0.072,
+     "trend": 0,
+     "modelP": 0.491,
+     "base": 0.5036,
+     "score": -0.11
+    },
+    {
+     "label": "大双＋小单",
+     "i": 1,
+     "j": 2,
+     "z": -0.698,
+     "trend": 0.1,
+     "modelP": 0.522,
+     "base": 0.5348,
+     "score": -0.536
+    },
+    {
+     "label": "小单＋小双",
+     "i": 2,
+     "j": 3,
+     "z": -0.42,
+     "trend": -0.08,
+     "modelP": 0.511,
+     "base": 0.501,
+     "score": -0.55
+    }
+   ],
    "holdAfter": "大双＋小单"
   }
  ],
  "summary": {
-  "n": 287,
-  "hit": 145,
-  "rate": 0.5052,
-  "prodN": 287,
-  "prodHit": 154,
-  "prodRate": 0.5366,
+  "n": 288,
+  "hit": 146,
+  "rate": 0.5069,
+  "prodN": 288,
+  "prodHit": 155,
+  "prodRate": 0.5382,
   "switches": 2,
   "waits": 6,
   "last10": {
@@ -28531,6 +28628,6 @@
    "hit": 7,
    "prodHit": 7
   },
-  "updatedAt": "2026-12-12 21:54:09 (UTC+8)"
+  "updatedAt": "2026-12-12 21:57:09 (UTC+8)"
  }
 }
