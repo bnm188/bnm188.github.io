@@ -2,8 +2,8 @@
  "meta": {
   "engine": "C",
   "version": "C-dyn-v1",
-  "updatedAt": "2026-12-12 15:52:01 (UTC+8)",
-  "entries": 8,
+  "updatedAt": "2026-12-12 15:58:02 (UTC+8)",
+  "entries": 10,
   "chainOk": true,
   "adjusted": null
  },
@@ -646,10 +646,178 @@
     ]
    },
    "note": "混合后前两格合计 0.551 超过 0.52",
+   "settled": true,
+   "hit": true,
+   "prevHash": "ca4895a8db538727d08b691fb60f262d1ad73ae0d18d45fd6e26859827be9248",
+   "entryHash": "2aa59ad3334ea3f31b84ff39a42ed853ada4e756d99dea6cdc37daa77163fa2a",
+   "actual": {
+    "cell": "大双",
+    "form": "对子",
+    "sum": 14
+   },
+   "settledAt": "2026-12-12 15:53:01 (UTC+8)",
+   "review": {
+    "hit": true,
+    "watched": false,
+    "actual": "大双",
+    "predicted": "大双＋小单",
+    "missed": 0,
+    "subHits": {
+     "hist": 1,
+     "recent": 1
+    }
+   }
+  },
+  {
+   "qh": 3517646,
+   "createdAt": "2026-12-12 15:53:02 (UTC+8)",
+   "baseQh": 3517645,
+   "baseCount": 20250,
+   "version": "C-dyn-v1",
+   "state": "形态 对子 · 近期样本 64",
+   "signal": "dual",
+   "picks": [
+    "大双",
+    "小单"
+   ],
+   "conf": 55.3,
+   "basis": {
+    "form": "对子",
+    "alpha": 0.5,
+    "recN": 64,
+    "mix": [
+     22.6,
+     28,
+     27.3,
+     22.2
+    ],
+    "histTop": [
+     "小单",
+     "大双"
+    ],
+    "recentTop": [
+     "大双",
+     "小单"
+    ],
+    "note": "混合后前两格合计 0.553 超过 0.52",
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "histDist": [
+     22.9,
+     26,
+     26.9,
+     24.2
+    ],
+    "recentDist": [
+     22.2,
+     30,
+     27.7,
+     20.1
+    ]
+   },
+   "subs": {
+    "hist": [
+     "小单",
+     "大双"
+    ],
+    "recent": [
+     "大双",
+     "小单"
+    ]
+   },
+   "note": "混合后前两格合计 0.553 超过 0.52",
+   "settled": true,
+   "hit": false,
+   "prevHash": "2aa59ad3334ea3f31b84ff39a42ed853ada4e756d99dea6cdc37daa77163fa2a",
+   "entryHash": "521fff21ce219e0079088aec43370ff60abbc441de24bc8959e76db5a80bb70c",
+   "actual": {
+    "cell": "小双",
+    "form": "杂六",
+    "sum": 12
+   },
+   "settledAt": "2026-12-12 15:56:01 (UTC+8)",
+   "review": {
+    "hit": false,
+    "watched": false,
+    "actual": "小双",
+    "predicted": "大双＋小单",
+    "missed": 0,
+    "subHits": {
+     "hist": 0,
+     "recent": 0
+    }
+   }
+  },
+  {
+   "qh": 3517647,
+   "createdAt": "2026-12-12 15:56:02 (UTC+8)",
+   "baseQh": 3517646,
+   "baseCount": 20251,
+   "version": "C-dyn-v1",
+   "state": "形态 杂六 · 近期样本 116",
+   "signal": "dual",
+   "picks": [
+    "小单",
+    "大双"
+   ],
+   "conf": 54.3,
+   "basis": {
+    "form": "杂六",
+    "alpha": 0.5,
+    "recN": 116,
+    "mix": [
+     22.5,
+     26.2,
+     28.1,
+     23.2
+    ],
+    "histTop": [
+     "大双",
+     "小单"
+    ],
+    "recentTop": [
+     "小单",
+     "大双"
+    ],
+    "note": "混合后前两格合计 0.543 超过 0.52",
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "histDist": [
+     23.1,
+     27.1,
+     26.6,
+     23.1
+    ],
+    "recentDist": [
+     21.8,
+     25.3,
+     29.5,
+     23.3
+    ]
+   },
+   "subs": {
+    "hist": [
+     "大双",
+     "小单"
+    ],
+    "recent": [
+     "小单",
+     "大双"
+    ]
+   },
+   "note": "混合后前两格合计 0.543 超过 0.52",
    "settled": false,
    "hit": null,
-   "prevHash": "ca4895a8db538727d08b691fb60f262d1ad73ae0d18d45fd6e26859827be9248",
-   "entryHash": "2aa59ad3334ea3f31b84ff39a42ed853ada4e756d99dea6cdc37daa77163fa2a"
+   "prevHash": "521fff21ce219e0079088aec43370ff60abbc441de24bc8959e76db5a80bb70c",
+   "entryHash": "9ce52bef8ca530aaec56f81574b828fae6ae1240d15d2cc22fa1135ea4f7430b"
   }
  ]
 }
