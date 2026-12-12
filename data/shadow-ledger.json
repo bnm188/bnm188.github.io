@@ -18,106 +18,9 @@
   "pendLab": null,
   "coolUntil": 3517774,
   "waitRun": 0,
-  "updatedAt": "2026-12-13 00:06:13 (UTC+8)"
+  "updatedAt": "2026-12-13 00:10:18 (UTC+8)"
  },
  "entries": [
-  {
-   "qh": 3517478,
-   "frozenAt": "2026-12-12 06:04:08 (UTC+8)",
-   "modelVersion": "dynamic-v1",
-   "form": "杂六",
-   "formState": "正常",
-   "cells": [
-    "大双",
-    "小单"
-   ],
-   "label": "大双＋小单",
-   "prob": 0.539,
-   "cellProbs": {
-    "大单": 0.232,
-    "大双": 0.267,
-    "小单": 0.272,
-    "小双": 0.23
-   },
-   "prodCells": [
-    "大双",
-    "小单"
-   ],
-   "prodLabel": "大双＋小单",
-   "prodProb": 0.539,
-   "kept": true,
-   "switchedFrom": null,
-   "reason": "原组合走弱但挑战者未连续确认，暂不切",
-   "waiting": false,
-   "scores": [
-    {
-     "label": "大单＋小双",
-     "i": 0,
-     "j": 3,
-     "z": 0.898,
-     "trend": 0.04,
-     "modelP": 0.462,
-     "base": 0.4652,
-     "score": 0.969
-    },
-    {
-     "label": "大单＋大双",
-     "i": 0,
-     "j": 1,
-     "z": 0.62,
-     "trend": 0.12,
-     "modelP": 0.499,
-     "base": 0.499,
-     "score": 0.86
-    },
-    {
-     "label": "大单＋小单",
-     "i": 0,
-     "j": 2,
-     "z": 0.472,
-     "trend": -0.02,
-     "modelP": 0.504,
-     "base": 0.4964,
-     "score": 0.455
-    },
-    {
-     "label": "大双＋小双",
-     "i": 1,
-     "j": 3,
-     "z": -0.472,
-     "trend": 0.02,
-     "modelP": 0.497,
-     "base": 0.5036,
-     "score": -0.452
-    },
-    {
-     "label": "小单＋小双",
-     "i": 2,
-     "j": 3,
-     "z": -0.62,
-     "trend": -0.12,
-     "modelP": 0.502,
-     "base": 0.501,
-     "score": -0.857
-    },
-    {
-     "label": "大双＋小单",
-     "i": 1,
-     "j": 2,
-     "z": -0.898,
-     "trend": -0.04,
-     "modelP": 0.539,
-     "base": 0.5348,
-     "score": -0.966
-    }
-   ],
-   "holdAfter": "大双＋小单",
-   "settled": true,
-   "actual": "小双",
-   "hit": false,
-   "prodHit": false,
-   "settledAt": "2026-12-12 06:07:08 (UTC+8)"
-  },
   {
    "qh": 3517479,
    "frozenAt": "2026-12-12 06:07:08 (UTC+8)",
@@ -29102,6 +29005,103 @@
      "score": -2.276
     }
    ],
+   "holdAfter": "大单＋小单",
+   "settled": true,
+   "actual": "大单",
+   "hit": true,
+   "prodHit": false,
+   "settledAt": "2026-12-13 00:10:18 (UTC+8)"
+  },
+  {
+   "qh": 3517779,
+   "frozenAt": "2026-12-13 00:10:18 (UTC+8)",
+   "modelVersion": "dynamic-v1",
+   "form": "杂六",
+   "formState": "正常",
+   "cells": [
+    "大单",
+    "小单"
+   ],
+   "label": "大单＋小单",
+   "prob": 0.503,
+   "cellProbs": {
+    "大单": 0.23,
+    "大双": 0.27,
+    "小单": 0.273,
+    "小双": 0.226
+   },
+   "prodCells": [
+    "大双",
+    "小单"
+   ],
+   "prodLabel": "大双＋小单",
+   "prodProb": 0.544,
+   "kept": true,
+   "switchedFrom": null,
+   "reason": "原组合仍有数据支持，保持",
+   "waiting": false,
+   "scores": [
+    {
+     "label": "大单＋小单",
+     "i": 0,
+     "j": 2,
+     "z": 2.264,
+     "trend": 0.09,
+     "modelP": 0.503,
+     "base": 0.4968,
+     "score": 2.463
+    },
+    {
+     "label": "大单＋大双",
+     "i": 0,
+     "j": 1,
+     "z": 1.212,
+     "trend": 0.04,
+     "modelP": 0.5,
+     "base": 0.4994,
+     "score": 1.294
+    },
+    {
+     "label": "大双＋小单",
+     "i": 1,
+     "j": 2,
+     "z": 0.309,
+     "trend": 0.05,
+     "modelP": 0.543,
+     "base": 0.5346,
+     "score": 0.434
+    },
+    {
+     "label": "大单＋小双",
+     "i": 0,
+     "j": 3,
+     "z": -0.311,
+     "trend": -0.05,
+     "modelP": 0.456,
+     "base": 0.4655,
+     "score": -0.439
+    },
+    {
+     "label": "小单＋小双",
+     "i": 2,
+     "j": 3,
+     "z": -1.214,
+     "trend": -0.04,
+     "modelP": 0.499,
+     "base": 0.5007,
+     "score": -1.299
+    },
+    {
+     "label": "大双＋小双",
+     "i": 1,
+     "j": 3,
+     "z": -2.266,
+     "trend": -0.09,
+     "modelP": 0.496,
+     "base": 0.5033,
+     "score": -2.468
+    }
+   ],
    "holdAfter": "大单＋小单"
   }
  ],
@@ -29110,15 +29110,15 @@
   "hit": 154,
   "rate": 0.5203,
   "prodN": 296,
-  "prodHit": 162,
-  "prodRate": 0.5473,
+  "prodHit": 161,
+  "prodRate": 0.5439,
   "switches": 3,
   "waits": 4,
   "last10": {
    "n": 10,
    "hit": 8,
-   "prodHit": 8
+   "prodHit": 7
   },
-  "updatedAt": "2026-12-13 00:06:13 (UTC+8)"
+  "updatedAt": "2026-12-13 00:10:18 (UTC+8)"
  }
 }

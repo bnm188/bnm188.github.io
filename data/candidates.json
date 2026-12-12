@@ -2,7 +2,7 @@
  "version": "learn-v1",
  "candidates": [],
  "history": [],
- "updatedAt": "2026-12-13 00:06:08 (UTC+8)",
+ "updatedAt": "2026-12-13 00:10:08 (UTC+8)",
  "stats": {
   "evaluatedBuckets": 33,
   "passed": 0,
@@ -24,10 +24,10 @@
    "bucket": "form=对子|band=S13",
    "pair": "大双+小双",
    "trainN": 844,
-   "testN": 362,
+   "testN": 363,
    "trainRate": 51.9,
-   "testRate": 51.1,
-   "controlTestRate": 50.6
+   "testRate": 51,
+   "controlTestRate": 50.4
   },
   {
    "family": "formBand",
