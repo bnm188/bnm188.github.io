@@ -2,8 +2,8 @@
  "meta": {
   "engine": "A",
   "version": "A-dyn-v1",
-  "updatedAt": "2026-12-12 18:26:02 (UTC+8)",
-  "entries": 52,
+  "updatedAt": "2026-12-12 18:29:02 (UTC+8)",
+  "entries": 53,
   "chainOk": true,
   "adjusted": null
  },
@@ -5006,10 +5006,107 @@
     ]
    },
    "note": "前两格优势不够（0.518）",
-   "settled": false,
+   "settled": true,
    "hit": null,
    "prevHash": "8f691e92b0ef19d6ba0d59f7a8b501bd7736382c42708a500b6f25531f1d8872",
-   "entryHash": "675df7f7d89bb721b4b7ef38ffa0bb8134e1144bfef6236d2cb7f088aeb72483"
+   "entryHash": "675df7f7d89bb721b4b7ef38ffa0bb8134e1144bfef6236d2cb7f088aeb72483",
+   "actual": {
+    "cell": "小单",
+    "form": "杂六",
+    "sum": 11
+   },
+   "settledAt": "2026-12-12 18:27:02 (UTC+8)",
+   "review": {
+    "hit": null,
+    "watched": true,
+    "actual": "小单",
+    "predicted": "观望",
+    "missed": 1,
+    "subHits": {
+     "全局频次": 1,
+     "连号延续": 1,
+     "交叉反转": 1,
+     "连出延续": 1,
+     "近期200": 1,
+     "近期50": 0,
+     "形态转换": 1,
+     "和值带": 1
+    }
+   }
+  },
+  {
+   "qh": 3517690,
+   "createdAt": "2026-12-12 18:27:02 (UTC+8)",
+   "baseQh": 3517689,
+   "baseCount": 20294,
+   "version": "A-dyn-v1",
+   "state": "正转 连2",
+   "signal": "dual",
+   "picks": [
+    "小单",
+    "大双"
+   ],
+   "conf": 52.2,
+   "basis": {
+    "dist": [
+     23.6,
+     25.8,
+     26.4,
+     24.2
+    ],
+    "top": [
+     "小单",
+     "大双"
+    ],
+    "topProb": 26.4,
+    "weights": {},
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "note": "前两格合计 0.522 超过 0.52"
+   },
+   "subs": {
+    "全局频次": [
+     "大双",
+     "小单"
+    ],
+    "连号延续": [
+     "小单",
+     "大单"
+    ],
+    "交叉反转": [
+     "大双",
+     "小单"
+    ],
+    "连出延续": [
+     "小单",
+     "大双"
+    ],
+    "近期200": [
+     "小单",
+     "大双"
+    ],
+    "近期50": [
+     "小双",
+     "大单"
+    ],
+    "形态转换": [
+     "小单",
+     "大双"
+    ],
+    "和值带": [
+     "大双",
+     "小单"
+    ]
+   },
+   "note": "前两格合计 0.522 超过 0.52",
+   "settled": false,
+   "hit": null,
+   "prevHash": "675df7f7d89bb721b4b7ef38ffa0bb8134e1144bfef6236d2cb7f088aeb72483",
+   "entryHash": "4ff4be3b3a6d3f1044fc74808a30e4f10a25f6d237d80fc642dd9c6d22e27456"
   }
  ]
 }
