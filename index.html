@@ -177,6 +177,7 @@ details[open]>summary .foldtxt::after{content:"收起"}
 .warnbar.gapbar>details>summary>span{color:#ffc861}
 .warnbar.gapbar>details>summary{min-height:32px;align-items:center}
 .warnbar.gapbar>details>summary>.gatail{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+#morePanel .dbody .warnbar{margin-top:0}
 /* 缺口告警：默认只露一行摘要，点开才看明细 */
 .gapbar{padding:9px 12px}
 .gapbar>details{background:transparent;border:0;border-radius:0;margin:0;overflow:visible}
@@ -424,6 +425,10 @@ body{overflow-x:hidden}
     <div class="pmeta" id="pmeta"></div>
   </div>
 
+  <details class="morebox" id="morePanel">
+  <summary><span>更多数据面板 <span class="lab">3 项</span></span><span class="r">开奖缺口 · 形态分析 · 动态模型 <i class="foldtxt"></i><i class="arw">▾</i></span></summary>
+  <div class="dbody">
+
   <div id="warnBox"></div>
 
   <details id="shapePanel">
@@ -455,6 +460,9 @@ body{overflow-x:hidden}
         <tbody id="shwBody"></tbody></table></div>
       <div class="mini" id="shwNote" style="margin-top:8px"></div>
     </div>
+  </details>
+
+  </div>
   </details>
 
   <div class="card listcard">
