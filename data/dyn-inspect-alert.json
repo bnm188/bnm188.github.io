@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12 17:05:23 (UTC+8)",
+ "at": "2026-12-12 18:00:01 (UTC+8)",
  "level": 2,
  "status": "alert2",
  "hasLevel1": false,
@@ -7,7 +7,7 @@
   {
    "level": 2,
    "code": "HISTORY_STALE",
-   "msg": "history.csv 停更 873 分钟，止于 3517393（已知项，持续记录不修）"
+   "msg": "history.csv 停更 927 分钟，止于 3517393（已知项，持续记录不修）"
   }
  ]
 }
