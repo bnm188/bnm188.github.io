@@ -1,0 +1,63 @@
+{
+ "updatedAt": "2026-12-12 20:21:00 (UTC+8)",
+ "version": "consensus-v1",
+ "current": {
+  "qh": 3517713,
+  "cells": [
+   "小单",
+   "大双"
+  ],
+  "conf": 53,
+  "reason": "A、C 一致",
+  "frozenAt": "2026-12-12 20:20:02 (UTC+8)",
+  "members": {
+   "A": {
+    "picks": [
+     "小单",
+     "大双"
+    ],
+    "conf": 52.6,
+    "signal": "dual",
+    "state": "正转 连2"
+   },
+   "B": {
+    "picks": [],
+    "conf": 0,
+    "signal": "watch",
+    "state": "混沌"
+   },
+   "C": {
+    "picks": [
+     "小单",
+     "大双"
+    ],
+    "conf": 53.3,
+    "signal": "dual",
+    "state": "形态 杂六 · 近期样本 121"
+   },
+   "D": {
+    "picks": [],
+    "conf": 0,
+    "signal": "watch",
+    "state": "正转 连2"
+   }
+  },
+  "watch": false,
+  "updatedAt": "2026-12-12 20:21:00 (UTC+8)"
+ },
+ "stats": {
+  "n": 1,
+  "settled": 0,
+  "hit": 0,
+  "rate": null
+ },
+ "recent": [],
+ "legacy": {
+  "qh": 3517713,
+  "cells": [
+   "大双",
+   "小单"
+  ],
+  "prob": 0.552
+ }
+}

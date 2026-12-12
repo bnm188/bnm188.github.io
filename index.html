@@ -743,7 +743,7 @@ let failStreak = 0, btCache = null, btLoading = false, liveOK = false, repCache 
 async function load() {
   let rep = null, recent = null, live = null;
   // 开奖、后台成绩、后台运行状态同时拉：谁先回来先用谁，不让慢的那个拖住开奖显示
-  const [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500), jFast('shape.json', 2600), jFast('shadow-ledger.json', 2600), jFast('d-report.json', 2600), jFast('dyn-a-report.json', 2600), jFast('dyn-b-report.json', 2600), jFast('dyn-c-report.json', 2600), jFast('dyn-d-report.json', 2600), jFast('dyn-compare.json', 2600)]);
+  const [r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13] = await Promise.allSettled([jFast('report.json', 3500), fetchLive(), jFast('status.json', 3000), jFast('gaps.json', 2500), jFast('shape.json', 2600), jFast('shadow-ledger.json', 2600), jFast('d-report.json', 2600), jFast('dyn-a-report.json', 2600), jFast('dyn-b-report.json', 2600), jFast('dyn-c-report.json', 2600), jFast('dyn-d-report.json', 2600), jFast('dyn-compare.json', 2600), jFast('consensus-report.json', 2600)]);
   rep = r1.status === 'fulfilled' ? (r1.value || repCache) : repCache;
   if (r1.status === 'fulfilled' && r1.value) repCache = r1.value;
   live = r2.status === 'fulfilled' ? r2.value : null;
@@ -759,6 +759,7 @@ async function load() {
     D: (r11 && r11.status === 'fulfilled') ? (r11.value || null) : null,
     cmp: (r12 && r12.status === 'fulfilled') ? (r12.value || null) : null
   };
+  const cons = (r13 && r13.status === 'fulfilled') ? (r13.value || null) : null;
   if (!live) recent = await jFast('draws_recent.json', 2500);
   if (!rep && !live) {
     failStreak++;
@@ -840,8 +841,37 @@ async function load() {
   $('cdLast').textContent = '上次开奖 ' + L.time.slice(-8);
   if (!tickStarted) { tickStarted = true; tick(); }
 
-  // 预测
-  const N = rep ? rep.next : null;
+  // 预测：四套共识优先，读不到就退回老引擎
+  const OLDN = rep ? rep.next : null;
+  let N = OLDN;
+  let CONS = null, consLegacy = null;
+  if (cons && cons.current && cons.current.qh && OLDN && cons.current.qh >= OLDN.qh) {
+    CONS = cons.current;
+    consLegacy = OLDN;
+    const c2 = CONS.cells || [];
+    N = {
+      qh: CONS.qh,
+      cells: c2.length === 2 ? c2 : ['观望', '观望'],
+      prob: (CONS.conf || 0) / 100,
+      createdAt: CONS.frozenAt || CONS.createdAt || '',
+      shape: OLDN.shape || {},
+      basis: null,
+      sample: OLDN.sample || 0,
+      isCons: true,
+      watch: c2.length !== 2
+    };
+  } else if (cons && cons.current && cons.current.qh && !OLDN) {
+    CONS = cons.current;
+    const c2 = CONS.cells || [];
+    N = {
+      qh: CONS.qh,
+      cells: c2.length === 2 ? c2 : ['观望', '观望'],
+      prob: (CONS.conf || 0) / 100,
+      createdAt: CONS.frozenAt || CONS.createdAt || '',
+      shape: {}, basis: null, sample: 0,
+      isCons: true, watch: c2.length !== 2
+    };
+  }
   if (N) {
     const latestQh = live && live[0] ? live[0].qh : (rep && rep.latest ? rep.latest.qh : 0);
     const lag = latestQh ? latestQh - N.qh : 0;
@@ -852,6 +882,9 @@ async function load() {
       $('pprob').innerHTML = '<span class="expbadge">已过期 · 不作数</span> 这条是第 ' + N.qh +
         ' 期的预测，现在已开到第 ' + latestQh + ' 期，后台没跟上，别拿它当下一期';
       $('pprob').style.color = '#ffb3b3';
+    } else if (N.watch) {
+      $('pprob').textContent = '四套这期都观望，不出手';
+      $('pprob').style.color = '';
     } else if (lag === 1 || lag === 0) {
       $('pprob').textContent = '这一期已经开奖，等后台结算成绩';
       $('pprob').style.color = '';
@@ -874,9 +907,18 @@ async function load() {
         basisTxt = ' ｜ 依据：最近 ' + b.cold.W + ' 局四格都在正常波动范围内，按概率押最高的两格';
       }
     }
+    let consTxt = '';
+    if (N.isCons) {
+      const mem = (CONS && CONS.members) || {};
+      const parts = Object.keys(mem).map(k => k + (mem[k] && mem[k].picks && mem[k].picks.length ? '押' + mem[k].picks.join('＋') : '观望'));
+      consTxt = ' ｜ 四套共识：' + (CONS && CONS.reason ? CONS.reason : '—') + '（' + parts.join(' / ') + '）';
+      if (N.watch) consTxt += '·本期不出手';
+      if (cons && cons.stats) consTxt += ' ｜ 共识累计 ' + (cons.stats.hit || 0) + '/' + (cons.stats.settled || 0) + ' 命中 ' + (cons.stats.rate == null ? '—' : cons.stats.rate + '%');
+      if (consLegacy && consLegacy.cells) consTxt += ' ｜ 老引擎同期：' + consLegacy.cells.join('＋') + ' ' + (consLegacy.prob * 100).toFixed(1) + '%';
+    }
     $('pmeta').textContent = '押第 ' + N.qh + ' 期 · 冻结于 ' + (N.createdAt || '—').slice(11, 19) +
       ' · 数据截止 第 ' + (dv.to || '—') + ' 期 · 上期 ' + (s.lastCell || '—') + ' 连' + (s.streak || '—') + '把 · ' +
-      (s.shapeName || '—') + ' · 相似样本 ' + (N.sample || 0) + ' 期' + basisTxt;
+      (s.shapeName || '—') + ' · 相似样本 ' + (N.sample || 0) + ' 期' + basisTxt + consTxt;
   } else {
     $('pcells').className = 'pcells';
     $('pcells').innerHTML = '<div>—</div><div>—</div>';

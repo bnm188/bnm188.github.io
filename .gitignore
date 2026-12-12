@@ -15,6 +15,7 @@ data/audit.log
 data/anomalies.json
 data/history_manifest.json
 data/dyn-inspect-*.json
+data/consensus-ledger.json
 engine/
 tests/
 .github/workflows/
