@@ -18,106 +18,9 @@
   "pendLab": null,
   "coolUntil": 3517602,
   "waitRun": 2,
-  "updatedAt": "2026-12-12 22:21:14 (UTC+8)"
+  "updatedAt": "2026-12-12 22:25:18 (UTC+8)"
  },
  "entries": [
-  {
-   "qh": 3517448,
-   "frozenAt": "2026-12-12 04:19:08 (UTC+8)",
-   "modelVersion": "dynamic-v1",
-   "form": "对子",
-   "formState": "正常",
-   "cells": [
-    "大双",
-    "小单"
-   ],
-   "label": "大双＋小单",
-   "prob": 0.531,
-   "cellProbs": {
-    "大单": 0.238,
-    "大双": 0.263,
-    "小单": 0.268,
-    "小双": 0.231
-   },
-   "prodCells": [
-    "大双",
-    "小单"
-   ],
-   "prodLabel": "大双＋小单",
-   "prodProb": 0.53,
-   "kept": true,
-   "switchedFrom": null,
-   "reason": "原组合走弱但挑战者未连续确认，暂不切",
-   "waiting": false,
-   "scores": [
-    {
-     "label": "大单＋小单",
-     "i": 0,
-     "j": 2,
-     "z": 1.272,
-     "trend": 0.09,
-     "modelP": 0.506,
-     "base": 0.4964,
-     "score": 1.481
-    },
-    {
-     "label": "大单＋大双",
-     "i": 0,
-     "j": 1,
-     "z": 0.82,
-     "trend": -0.04,
-     "modelP": 0.501,
-     "base": 0.499,
-     "score": 0.746
-    },
-    {
-     "label": "大单＋小双",
-     "i": 0,
-     "j": 3,
-     "z": 0.698,
-     "trend": -0.15,
-     "modelP": 0.469,
-     "base": 0.4652,
-     "score": 0.409
-    },
-    {
-     "label": "大双＋小单",
-     "i": 1,
-     "j": 2,
-     "z": -0.698,
-     "trend": 0.15,
-     "modelP": 0.531,
-     "base": 0.5348,
-     "score": -0.409
-    },
-    {
-     "label": "小单＋小双",
-     "i": 2,
-     "j": 3,
-     "z": -0.82,
-     "trend": 0.04,
-     "modelP": 0.499,
-     "base": 0.501,
-     "score": -0.746
-    },
-    {
-     "label": "大双＋小双",
-     "i": 1,
-     "j": 3,
-     "z": -1.272,
-     "trend": -0.09,
-     "modelP": 0.494,
-     "base": 0.5036,
-     "score": -1.481
-    }
-   ],
-   "holdAfter": "大双＋小单",
-   "settled": true,
-   "actual": "小双",
-   "hit": false,
-   "prodHit": false,
-   "settledAt": "2026-12-12 04:22:08 (UTC+8)"
-  },
   {
    "qh": 3517449,
    "frozenAt": "2026-12-12 04:22:08 (UTC+8)",
@@ -29096,6 +28999,103 @@
      "score": -0.66
     }
    ],
+   "holdAfter": "大双＋小单",
+   "settled": true,
+   "actual": "小双",
+   "hit": false,
+   "prodHit": false,
+   "settledAt": "2026-12-12 22:25:18 (UTC+8)"
+  },
+  {
+   "qh": 3517749,
+   "frozenAt": "2026-12-12 22:25:18 (UTC+8)",
+   "modelVersion": "dynamic-v1",
+   "form": "杂六",
+   "formState": "正常",
+   "cells": [
+    "大双",
+    "小单"
+   ],
+   "label": "大双＋小单",
+   "prob": 0.521,
+   "cellProbs": {
+    "大单": 0.252,
+    "大双": 0.255,
+    "小单": 0.266,
+    "小双": 0.227
+   },
+   "prodCells": [
+    "大双",
+    "小单"
+   ],
+   "prodLabel": "大双＋小单",
+   "prodProb": 0.521,
+   "kept": true,
+   "switchedFrom": null,
+   "reason": "原组合仍有数据支持，保持",
+   "waiting": false,
+   "scores": [
+    {
+     "label": "大单＋大双",
+     "i": 0,
+     "j": 1,
+     "z": 0.62,
+     "trend": -0.03,
+     "modelP": 0.507,
+     "base": 0.499,
+     "score": 0.584
+    },
+    {
+     "label": "大单＋小单",
+     "i": 0,
+     "j": 2,
+     "z": 0.672,
+     "trend": -0.13,
+     "modelP": 0.518,
+     "base": 0.4964,
+     "score": 0.477
+    },
+    {
+     "label": "大双＋小单",
+     "i": 1,
+     "j": 2,
+     "z": -0.297,
+     "trend": 0.18,
+     "modelP": 0.521,
+     "base": 0.5348,
+     "score": 0.022
+    },
+    {
+     "label": "大单＋小双",
+     "i": 0,
+     "j": 3,
+     "z": 0.297,
+     "trend": -0.18,
+     "modelP": 0.479,
+     "base": 0.4652,
+     "score": -0.022
+    },
+    {
+     "label": "大双＋小双",
+     "i": 1,
+     "j": 3,
+     "z": -0.672,
+     "trend": 0.13,
+     "modelP": 0.482,
+     "base": 0.5036,
+     "score": -0.477
+    },
+    {
+     "label": "小单＋小双",
+     "i": 2,
+     "j": 3,
+     "z": -0.62,
+     "trend": 0.03,
+     "modelP": 0.493,
+     "base": 0.501,
+     "score": -0.584
+    }
+   ],
    "holdAfter": "大双＋小单"
   }
  ],
@@ -29113,6 +29113,6 @@
    "hit": 7,
    "prodHit": 7
   },
-  "updatedAt": "2026-12-12 22:21:14 (UTC+8)"
+  "updatedAt": "2026-12-12 22:25:18 (UTC+8)"
  }
 }
