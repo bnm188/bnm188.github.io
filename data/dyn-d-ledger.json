@@ -2,8 +2,8 @@
  "meta": {
   "engine": "D",
   "version": "D-dyn-v1",
-  "updatedAt": "2026-12-12 16:55:02 (UTC+8)",
-  "entries": 26,
+  "updatedAt": "2026-12-12 16:58:02 (UTC+8)",
+  "entries": 27,
   "chainOk": true,
   "adjusted": null
  },
@@ -1416,10 +1416,65 @@
     "same": "大单"
    },
    "note": "通道未显著或通道权重被压低（反转 25.6%，正转 30.8%）",
-   "settled": false,
+   "settled": true,
    "hit": null,
    "prevHash": "b0f9fc33c8f7a0357c1118ba48e3b4c23ca433c76a8ddce2b426bc43fa114e3e",
-   "entryHash": "1780f274ffa124240bc9356b32ef16fce5f2b42d196370c55825c89cfddbd96d"
+   "entryHash": "1780f274ffa124240bc9356b32ef16fce5f2b42d196370c55825c89cfddbd96d",
+   "actual": {
+    "cell": "小双",
+    "form": "杂六",
+    "sum": 6
+   },
+   "settledAt": "2026-12-12 16:56:01 (UTC+8)",
+   "review": {
+    "hit": null,
+    "watched": true,
+    "actual": "小双",
+    "predicted": "观望",
+    "missed": 1,
+    "subHits": {
+     "rev": 1,
+     "same": 0
+    }
+   }
+  },
+  {
+   "qh": 3517664,
+   "createdAt": "2026-12-12 16:56:01 (UTC+8)",
+   "baseQh": 3517663,
+   "baseCount": 20268,
+   "version": "D-dyn-v1",
+   "state": "反转 大单→小双",
+   "signal": "watch",
+   "picks": [],
+   "conf": 0,
+   "basis": {
+    "window": 200,
+    "rel": "cross",
+    "streak": 1,
+    "revN": 44,
+    "revRate": 25,
+    "revThr": 37.8,
+    "revSig": false,
+    "sameN": 51,
+    "sameRate": 31.4,
+    "sameThr": 36.9,
+    "sameSig": false,
+    "channels": {
+     "rev": 1,
+     "same": 1
+    },
+    "note": "通道未显著或通道权重被压低（反转 25.0%，正转 31.4%）"
+   },
+   "subs": {
+    "rev": "大单",
+    "same": "小双"
+   },
+   "note": "通道未显著或通道权重被压低（反转 25.0%，正转 31.4%）",
+   "settled": false,
+   "hit": null,
+   "prevHash": "1780f274ffa124240bc9356b32ef16fce5f2b42d196370c55825c89cfddbd96d",
+   "entryHash": "96bb5265a24bba00f08882b9b66e83dd5e25fb8e7bafc3745ae7b91a490370e7"
   }
  ]
 }
