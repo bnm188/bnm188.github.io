@@ -2,8 +2,8 @@
  "meta": {
   "engine": "C",
   "version": "C-dyn-v1",
-  "updatedAt": "2026-12-12 17:19:02 (UTC+8)",
-  "entries": 33,
+  "updatedAt": "2026-12-12 17:23:02 (UTC+8)",
+  "entries": 34,
   "chainOk": true,
   "adjusted": null
  },
@@ -2746,10 +2746,94 @@
     ]
    },
    "note": "混合后前两格合计 0.545 超过 0.52",
+   "settled": true,
+   "hit": true,
+   "prevHash": "540cc061c26ea3745334f7baf7116b709264de8467ed5db57a710024739228df",
+   "entryHash": "bf95a3648ea5ded10f0d19eb8cabfcef211fb01568900a1a5042e03919123d93",
+   "actual": {
+    "cell": "大双",
+    "form": "杂六",
+    "sum": 18
+   },
+   "settledAt": "2026-12-12 17:20:02 (UTC+8)",
+   "review": {
+    "hit": true,
+    "watched": false,
+    "actual": "大双",
+    "predicted": "小单＋大双",
+    "missed": 0,
+    "subHits": {
+     "hist": 1,
+     "recent": 1
+    }
+   }
+  },
+  {
+   "qh": 3517671,
+   "createdAt": "2026-12-12 17:20:02 (UTC+8)",
+   "baseQh": 3517670,
+   "baseCount": 20275,
+   "version": "C-dyn-v1",
+   "state": "形态 杂六 · 近期样本 118",
+   "signal": "dual",
+   "picks": [
+    "小单",
+    "大双"
+   ],
+   "conf": 53.9,
+   "basis": {
+    "form": "杂六",
+    "alpha": 0.5,
+    "recN": 118,
+    "mix": [
+     23.4,
+     26.1,
+     27.9,
+     22.7
+    ],
+    "histTop": [
+     "大双",
+     "小单"
+    ],
+    "recentTop": [
+     "小单",
+     "大双"
+    ],
+    "note": "混合后前两格合计 0.539 超过 0.52",
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "histDist": [
+     23.2,
+     27.1,
+     26.6,
+     23.1
+    ],
+    "recentDist": [
+     23.6,
+     25,
+     29.1,
+     22.3
+    ]
+   },
+   "subs": {
+    "hist": [
+     "大双",
+     "小单"
+    ],
+    "recent": [
+     "小单",
+     "大双"
+    ]
+   },
+   "note": "混合后前两格合计 0.539 超过 0.52",
    "settled": false,
    "hit": null,
-   "prevHash": "540cc061c26ea3745334f7baf7116b709264de8467ed5db57a710024739228df",
-   "entryHash": "bf95a3648ea5ded10f0d19eb8cabfcef211fb01568900a1a5042e03919123d93"
+   "prevHash": "bf95a3648ea5ded10f0d19eb8cabfcef211fb01568900a1a5042e03919123d93",
+   "entryHash": "853aad801e8b0a89b731bf7f8bf638c30a752eeafaa636d483448094a8772423"
   }
  ]
 }
