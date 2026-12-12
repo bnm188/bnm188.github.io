@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-12 17:05:02 (UTC+8)",
+ "updatedAt": "2026-12-12 17:09:01 (UTC+8)",
  "engine": "A",
  "engineName": "A 动态集成",
  "desc": "8 个模型加权，权重按实盘表现自动调",
@@ -14,26 +14,26 @@
  },
  "lastSkip": null,
  "current": {
-  "qh": 3517666,
-  "state": "切换 大单→小单",
+  "qh": 3517667,
+  "state": "切换 小单→大单",
   "signal": "dual",
   "picks": [
    "小单",
    "大双"
   ],
-  "conf": 53.8,
+  "conf": 54.1,
   "basis": {
    "dist": [
     23.2,
     26.7,
-    27.1,
-    23
+    27.4,
+    22.7
    ],
    "top": [
     "小单",
     "大双"
    ],
-   "topProb": 27.1,
+   "topProb": 27.4,
    "weights": {},
    "cells": [
     "大单",
@@ -41,37 +41,37 @@
     "小单",
     "小双"
    ],
-   "note": "前两格合计 0.538 超过 0.52"
+   "note": "前两格合计 0.541 超过 0.52"
   },
-  "note": "前两格合计 0.538 超过 0.52",
-  "frozenAt": "2026-12-12 17:03:02 (UTC+8)",
-  "baseQh": 3517665,
+  "note": "前两格合计 0.541 超过 0.52",
+  "frozenAt": "2026-12-12 17:06:02 (UTC+8)",
+  "baseQh": 3517666,
   "version": "A-dyn-v1"
  },
  "stats": {
-  "total": 29,
-  "settled": 28,
+  "total": 30,
+  "settled": 29,
   "single": {
    "n": 0,
    "hit": 0,
    "rate": null
   },
   "dual": {
-   "n": 28,
+   "n": 29,
    "hit": 13,
-   "rate": 46.4
+   "rate": 44.8
   },
   "watch": {
    "n": 0,
    "open": 0
   },
   "overall": {
-   "n": 28,
+   "n": 29,
    "hit": 13,
-   "rate": 46.4
+   "rate": 44.8
   },
   "streak": {
-   "currentType": "win",
+   "currentType": "loss",
    "current": 1,
    "maxWin": 4,
    "maxLoss": 4
@@ -1129,6 +1129,44 @@
     "note": "前两格合计 0.539 超过 0.52"
    },
    "note": "前两格合计 0.539 超过 0.52"
+  },
+  {
+   "qh": 3517666,
+   "state": "切换 大单→小单",
+   "signal": "dual",
+   "picks": [
+    "小单",
+    "大双"
+   ],
+   "actual": {
+    "cell": "大单",
+    "form": "对子",
+    "sum": 19
+   },
+   "hit": false,
+   "conf": 53.8,
+   "basis": {
+    "dist": [
+     23.2,
+     26.7,
+     27.1,
+     23
+    ],
+    "top": [
+     "小单",
+     "大双"
+    ],
+    "topProb": 27.1,
+    "weights": {},
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "note": "前两格合计 0.538 超过 0.52"
+   },
+   "note": "前两格合计 0.538 超过 0.52"
   }
  ]
 }
