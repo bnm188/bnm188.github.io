@@ -1,10 +1,10 @@
 {
- "updatedAt": "2026-12-12 15:38:01 (UTC+8)",
+ "updatedAt": "2026-12-12 15:41:02 (UTC+8)",
  "engine": "D-v1 正转/反转",
  "chainOk": true,
  "current": {
-  "qh": 3517641,
-  "state": "不明 大单→小单",
+  "qh": 3517642,
+  "state": "不明 小单→小双",
   "signal": "watch",
   "picks": [],
   "conf": 0,
@@ -12,8 +12,8 @@
    "window": 200,
    "rel": "other",
    "streak": 1,
-   "lastCell": "小单",
-   "prevCell": "大单",
+   "lastCell": "小双",
+   "prevCell": "小单",
    "revN": 42,
    "revRate": 21.4,
    "revThr": 38.1,
@@ -23,11 +23,11 @@
    "sameThr": 36.5,
    "sameSig": false
   },
-  "frozenAt": "2026-12-12 15:35:01 (UTC+8)",
-  "baseQh": 3517640
+  "frozenAt": "2026-12-12 15:39:01 (UTC+8)",
+  "baseQh": 3517641
  },
  "stats": {
-  "total": 14,
+  "total": 15,
   "settled": 0,
   "single": {
    "n": 0,
@@ -40,7 +40,7 @@
    "rate": null
   },
   "watch": {
-   "n": 14,
+   "n": 15,
    "open": 1
   },
   "streak": {
