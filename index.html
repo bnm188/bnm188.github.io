@@ -159,6 +159,12 @@ td.num{text-align:right}
 .hdot.ok{background:#17914c;border:1px solid #2fbf72}
 .hdot.bad{background:#a12a30;border:1px solid #e25057}
 .hdot.pd{background:#26313f;border:1px solid #3b4a63}
+.hdot{cursor:pointer}
+.hdot.sel{outline:2px solid #6ea8ff;outline-offset:1px}
+.hnote{margin-top:9px;padding:9px 11px;border-radius:9px;background:#0d1727;border:1px solid #243149;font-size:12.5px;line-height:1.75;color:#cfd9ea}
+.hnote b{color:#fff}
+.hnote .ok{color:var(--green);font-weight:700}
+.hnote .bad{color:#ff6b6b;font-weight:700}
 .hstrip .hst{font-size:12.5px;color:#cfd9ea;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
 .hstrip .hst .ok{color:var(--green);font-weight:700}
 .hstrip .hst .bad{color:#ff6b6b;font-weight:700}
@@ -951,9 +957,37 @@ function labelizeTables() {
   });
 }
 function zCls(z) { return Math.abs(z) >= 1.96 ? 'style="color:#ff9b9b;font-weight:600"' : ''; }
-let hitSig = '';
+let hitSig = '', hitRows = [];
 function renderHitStrip(rep) {
   const box = $('hitStrip'); if (!box) return;
+  if (!box._bound) {
+    box._bound = true;
+    // 点某个绿/红格子，展开这一期到底怎么押的
+    box.addEventListener('click', function (e) {
+      const el = e.target;
+      const d = (el && el.closest) ? el.closest('.hdot') : null;
+      if (!d) return;
+      e.stopPropagation();
+      const row = hitRows[+d.getAttribute('data-i')];
+      if (!row) return;
+      const wasSel = d.classList.contains('sel');
+      box.querySelectorAll('.hdot.sel').forEach(x => x.classList.remove('sel'));
+      const old = box.querySelector('.hnote');
+      if (old) old.remove();
+      if (wasSel) return;
+      d.classList.add('sel');
+      const a = row.actual || {};
+      const nums = (a.nums && a.nums.length === 3) ? (a.nums.join('+') + '=' + a.sum) : (a.sum !== undefined && a.sum !== null ? String(a.sum) : '—');
+      const res = row.hit === true ? '<span class="ok">中</span>' : (row.hit === false ? '<span class="bad">错</span>' : '<span class="mini">待开</span>');
+      const pr = (row.prob !== undefined && row.prob !== null) ? ('　模型当时给 ' + (row.prob * 100).toFixed(1) + '%') : '';
+      const note = document.createElement('div');
+      note.className = 'hnote';
+      note.innerHTML = '第 <b>' + row.qh + '</b> 期　押 <b>' + row.label + '</b>　实开 <b>' + nums + ' ' + (a.cell || '') + '</b>　' + res + pr +
+        '　<span class="mini">（再点这个格子可关掉）</span>';
+      const dd = box.querySelector('details');
+      if (dd) dd.appendChild(note); else box.appendChild(note);
+    });
+  }
   const all = ((rep && rep.ledgerRecent) || []).slice();
   if (!all.length) { box.hidden = true; return; }
   all.sort((a, b) => (a.qh || 0) - (b.qh || 0));
@@ -964,18 +998,19 @@ function renderHitStrip(rep) {
   const done = win + loss;
   const rate = done ? (win / done * 100) : null;
   const sig = rs.map(e => e.qh + ':' + (e.hit === true ? 1 : (e.hit === false ? 0 : -1))).join(',') + '#' + N;
-  if (sig === hitSig && !box.hidden) return;   // 数据没变就不重绘，保住用户展开的状态
+  if (sig === hitSig && !box.hidden) return;   // 数据没变就不重绘，保住展开和选中状态
   const oldD = box.querySelector('details');
   const wasOpen = !!(oldD && oldD.open);
   hitSig = sig;
-  const dots = rs.map(e => {
+  hitRows = rs;
+  const dots = rs.map((e, i) => {
     const cls = e.hit === true ? 'ok' : (e.hit === false ? 'bad' : 'pd');
     const cell = (e.actual && e.actual.cell) ? e.actual.cell : '待开';
     const t = e.qh + ' 押' + e.label + ' 开' + cell + ' ' + (e.hit === true ? '中' : (e.hit === false ? '错' : '待开'));
-    return '<span class="hdot ' + cls + '" title="' + t + '"></span>';
+    return '<span class="hdot ' + cls + '" data-i="' + i + '" title="' + t + '"></span>';
   }).join('');
   box.innerHTML = '<details' + (wasOpen ? ' open' : '') + '><summary>' +
-    '<span class="hsl">跟投记录<em>最近 ' + rs.length + ' 期 · 绿对 红错</em></span>' +
+    '<span class="hsl">跟投记录<em>最近 ' + rs.length + ' 期 · 绿对 红错 · 点格子看打法</em></span>' +
     '<span class="hst">' + (done ? ('<span class="ok">中 ' + win + '</span> / <span class="bad">错 ' + loss + '</span> · 命中 ' + rate.toFixed(1) + '%') : '<span class="mini">还没有结算</span>') +
     '<i class="foldtxt"></i><i class="arw">▾</i></span></summary>' +
     '<div class="hsq">' + dots + '</div></details>';
