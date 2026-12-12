@@ -8,8 +8,6 @@ on:
       - 'engine/**'
       - 'tests/**'
       - '.github/workflows/audit.yml'
-  schedule:
-    - cron: '0 2 * * *'   # 每天 UTC 02:00（北京时间 10:00）
 
 concurrency:
   group: pc28-audit
