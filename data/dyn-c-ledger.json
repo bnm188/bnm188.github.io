@@ -1,0 +1,73 @@
+{
+ "meta": {
+  "engine": "C",
+  "version": "C-dyn-v1",
+  "updatedAt": "2026-12-12 15:27:02 (UTC+8)",
+  "entries": 1,
+  "chainOk": true,
+  "adjusted": null
+ },
+ "entries": [
+  {
+   "qh": 3517638,
+   "createdAt": "2026-12-12 15:25:48 (UTC+8)",
+   "baseQh": 3517637,
+   "baseCount": 20242,
+   "version": "C-dyn-v1",
+   "state": "形态 杂六 · 近期样本 118",
+   "signal": "dual",
+   "picks": [
+    "小单",
+    "大双"
+   ],
+   "conf": 54.3,
+   "basis": {
+    "form": "杂六",
+    "alpha": 0.5,
+    "recN": 118,
+    "mix": [
+     23,
+     26.8,
+     27.5,
+     22.7
+    ],
+    "histTop": [
+     "大双",
+     "小单"
+    ],
+    "recentTop": [
+     "小单",
+     "大双"
+    ],
+    "note": "混合后前两格合计 0.543 超过 0.52",
+    "histDist": [
+     23.1,
+     27.2,
+     26.6,
+     23.1
+    ],
+    "recentDist": [
+     22.9,
+     26.4,
+     28.4,
+     22.3
+    ]
+   },
+   "subs": {
+    "hist": [
+     "大双",
+     "小单"
+    ],
+    "recent": [
+     "小单",
+     "大双"
+    ]
+   },
+   "note": "混合后前两格合计 0.543 超过 0.52",
+   "settled": false,
+   "hit": null,
+   "prevHash": "genesis",
+   "entryHash": "b62e33a6d04e41d09354965daf16db448c196654f53fd94cb0da45d9b85f51bc"
+  }
+ ]
+}
