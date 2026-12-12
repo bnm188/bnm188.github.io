@@ -2,7 +2,7 @@
  "version": "learn-v1",
  "candidates": [],
  "history": [],
- "updatedAt": "2026-12-12 23:44:08 (UTC+8)",
+ "updatedAt": "2026-12-12 23:48:08 (UTC+8)",
  "stats": {
   "evaluatedBuckets": 33,
   "passed": 0,
@@ -14,10 +14,10 @@
    "bucket": "form=杂六|band=S6",
    "pair": "大单+小单",
    "trainN": 414,
-   "testN": 180,
+   "testN": 181,
    "trainRate": 56.3,
-   "testRate": 53.3,
-   "controlTestRate": 53.3
+   "testRate": 53.6,
+   "controlTestRate": 53.6
   },
   {
    "family": "formBand",
