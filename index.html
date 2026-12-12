@@ -1229,9 +1229,11 @@ function renderDyn(dyns) {
       const b = row.basis || {}, a = row.actual || {};
       const res = row.hit === true ? '<span class="ok">中</span>' : (row.hit === false ? '<span class="bad">错</span>' : '<span class="mini">待开</span>');
       let why = '';
-      if (set === 'A') why = '模型加权后四格（%）' + JSON.stringify(b.dist || []) + '，前两格 ' + JSON.stringify(b.top || []);
+      const o4 = b.cells || ['大单', '大双', '小单', '小双'];
+      const f4 = a4 => (a4 || []).map((v, i) => o4[i] + ' ' + v + '%').join(' · ');
+      if (set === 'A') why = '模型加权后四格：' + f4(b.dist) + '；挑前两格 ' + (b.top || []).join('＋');
       else if (set === 'B') why = '阶段 ' + (b.stage || '') + '；正转继续 ' + (b.sameRate != null ? b.sameRate : '—') + '%（门槛 ' + (b.gates ? b.gates.same : b.sameThr) + '%）；反转继续 ' + (b.cxRate != null ? b.cxRate : '—') + '%（门槛 ' + (b.gates ? b.gates.cross : b.cxThr) + '%）';
-      else if (set === 'C') why = '形态 ' + (b.form || '—') + '；历史 ' + JSON.stringify(b.histDist || []) + ' 近期 ' + JSON.stringify(b.recentDist || []) + '，历史权重 α=' + (b.alpha != null ? b.alpha : '—');
+      else if (set === 'C') why = '上期形态 ' + (b.form || '—') + '；历史上此形态后：' + f4(b.histDist) + '；近 200 期此形态后：' + f4(b.recentDist) + '；历史权重 α=' + (b.alpha != null ? b.alpha : '—');
       else if (set === 'D') why = '反转继续 ' + (b.revRate != null ? b.revRate : '—') + '%（阈值 ' + (b.revThr != null ? b.revThr : '—') + '%）；正转继续 ' + (b.sameRate != null ? b.sameRate : '—') + '%（阈值 ' + (b.sameThr != null ? b.sameThr : '—') + '%）';
       if (row.note) why += '　结论：' + row.note;
       const note = document.createElement('div');
@@ -1256,8 +1258,9 @@ function renderDyn(dyns) {
     const head = '<div class="dynhd"><b>' + (d.engineName || k) + '</b><span class="ver">' + (d.version || '') + '</span><span class="adj">已调参 ' + (d.adjustCount || 0) + ' 次 · 账本链 ' + (d.chainOk ? '正常' : '异常') + '</span></div>';
     let cur = '<div class="mini" style="line-height:1.9">';
     if (c) cur += '已冻结第 <b>' + c.qh + '</b> 期 · 出手 <b>' + sigTxt(c.signal) + '</b>' +
-      ((c.picks && c.picks.length) ? '　押 <b>' + c.picks.join('＋') + '</b>' : '') + ' · ' + c.state +
-      '<br><span style="color:#8fa3c0">' + (c.note || '') + '</span>';
+      ((c.picks && c.picks.length) ? '　押 <b>' + c.picks.join('＋') + '</b>' : '') +
+      (c.state ? '<br><span style="color:#8fa3c0">开奖前最后一次走势：' + c.state + '</span>' : '') +
+      ((c.note || '') ? '<br><span style="color:#8fa3c0">判断依据：' + c.note + '</span>' : '');
     else cur += '暂无待开奖的冻结记录';
     cur += '</div>';
     const stats = '<div class="grid3" style="margin-top:8px">' +
@@ -1273,7 +1276,7 @@ function renderDyn(dyns) {
       '<span class="hst">' + (rs.length ? ('<span class="ok">中 ' + win + '</span> / <span class="bad">错 ' + loss + '</span>') : '<span class="mini">还没出手</span>') +
       '<i class="foldtxt"></i><i class="arw">▾</i></span></summary><div class="hsq">' + dots + '</div></details></div>';
     const la = d.lastAdjust
-      ? '<div class="mini" style="margin-top:6px">最近一次调参：<b>' + d.lastAdjust.version + '</b> · ' + d.lastAdjust.at + ' · ' + d.lastAdjust.reason + (d.lastAdjust.evidence ? '（当时窗口命中 ' + d.lastAdjust.evidence.hitRate + '%）' : '') + '</div>'
+      ? '<div class="mini" style="margin-top:6px">最近一次调参：<b>' + d.lastAdjust.version + '</b> · ' + d.lastAdjust.at + ' · ' + d.lastAdjust.reason + ((d.lastAdjust.evidence && d.lastAdjust.evidence.hitRate != null) ? '（当时窗口命中 ' + d.lastAdjust.evidence.hitRate + '%）' : '') + '</div>'
       : '<div class="mini" style="margin-top:6px">还没到调参点（每 50 期结算，按复盘结果调一次参数并记版本）</div>';
     return '<div class="dynbox" data-set="' + k + '">' + head + cur + stats + strip + la + '</div>';
   }).join('');
