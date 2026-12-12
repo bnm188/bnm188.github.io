@@ -2,8 +2,8 @@
  "meta": {
   "engine": "A",
   "version": "A-dyn-v1",
-  "updatedAt": "2026-12-12 16:13:01 (UTC+8)",
-  "entries": 14,
+  "updatedAt": "2026-12-12 16:16:01 (UTC+8)",
+  "entries": 15,
   "chainOk": true,
   "adjusted": null
  },
@@ -1326,10 +1326,107 @@
     ]
    },
    "note": "前两格合计 0.553 超过 0.52",
+   "settled": true,
+   "hit": false,
+   "prevHash": "735fec8cfb0a0bae634db109982f2d09ea644dc84123707abfb0d051ef8835d5",
+   "entryHash": "a976fc6ad391f9e3e987524f1eace7a525561e84b341815f31aae23b2f26193b",
+   "actual": {
+    "cell": "大单",
+    "form": "杂六",
+    "sum": 17
+   },
+   "settledAt": "2026-12-12 16:14:01 (UTC+8)",
+   "review": {
+    "hit": false,
+    "watched": false,
+    "actual": "大单",
+    "predicted": "大双＋小单",
+    "missed": 0,
+    "subHits": {
+     "全局频次": 0,
+     "连号延续": 0,
+     "交叉反转": 0,
+     "连出延续": 0,
+     "近期200": 0,
+     "近期50": 0,
+     "形态转换": 0,
+     "和值带": 0
+    }
+   }
+  },
+  {
+   "qh": 3517652,
+   "createdAt": "2026-12-12 16:14:01 (UTC+8)",
+   "baseQh": 3517651,
+   "baseCount": 20256,
+   "version": "A-dyn-v1",
+   "state": "反转 小双→大单",
+   "signal": "dual",
+   "picks": [
+    "大双",
+    "小单"
+   ],
+   "conf": 54.8,
+   "basis": {
+    "dist": [
+     22.1,
+     28.1,
+     26.7,
+     23.1
+    ],
+    "top": [
+     "大双",
+     "小单"
+    ],
+    "topProb": 28.1,
+    "weights": {},
+    "cells": [
+     "大单",
+     "大双",
+     "小单",
+     "小双"
+    ],
+    "note": "前两格合计 0.548 超过 0.52"
+   },
+   "subs": {
+    "全局频次": [
+     "大双",
+     "小单"
+    ],
+    "连号延续": [
+     "大双",
+     "小单"
+    ],
+    "交叉反转": [
+     "大双",
+     "小单"
+    ],
+    "连出延续": [
+     "大双",
+     "小单"
+    ],
+    "近期200": [
+     "小单",
+     "大双"
+    ],
+    "近期50": [
+     "大双",
+     "小单"
+    ],
+    "形态转换": [
+     "大双",
+     "小单"
+    ],
+    "和值带": [
+     "大双",
+     "小单"
+    ]
+   },
+   "note": "前两格合计 0.548 超过 0.52",
    "settled": false,
    "hit": null,
-   "prevHash": "735fec8cfb0a0bae634db109982f2d09ea644dc84123707abfb0d051ef8835d5",
-   "entryHash": "a976fc6ad391f9e3e987524f1eace7a525561e84b341815f31aae23b2f26193b"
+   "prevHash": "a976fc6ad391f9e3e987524f1eace7a525561e84b341815f31aae23b2f26193b",
+   "entryHash": "93f25e59ef0a4d721ec11550e80a0e1543d055044ae9d2bfd5bb8ce9276ee3f5"
   }
  ]
 }
